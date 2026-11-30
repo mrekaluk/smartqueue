@@ -4,6 +4,8 @@
 /** @var common\models\ServiceRoom $room */
 /** @var common\models\ServiceRoom[] $transferTargets */
 
+use common\assets\RealtimeAsset;
+use common\services\Realtime;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -21,6 +23,7 @@ foreach ($transferTargets as $t) {
     $targets[$t->servicePoint->name][$t->id] = $t->name;
 }
 $poll = (int)(Yii::$app->params['queue.pollSeconds'] ?? 3);
+$rt = RealtimeAsset::client($this, [Realtime::pointChannel($point->code)], Url::to(['rt-token', 'id' => $room->id]));
 $finishOptional = in_array($room->room_type, ['exam', 'vaccine'], true);
 ?>
 <style>
@@ -216,7 +219,7 @@ $js = <<<JS
     document.getElementById('done').textContent = '✅ วันนี้ ' + d.stats.done + ' ราย';
   }
 
-  const poller = SQ.poll(U.state, render, {$poll});
+  const poller = SQ.poll(U.state, render, {$poll}, {$rt});
 })();
 JS;
 $this->registerJs($js);

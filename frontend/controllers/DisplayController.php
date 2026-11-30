@@ -5,6 +5,7 @@ namespace frontend\controllers;
 use common\models\DisplayDevice;
 use common\models\ServicePoint;
 use common\services\BoardService;
+use common\services\Realtime;
 use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -36,6 +37,14 @@ class DisplayController extends Controller
     {
         Yii::$app->response->format = Response::FORMAT_JSON;
         return $this->board->display($this->findPoint($p));
+    }
+
+    /** ต่ออายุ connection token ของ Centrifugo (centrifuge-js เรียกเองก่อนหมดอายุ) */
+    public function actionRtToken(string $p)
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $point = $this->findPoint($p);
+        return ['token' => Yii::$container->get(Realtime::class)->token([Realtime::pointChannel($point->code)])];
     }
 
     private function findPoint(string $code): ServicePoint

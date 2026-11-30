@@ -23,4 +23,13 @@ return [
     // HIS: 'local' (dev/demo) | 'hosxp' (ต้องตั้ง component `hosxp` ใน common/config/main-local.php)
     'his.driver' => 'local',
     'his.hnLength' => 9,         // HOSxP เติม 0 หน้า HN ให้ครบกี่หลัก
+
+    // Realtime (Centrifugo + Redis) — ตั้ง secret จริงใน params-local.php แล้วรัน `php yii realtime/config`
+    'centrifugo.enabled' => false,
+    'centrifugo.apiUrl' => 'http://127.0.0.1:8000',          // เซิร์ฟเวอร์ PHP → Centrifugo HTTP API
+    'centrifugo.wsUrl' => 'ws://localhost:8000/connection/websocket', // browser → Centrifugo (ขึ้นต้นด้วย / = origin เดียวกับหน้าเว็บ)
+    'centrifugo.apiKey' => '',
+    'centrifugo.hmacSecret' => '',
+    'centrifugo.allowedOrigins' => ['http://localhost'],
+    'centrifugo.timeout' => 1.0,
 ];

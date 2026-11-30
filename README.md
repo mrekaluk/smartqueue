@@ -61,6 +61,49 @@ SmartQueue อ่านจาก HOSxP แบบ read-only เฉพาะตา
 `his/mock-seed` สร้างฐานจำลองที่ใช้ชื่อตาราง/คอลัมน์แบบ HOSxP (`console/data/hosxp-mock-schema.sql`)
 และยอมทำงานเฉพาะฐานที่ชื่อลงท้าย `_dev` หรือ `_test`
 
+## Realtime (Centrifugo + Redis)
+
+```text
+QueueService ──commit──▶ Centrifugo HTTP API ──▶ WebSocket ──▶ ทีวี / เจ้าหน้าที่ / มือถือ ──▶ ดึง JSON เดิม
+                         (engine + history = Redis)
+```
+
+- หลังทุก transaction ของคิว เซิร์ฟเวอร์ส่งสัญญาณเข้า channel `point:<CODE>` เช่น `{"p":"PED","v":15,"a":"call"}`
+  สัญญาณมีแค่รหัสจุด เลข version และชื่อการกระทำ ไม่มีชื่อหรือ VN ผู้ป่วย client ได้รับแล้วดึงข้อมูลผ่าน endpoint เดิม
+- ส่งหลัง commit เท่านั้น (transaction ที่ rollback จะไม่ส่ง) เปิด/ปิดห้องส่งสัญญาณ `room` ด้วย
+- client เชื่อมด้วย connection JWT (HS256) ที่ระบุ channel ไว้ใน token จึง subscribe channel อื่นเองไม่ได้
+  ทีวีและเจ้าหน้าที่ได้แค่จุดของตัวเอง มือถือได้ทุกจุดเพราะผู้ป่วยย้ายจุดระหว่างวัน และดึงข้อมูลแบบสุ่มหน่วง 0–1.5 วินาทีเพื่อกระจายโหลด
+- **Centrifugo ล่มไม่กระทบงาน:** publish ล้มเหลวแค่บันทึก warning (เชื่อมไม่ได้ภายใน 0.5 วินาที) และ client กลับไป polling ทุก 3 วินาที
+  ระหว่างเชื่อม realtime อยู่ client ยัง poll ทุก 30 วินาทีกันพลาด
+- centrifuge-js 5.8.0 (MIT) เก็บไว้ใน `common/assets/liquid/js/vendor/` ทีวีจึงไม่ต้องใช้อินเทอร์เน็ต
+
+เริ่มใช้งาน:
+
+```bash
+# 1) สุ่ม secret 2 ค่าใส่ common/config/params-local.php: centrifugo.enabled = true, centrifugo.apiKey, centrifugo.hmacSecret
+php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
+# 2) สร้าง docker/centrifugo/centrifugo.env (มี secret, ไม่อยู่ใน git) แล้วเปิด Redis + Centrifugo
+php yii realtime/config
+docker compose -f docker/docker-compose.yml up -d
+# 3) ตรวจ
+php yii realtime/check
+```
+
+Production: ให้ nginx proxy WebSocket ที่ origin เดียวกับหน้าเว็บ แล้วตั้ง `centrifugo.wsUrl = '/connection/websocket'`,
+`centrifugo.apiUrl = 'http://centrifugo:8000'` และ `centrifugo.allowedOrigins` ให้ตรงกับโดเมนจริง
+
+```nginx
+location /connection/websocket {
+    proxy_pass http://centrifugo:8000;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_read_timeout 3600s;
+}
+location /api { deny all; }   # HTTP API ใช้จากเซิร์ฟเวอร์ PHP ภายในเท่านั้น
+```
+
 ## ทดสอบ
 
 ```bash
@@ -101,7 +144,7 @@ server {
 ## งานเฟสถัดไป
 
 1. **เชื่อม HIS จริง:** ✅ `HosxpAdapter` ทำแล้ว ที่เหลือคือทดสอบกับฐาน HOSxP ของโรงพยาบาล และเพิ่ม QR ลงฟอร์มใบนำทางของ HOSxP (ตอนนี้สแกน Barcode VN เดิมได้อยู่แล้ว)
-2. **Realtime:** ใช้ Redis + Centrifugo แทน polling 3 วินาที (`SQ.poll` เป็น fallback อยู่แล้ว)
+2. **Realtime:** ✅ Centrifugo + Redis ทำแล้ว (polling 3 วินาทียังเป็นทางสำรอง)
 3. **แจ้งเตือน:** Web Push จากเซิร์ฟเวอร์ (VAPID, `minishlink/web-push`) และ LINE OA ตอนนี้แจ้งเตือนได้เมื่อหน้าเว็บเปิดอยู่เท่านั้น
 4. **Admin:** CRUD จุด/ห้อง/เส้นทาง/ประกาศ และ RBAC (DbManager) แทน `user.role`
 5. **Dashboard และรายงาน:** เวลารอ/เวลาบริการ รายจุด รายชั่วโมง ส่งออก Excel (FR-12)

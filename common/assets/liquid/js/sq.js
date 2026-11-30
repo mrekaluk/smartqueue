@@ -19,11 +19,18 @@ window.SQ = (function () {
     return j;
   }
 
-  /** poll(url, onData, seconds): เรียก onData เมื่อ version เปลี่ยน; แสดงสถานะหลุดการเชื่อมต่อ + reconnect เอง */
-  function poll(url, onData, seconds) {
-    let version = -1, timer, failures = 0;
+  /**
+   * poll(url, onData, seconds, rt): เรียก onData เมื่อ version เปลี่ยน; แสดงสถานะหลุดการเชื่อมต่อ + reconnect เอง
+   * rt (ไม่บังคับ) = {url, token, tokenUrl, jitter}: เชื่อม Centrifugo แล้วดึงข้อมูลทันทีเมื่อได้สัญญาณ
+   * ระหว่างเชื่อม realtime อยู่ยัง poll ทุก 30 วินาทีเป็น safety net; หลุดเมื่อไรกลับไป poll ทุก `seconds`
+   */
+  function poll(url, onData, seconds, rt) {
+    let version = -1, timer, failures = 0, live = false, busy = false, again = null;
     const badge = document.querySelector('.conn');
+    const every = () => live ? 30 : (seconds || 3);
     async function tick(force) {
+      if (busy) { again = again || !!force; return; }
+      busy = true; clearTimeout(timer);
       try {
         const r = await fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Date.now(), { headers: { 'Accept': 'application/json' } });
         if (!r.ok) throw new Error(r.status);
@@ -32,11 +39,41 @@ window.SQ = (function () {
         if (force || d.version !== version) { version = d.version; onData(d); }
       } catch (e) {
         failures++; if (badge && failures >= 2) badge.classList.add('off');
+      } finally {
+        busy = false;
+        if (again !== null) { const f = again; again = null; tick(f); return; }
       }
-      timer = setTimeout(tick, Math.min(30, (seconds || 3) * (failures ? Math.min(failures, 5) : 1)) * 1000);
+      timer = setTimeout(tick, Math.min(30, every() * (failures ? Math.min(failures, 5) : 1)) * 1000);
     }
     tick(true);
-    return { refresh: () => { clearTimeout(timer); tick(true); } };
+    if (rt && window.Centrifuge) live_(rt);
+
+    function live_(rt) {
+      const ws = rt.url.startsWith('/') ? (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + rt.url : rt.url;
+      const c = new Centrifuge(ws, {
+        token: rt.token,
+        getToken: async () => {
+          const r = await fetch(rt.tokenUrl, { headers: { 'Accept': 'application/json' } });
+          if (r.status === 403) throw new Centrifuge.UnauthorizedError('forbidden');
+          if (!r.ok) throw new Error(r.status);
+          return (await r.json()).token;
+        },
+      });
+      let soon;
+      c.on('publication', ctx => {
+        const d = ctx.data || {};
+        if (d.a === 'ping') return;
+        // กระจายโหลด: มือถือหลายร้อยเครื่องไม่ยิงพร้อมกัน (jitter) — สัญญาณ 'room' (เปิด/ปิดห้อง) ไม่เปลี่ยน version จึงบังคับ render
+        clearTimeout(soon);
+        soon = setTimeout(() => tick(d.a === 'room'), rt.jitter ? Math.random() * rt.jitter : 30);
+      });
+      c.on('connected', () => { live = true; document.body.dataset.rt = 'live'; tick(false); });
+      c.on('disconnected', () => { live = false; document.body.dataset.rt = 'off'; tick(false); });
+      c.on('connecting', () => { if (live) { live = false; document.body.dataset.rt = 'off'; tick(false); } });
+      c.connect();
+      window.SQ_RT = c;
+    }
+    return { refresh: () => tick(true) };
   }
 
   /* ---- เสียง: ดิ๊งด่อง + พูดไทย ---- */

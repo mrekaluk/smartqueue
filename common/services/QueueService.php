@@ -39,9 +39,15 @@ class QueueService
         'cancel' => [T::WAITING, T::SKIPPED, T::HOLD],
     ];
 
+    /** @var array<int,array{v:int,a:string}> จุดที่มีการเปลี่ยนแปลงใน transaction นี้ → ส่ง realtime หลัง commit */
+    private array $touched = [];
+    private ?\Closure $onOuterCommit = null;
+    private ?\Closure $onOuterRollback = null;
+
     public function __construct(
         private readonly HisAdapterInterface $his,
         private ?Connection $db = null,
+        private readonly ?Realtime $realtime = null,
     ) {
         $this->db ??= Yii::$app->db;
     }
@@ -412,20 +418,70 @@ class QueueService
             'created_at' => self::now(),
         ]);
         $e->save(false);
+        $this->touched[(int)$ticket->service_point_id] = ['v' => (int)$e->id, 'a' => $action];
     }
 
     /** @template R @param callable():R $fn @return R */
     private function tx(callable $fn)
     {
-        $tx = $this->db->getTransaction() ? null : $this->db->beginTransaction();
+        $own = $this->db->getTransaction() === null;
+        $tx = $own ? $this->db->beginTransaction() : null;
         try {
             $result = $fn();
-            $tx?->commit();
+            if ($own) {
+                $tx->commit();
+                $this->flushRealtime();
+            } else {
+                $this->deferUntilOuterCommit();
+            }
             return $result;
         } catch (\Throwable $e) {
-            $tx?->rollBack();
+            if ($own) {
+                $tx->rollBack();
+                $this->touched = [];
+            }
             throw $e;
         }
+    }
+
+    /** ถูกเรียกภายใน transaction ของคนอื่น: ส่ง realtime เมื่อ transaction นอกสุด commit เท่านั้น */
+    private function deferUntilOuterCommit(): void
+    {
+        if ($this->onOuterCommit) {
+            return;
+        }
+        $detach = function () {
+            $this->db->off(Connection::EVENT_COMMIT_TRANSACTION, $this->onOuterCommit);
+            $this->db->off(Connection::EVENT_ROLLBACK_TRANSACTION, $this->onOuterRollback);
+            $this->onOuterCommit = $this->onOuterRollback = null;
+        };
+        $this->onOuterCommit = function () use ($detach) {
+            $detach();
+            $this->flushRealtime();
+        };
+        $this->onOuterRollback = function () use ($detach) {
+            $detach();
+            $this->touched = [];
+        };
+        $this->db->on(Connection::EVENT_COMMIT_TRANSACTION, $this->onOuterCommit);
+        $this->db->on(Connection::EVENT_ROLLBACK_TRANSACTION, $this->onOuterRollback);
+    }
+
+    private function flushRealtime(): void
+    {
+        $touched = $this->touched;
+        $this->touched = [];
+        if (!$touched || !$this->realtime?->enabled) {
+            return;
+        }
+        $codes = ServicePoint::find()->select('code')->where(['id' => array_keys($touched)])->indexBy('id')->column($this->db);
+        $messages = [];
+        foreach ($touched as $pointId => $t) {
+            if (isset($codes[$pointId])) {
+                $messages[Realtime::pointChannel($codes[$pointId])] = ['p' => $codes[$pointId], 'v' => $t['v'], 'a' => $t['a']];
+            }
+        }
+        $this->realtime->publish($messages);
     }
 
     private static function now(): string

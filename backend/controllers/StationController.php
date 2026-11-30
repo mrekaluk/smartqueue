@@ -10,6 +10,7 @@ use common\models\User;
 use common\services\BoardService;
 use common\services\QueueException;
 use common\services\QueueService;
+use common\services\Realtime;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -159,6 +160,13 @@ class StationController extends Controller
         }
     }
 
+    public function actionRtToken(int $id)
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $room = $this->findRoom($id);
+        return ['token' => Yii::$container->get(Realtime::class)->token([Realtime::pointChannel($room->servicePoint->code)])];
+    }
+
     /** เปิด/ปิดห้อง */
     public function actionToggle(int $id)
     {
@@ -166,6 +174,9 @@ class StationController extends Controller
         $room = $this->findRoom($id);
         $room->is_open = $room->is_open ? 0 : 1;
         $room->save(false);
+        // เปิด/ปิดห้องไม่สร้าง queue_event — แจ้งจอทีวี/เจ้าหน้าที่ของจุดนี้ให้ดึงข้อมูลใหม่
+        $code = $room->servicePoint->code;
+        Yii::$container->get(Realtime::class)->publish([Realtime::pointChannel($code) => ['p' => $code, 'v' => $this->board->version($room->service_point_id), 'a' => 'room']]);
         return ['ok' => true, 'message' => $room->name . ($room->is_open ? ' เปิดให้บริการ' : ' ปิดให้บริการ'), 'is_open' => (bool)$room->is_open];
     }
 

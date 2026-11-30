@@ -4,6 +4,8 @@
 /** @var string $token */
 
 use common\assets\LiquidAsset;
+use common\assets\RealtimeAsset;
+use frontend\controllers\QController;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -15,6 +17,8 @@ $base = Yii::getAlias('@web');
 $this->registerLinkTag(['rel' => 'manifest', 'href' => $base . '/manifest.webmanifest']);
 $this->registerLinkTag(['rel' => 'apple-touch-icon', 'href' => $logo]);
 $poll = (int)(Yii::$app->params['queue.pollSeconds'] ?? 3);
+// jitter 1.5 วินาที: มือถือหลายร้อยเครื่องไม่ดึงข้อมูลพร้อมกันเมื่อได้สัญญาณ
+$rt = RealtimeAsset::client($this, QController::channels(), Url::to(['q/rt-token', 't' => $token]), 6 * 3600, 1500);
 ?>
 <style>
 .pwa .wrap{max-width:460px;margin:0 auto;padding:16px 16px 40px}
@@ -137,7 +141,7 @@ $js = <<<JS
     document.getElementById('journey').innerHTML = (d.journey || []).map((s, i) =>
       '<li class="'+s.state+'"><span class="dot">'+(icon(s.state) || (i+1))+'</span><span>'+esc(s.label)+(s.optional?' <span class="muted">(ถ้ามี)</span>':'')+'</span><time>'+esc(s.time||'')+'</time></li>').join('');
   }
-  SQ.poll('{$statusUrl}', render, {$poll});
+  SQ.poll('{$statusUrl}', render, {$poll}, {$rt});
 })();
 JS;
 $this->registerJs($js);

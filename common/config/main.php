@@ -23,8 +23,11 @@ return [
                     ? new \common\services\his\HosxpAdapter(\Yii::$app->get('hosxp'), $local, (int)($p['his.hnLength'] ?? 9))
                     : $local;
             },
+            \common\services\Realtime::class => static fn() => \common\services\Realtime::fromParams(\Yii::$app->params),
             \common\services\QueueService::class => static fn() => new \common\services\QueueService(
-                \Yii::$container->get(\common\services\his\HisAdapterInterface::class)
+                \Yii::$container->get(\common\services\his\HisAdapterInterface::class),
+                null,
+                \Yii::$container->get(\common\services\Realtime::class),
             ),
             \common\services\BoardService::class => \common\services\BoardService::class,
         ],

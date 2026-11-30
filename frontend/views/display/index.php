@@ -4,6 +4,8 @@
 /** @var common\models\ServicePoint $point */
 
 use common\assets\LiquidAsset;
+use common\assets\RealtimeAsset;
+use common\services\Realtime;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -12,6 +14,7 @@ $this->params['bodyClass'] = 'tv';
 $logo = $this->assetManager->getPublishedUrl((new LiquidAsset())->sourcePath) . '/img/moph-logo.png';
 $dataUrl = Url::to(['display/data', 'p' => $point->code]);
 $poll = (int)(Yii::$app->params['queue.pollSeconds'] ?? 3);
+$rt = RealtimeAsset::client($this, [Realtime::pointChannel($point->code)], Url::to(['display/rt-token', 'p' => $point->code]));
 ?>
 <style>
 /* 1920×1080 canvas scaled to fit any TV */
@@ -156,7 +159,7 @@ $js = <<<JS
     } else if (!d.lastCall && lastCallId === null) { lastCallId = 0; }
   }
 
-  SQ.poll('{$dataUrl}', render, {$poll});
+  SQ.poll('{$dataUrl}', render, {$poll}, {$rt});
   // reload ทุก 6 ชั่วโมง ป้องกัน memory leak บน WebView ของทีวี
   setTimeout(() => location.reload(), 6 * 3600 * 1000);
 })();
