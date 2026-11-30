@@ -44,6 +44,17 @@ return [
             'password' => '',
             'charset' => 'utf8mb4',
         ],
+        'hosxp' => [
+            // HOSxP (read-only) ใช้เมื่อ params['his.driver'] = 'hosxp'
+            // dev: ฐานจำลอง hosxp_dev สร้างด้วย `php yii his/mock-seed`
+            'class' => \yii\db\Connection::class,
+            'dsn' => 'mysql:unix_socket=/tmp/mysql.sock;dbname=hosxp_dev',
+            'username' => get_current_user(),
+            'password' => '',
+            'charset' => 'utf8mb4',
+            'attributes' => [\PDO::ATTR_TIMEOUT => 3],
+            'on afterOpen' => static fn($e) => $e->sender->createCommand('SET SESSION TRANSACTION READ ONLY')->execute(),
+        ],
         'mailer' => \yii\mail\MailerInterface::class,
     ],
 ];

@@ -19,4 +19,8 @@ return [
     'queue.notifyBefore' => 3,   // แจ้งเตือนก่อนถึงคิว N คิว
     'queue.maxCalls' => 3,       // เรียกซ้ำได้สูงสุดก่อนแนะนำให้ข้าม
     'queue.pollSeconds' => 3,    // realtime fallback: polling interval
+
+    // HIS: 'local' (dev/demo) | 'hosxp' (ต้องตั้ง component `hosxp` ใน common/config/main-local.php)
+    'his.driver' => 'local',
+    'his.hnLength' => 9,         // HOSxP เติม 0 หน้า HN ให้ครบกี่หลัก
 ];

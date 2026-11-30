@@ -124,24 +124,13 @@ class SeedController extends Controller
     /** @param int $count จำนวน Visit ตัวอย่าง */
     public function actionDemo(int $count = 30): int
     {
-        $boys = ['ธนกร', 'ภูมิ', 'กันต์', 'ปัณณวัฒน์', 'ธีรภัทร', 'ณภัทร', 'พีรวิชญ์', 'กวิน', 'ภูริ', 'อชิระ'];
-        $girls = ['ปิยดา', 'ณิชา', 'พิมพ์ชนก', 'ใบเตย', 'กัญญาณัฐ', 'ปุณยวีร์', 'ชนัญชิดา', 'อรปรียา', 'ณัฐณิชา', 'มินตรา'];
-        $last = ['สุขใจ', 'วงศ์ไทย', 'แก้วมณี', 'ศรีสุข', 'บุญมา', 'ทองดี', 'พรหมมา', 'จันทร์เพ็ญ', 'รัตนพงศ์', 'กิตติกุล'];
-
         $today = date('Y-m-d');
         $yymmdd = sprintf('%02d', ((int)date('Y') + 543) % 100) . date('md');
         mt_srand((int)date('Ymd'));
         for ($i = 1; $i <= $count; $i++) {
-            $boy = $i % 2 === 1;
             $hn = sprintf('65%07d', 10000 + $i * 37);
-            $ageDays = mt_rand(60, 12 * 365);
             $p = Patient::findOne($hn) ?? new Patient(['hn' => $hn]);
-            $p->setAttributes([
-                'pname' => $boy ? 'ด.ช.' : 'ด.ญ.',
-                'fname' => ($boy ? $boys : $girls)[$i % 10],
-                'lname' => $last[($i * 3) % 10],
-                'birthdate' => date('Y-m-d', strtotime("-{$ageDays} days")),
-            ], false);
+            $p->setAttributes(self::demoPerson($i), false);
             $p->save(false);
 
             $vn = $yymmdd . sprintf('%06d', $i);
@@ -151,5 +140,21 @@ class SeedController extends Controller
         }
         $this->stdout("✔ demo visits for {$today}: VN {$yymmdd}000001 – {$yymmdd}" . sprintf('%06d', $count) . "\n", Console::FG_GREEN);
         return ExitCode::OK;
+    }
+
+    /** ชื่อ/วันเกิดตัวอย่างของเด็กคนที่ $i (ใช้ร่วมกับ his/mock-seed) — เรียก mt_srand ก่อนเพื่อให้ได้ค่าเดิมทุกครั้ง */
+    public static function demoPerson(int $i): array
+    {
+        $boys = ['ธนกร', 'ภูมิ', 'กันต์', 'ปัณณวัฒน์', 'ธีรภัทร', 'ณภัทร', 'พีรวิชญ์', 'กวิน', 'ภูริ', 'อชิระ'];
+        $girls = ['ปิยดา', 'ณิชา', 'พิมพ์ชนก', 'ใบเตย', 'กัญญาณัฐ', 'ปุณยวีร์', 'ชนัญชิดา', 'อรปรียา', 'ณัฐณิชา', 'มินตรา'];
+        $last = ['สุขใจ', 'วงศ์ไทย', 'แก้วมณี', 'ศรีสุข', 'บุญมา', 'ทองดี', 'พรหมมา', 'จันทร์เพ็ญ', 'รัตนพงศ์', 'กิตติกุล'];
+        $boy = $i % 2 === 1;
+        $ageDays = mt_rand(60, 12 * 365);
+        return [
+            'pname' => $boy ? 'ด.ช.' : 'ด.ญ.',
+            'fname' => ($boy ? $boys : $girls)[$i % 10],
+            'lname' => $last[($i * 3) % 10],
+            'birthdate' => date('Y-m-d', strtotime("-{$ageDays} days")),
+        ];
     }
 }

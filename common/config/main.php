@@ -15,8 +15,14 @@ return [
     'timeZone' => 'Asia/Bangkok',
     'container' => [
         'singletons' => [
-            // เปลี่ยนเป็น adapter ของ HIS จริง (เช่น HOSxP) เมื่อเชื่อมระบบ
-            \common\services\his\HisAdapterInterface::class => \common\services\his\LocalHisAdapter::class,
+            // params['his.driver']: 'local' = ข้อมูลตัวอย่างในฐาน SmartQueue, 'hosxp' = อ่านจาก component `hosxp`
+            \common\services\his\HisAdapterInterface::class => static function () {
+                $local = new \common\services\his\LocalHisAdapter();
+                $p = \Yii::$app->params;
+                return ($p['his.driver'] ?? 'local') === 'hosxp'
+                    ? new \common\services\his\HosxpAdapter(\Yii::$app->get('hosxp'), $local, (int)($p['his.hnLength'] ?? 9))
+                    : $local;
+            },
             \common\services\QueueService::class => static fn() => new \common\services\QueueService(
                 \Yii::$container->get(\common\services\his\HisAdapterInterface::class)
             ),
