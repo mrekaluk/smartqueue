@@ -1,0 +1,58 @@
+/* ================= SmartQueue · Liquid Glass ================= */
+:root{
+  --ink:#0f2a3d; --ink2:#46617a; --muted:#7a90a4;
+  --green:#0b7a4b; --teal:#0ea5a4; --sky:#0284c7; --pink:#db2777; --amber:#d97706; --violet:#7c3aed; --red:#dc2626;
+  --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.82); --stroke:rgba(255,255,255,.9);
+  --shadow:0 18px 48px rgba(15,60,90,.12), inset 0 1px 0 rgba(255,255,255,.95);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color-scheme:light}
+body.sq{font-family:'Sarabun',system-ui,sans-serif;color:var(--ink);background:#e8f6f3;
+  background:
+    radial-gradient(900px 640px at 6% 8%, rgba(110,231,183,.55), transparent 60%),
+    radial-gradient(800px 640px at 96% 4%, rgba(125,211,252,.6), transparent 60%),
+    radial-gradient(760px 600px at 88% 100%, rgba(249,168,212,.45), transparent 60%),
+    radial-gradient(700px 520px at 10% 100%, rgba(253,230,138,.5), transparent 60%),
+    linear-gradient(135deg,#ecfdf8 0%,#eef6ff 55%,#fdf2f8 100%);
+  background-attachment:fixed}
+.sq h1,.sq h2,.sq h3,.sq .prompt{font-family:'Prompt',sans-serif;margin:0}
+.glass{background:var(--glass);border:1px solid var(--stroke);border-radius:var(--radius);box-shadow:var(--shadow);
+  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%)}
+.glass-strong{background:var(--glass-strong)}
+.pill{color:var(--ink);display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;font-family:'Prompt';font-weight:500;font-size:14px;background:var(--glass-strong);border:1px solid var(--stroke)}
+.muted{color:var(--muted)} .ink2{color:var(--ink2)}
+.c-teal{--c:var(--teal)} .c-sky{--c:var(--sky)} .c-pink{--c:var(--pink)} .c-amber{--c:var(--amber)} .c-green{--c:var(--green)} .c-violet{--c:var(--violet)}
+.qno{font-family:'Prompt';font-weight:700;letter-spacing:.5px;color:var(--c,var(--sky));line-height:1}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px}
+.brand b{font-family:'Prompt';font-size:18px;color:var(--green);display:block;line-height:1.1}
+.brand span{font-size:13px;color:var(--ink2)}
+
+/* buttons */
+.btn-sq{appearance:none;border:1px solid var(--stroke);border-radius:16px;padding:12px 18px;font-family:'Prompt';font-weight:600;font-size:16px;
+  cursor:pointer;color:#fff;background:var(--c,var(--sky));box-shadow:0 8px 20px rgba(15,60,90,.15), inset 0 1px 0 rgba(255,255,255,.35);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s, filter .15s;text-decoration:none}
+.btn-sq:hover{filter:brightness(1.06)} .btn-sq:active{transform:translateY(1px)}
+.btn-sq[disabled]{opacity:.45;cursor:not-allowed}
+.btn-sq.ghost{background:var(--glass-strong);color:var(--ink)}
+.btn-sq kbd{font-family:'Prompt';font-size:12px;background:rgba(255,255,255,.28);border-radius:6px;padding:1px 6px}
+.btn-sq.ghost kbd{background:rgba(15,42,61,.08)}
+
+/* toast */
+.sq-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;z-index:99;
+  padding:12px 22px;border-radius:16px;font-family:'Prompt';font-size:16px;color:#fff;background:rgba(15,42,61,.88);box-shadow:var(--shadow);max-width:90vw}
+.sq-toast.show{opacity:1;transform:translateX(-50%)}
+.sq-toast.err{background:rgba(220,38,38,.92)} .sq-toast.ok{background:rgba(11,122,75,.92)}
+
+.conn{position:fixed;top:12px;right:12px;z-index:50;display:none}
+.conn.off{display:inline-flex;background:#fee2e2;color:var(--red)}
+
+@keyframes flash{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 0 6px rgba(16,185,129,.45),var(--shadow)}}
+@keyframes pop{0%{transform:scale(.9);opacity:.2}100%{transform:scale(1);opacity:1}}
+
+/* bootstrap form controls inside the light glass theme */
+.sq .form-control,.sq .form-select{background:rgba(255,255,255,.92);color:var(--ink);border:1px solid #cbd5e1;border-radius:12px;padding:10px 14px;font-size:16px}
+.sq .form-control:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(14,165,164,.18)}
+.sq .form-label,.sq label{color:var(--ink);font-family:'Prompt';font-weight:500}
+.sq .table{--bs-table-bg:transparent;--bs-table-color:var(--ink)}

@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'adminEmail' => 'admin@example.com',
+    'supportEmail' => 'support@example.com',
+    'senderEmail' => 'noreply@example.com',
+    'senderName' => 'Example.com mailer',
+    'user.passwordResetTokenExpire' => 3600,
+    'user.passwordMinLength' => 8,
+
+    // ---- SmartQueue ----
+    'hospitalName' => 'โรงพยาบาลตัวอย่าง',
+    // URL the parent's phone opens from the QR on the guide slip (must be reachable from Guest Wi-Fi)
+    'publicBaseUrl' => 'http://localhost/smartqueue/frontend/web',
+    // HMAC secret for QR tokens: override in params-local.php
+    'qrSecret' => 'change-me',
+    'queue.notifyBefore' => 3,   // แจ้งเตือนก่อนถึงคิว N คิว
+    'queue.maxCalls' => 3,       // เรียกซ้ำได้สูงสุดก่อนแนะนำให้ข้าม
+    'queue.pollSeconds' => 3,    // realtime fallback: polling interval
+];
