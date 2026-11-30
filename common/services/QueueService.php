@@ -296,8 +296,8 @@ class QueueService
         throw new QueueException("ไม่พบ Visit วันนี้ของ \"{$input}\" ในระบบ HIS");
     }
 
-    /** คัดลอก Visit/Patient ล่าสุดจาก HIS มาเก็บ (read-only sync) */
-    private function syncVisit(string $vn): Visit
+    /** คัดลอก Visit/Patient ล่าสุดจาก HIS มาเก็บ (read-only sync) — ใช้ตอนเปิดแจ้งเตือนก่อนเข้าคิวด้วย */
+    public function syncVisit(string $vn): Visit
     {
         $row = $this->his->findVisit($vn);
         if (!$row) {

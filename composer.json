@@ -19,7 +19,9 @@
         "yiisoft/yii2-bootstrap5": "~2.0.2",
         "yiisoft/yii2-symfonymailer": "~2.0.3",
         "chillerlan/php-qrcode": "^6.0",
-        "picqer/php-barcode-generator": "^3.3"
+        "picqer/php-barcode-generator": "^3.3",
+        "minishlink/web-push": "^11",
+        "guzzlehttp/guzzle": "^7"
     },
     "require-dev": {
         "codeception/c3": "^2.8",

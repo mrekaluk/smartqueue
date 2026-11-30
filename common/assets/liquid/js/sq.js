@@ -15,7 +15,7 @@ window.SQ = (function () {
     if (csrfParam()) body.append(csrfParam(), csrf());
     const r = await fetch(url, { method: 'POST', body, headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' } });
     const j = await r.json().catch(() => ({ ok: false, error: 'เซิร์ฟเวอร์ตอบกลับผิดรูปแบบ (' + r.status + ')' }));
-    if (!j.ok) throw new Error(j.error || 'เกิดข้อผิดพลาด');
+    if (!j.ok) throw new Error(j.error || j.message || 'เกิดข้อผิดพลาด');
     return j;
   }
 

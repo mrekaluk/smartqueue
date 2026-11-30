@@ -30,6 +30,24 @@ return [
                 \Yii::$container->get(\common\services\Realtime::class),
             ),
             \common\services\BoardService::class => \common\services\BoardService::class,
+            // null เมื่อยังไม่ได้ตั้งค่า LINE OA
+            \common\services\notify\LineClient::class => static function () {
+                $p = \Yii::$app->params;
+                return ($p['line.channelSecret'] ?? '') !== '' && ($p['line.channelAccessToken'] ?? '') !== ''
+                    ? new \common\services\notify\LineClient($p['line.channelAccessToken'], $p['line.channelSecret'], (string)($p['line.basicId'] ?? ''))
+                    : null;
+            },
+            \common\services\notify\Notifier::class => static function () {
+                $p = \Yii::$app->params;
+                $senders = [];
+                if (($p['push.vapidPublicKey'] ?? '') !== '' && ($p['push.vapidPrivateKey'] ?? '') !== '') {
+                    $senders['webpush'] = new \common\services\notify\WebPushSender($p['push.vapidPublicKey'], $p['push.vapidPrivateKey'], $p['push.subject']);
+                }
+                if ($line = \Yii::$container->get(\common\services\notify\LineClient::class)) {
+                    $senders['line'] = new \common\services\notify\LineSender($line);
+                }
+                return new \common\services\notify\Notifier(\Yii::$container->get(\common\services\BoardService::class), $senders);
+            },
         ],
     ],
     'components' => [

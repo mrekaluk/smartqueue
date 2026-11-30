@@ -7,4 +7,5 @@ return [
     // 'centrifugo.enabled' => true,
     // 'centrifugo.apiKey' => '',
     // 'centrifugo.hmacSecret' => '',
+    // แจ้งเตือน Web Push: php yii notify/vapid แล้วใส่ push.vapidPublicKey / push.vapidPrivateKey
 ];

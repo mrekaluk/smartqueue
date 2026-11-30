@@ -32,4 +32,12 @@ return [
     'centrifugo.hmacSecret' => '',
     'centrifugo.allowedOrigins' => ['http://localhost'],
     'centrifugo.timeout' => 1.0,
+
+    // แจ้งเตือน (worker: php yii notify/worker) — ตั้งค่าจริงใน params-local.php
+    'push.vapidPublicKey' => '',      // สร้างด้วย php yii notify/vapid
+    'push.vapidPrivateKey' => '',
+    'push.subject' => 'mailto:it@hospital.go.th',
+    'line.channelSecret' => '',       // LINE Developers → Messaging API channel
+    'line.channelAccessToken' => '',
+    'line.basicId' => '',             // เช่น @123abcde
 ];

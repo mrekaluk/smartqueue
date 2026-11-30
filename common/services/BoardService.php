@@ -121,6 +121,15 @@ class BoardService
     /** หน้าผู้ปกครอง (PWA) — ไม่แสดงข้อมูลทางการแพทย์ */
     public function patient(string $vn): ?array
     {
+        return $this->patientState($vn)['data'] ?? null;
+    }
+
+    /**
+     * สถานะผู้ป่วย + ticket ภายใน (ใช้ทั้งหน้าผู้ปกครองและตัวส่งแจ้งเตือน)
+     * @return array{data:array,active:?T,previous:?T}|null
+     */
+    public function patientState(string $vn): ?array
+    {
         $visit = Visit::find()->with(['patient', 'route.steps.servicePoint'])->where(['vn' => $vn])->one();
         if (!$visit) {
             return null;
@@ -153,7 +162,16 @@ class BoardService
                 ->orderBy(['called_at' => SORT_DESC])->scalar() ?: null;
         }
 
-        return [
+        $previous = null;
+        if ($active) {
+            foreach ($tickets as $t) {
+                if ($t->id < $active->id) {
+                    $previous = $t;
+                }
+            }
+        }
+
+        $data = [
             'version' => $active ? $this->version($active->service_point_id) : 0,
             'vn_masked' => substr($vn, 0, -2) . '**',
             'name_masked' => $visit->patient ? $visit->patient->getDisplayName() : '',
@@ -173,6 +191,7 @@ class BoardService
             'journey' => $this->journey($visit, $tickets),
             'notifyBefore' => (int)(Yii::$app->params['queue.notifyBefore'] ?? 3),
         ];
+        return ['data' => $data, 'active' => $active, 'previous' => $previous];
     }
 
     // ------------------------------------------------------------------ helpers

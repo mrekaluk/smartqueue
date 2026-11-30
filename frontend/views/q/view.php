@@ -5,7 +5,9 @@
 
 use common\assets\LiquidAsset;
 use common\assets\RealtimeAsset;
+use common\services\notify\LineClient;
 use frontend\controllers\QController;
+use yii\helpers\Json;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -14,9 +16,17 @@ $this->params['bodyClass'] = 'pwa';
 $logo = $this->assetManager->getPublishedUrl((new LiquidAsset())->sourcePath) . '/img/moph-logo.png';
 $statusUrl = Url::to(['q/status', 't' => $token]);
 $base = Yii::getAlias('@web');
-$this->registerLinkTag(['rel' => 'manifest', 'href' => $base . '/manifest.webmanifest']);
+$this->registerLinkTag(['rel' => 'manifest', 'href' => Url::to(['q/manifest', 't' => $token])]);
 $this->registerLinkTag(['rel' => 'apple-touch-icon', 'href' => $logo]);
 $poll = (int)(Yii::$app->params['queue.pollSeconds'] ?? 3);
+$line = Yii::$container->get(LineClient::class);
+$N = Json::htmlEncode([
+    'vapid' => (string)(Yii::$app->params['push.vapidPublicKey'] ?? ''),
+    'line' => $line !== null && $line->basicId !== '',
+    'subscribe' => Url::to(['q/push-subscribe', 't' => $token]),
+    'unsubscribe' => Url::to(['q/push-unsubscribe', 't' => $token]),
+    'lineLink' => Url::to(['q/line-link', 't' => $token]),
+]);
 // jitter 1.5 วินาที: มือถือหลายร้อยเครื่องไม่ดึงข้อมูลพร้อมกันเมื่อได้สัญญาณ
 $rt = RealtimeAsset::client($this, QController::channels(), Url::to(['q/rt-token', 't' => $token]), 6 * 3600, 1500);
 ?>
@@ -46,6 +56,8 @@ $rt = RealtimeAsset::client($this, QController::channels(), Url::to(['q/rt-token
 .steps time{margin-left:auto;color:var(--muted);font-size:14px}
 .notify{display:grid;gap:10px;margin-top:14px}
 .notify .btn-sq{width:100%;padding:14px}
+.notify .btn-line{background:#06c755;color:#fff}
+.notify .hint{font-size:14px;color:var(--ink2);line-height:1.6;text-align:center;margin:0}
 .foot{font-size:13px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.6}
 </style>
 
@@ -73,7 +85,9 @@ $rt = RealtimeAsset::client($this, QController::channels(), Url::to(['q/rt-token
   </section>
 
   <div class="notify">
-    <button class="btn-sq c-teal" id="btnNotify">🔔 เปิดการแจ้งเตือน</button>
+    <button class="btn-sq c-teal" id="btnNotify">🔔 แจ้งเตือนบนมือถือเครื่องนี้</button>
+    <button class="btn-sq btn-line" id="btnLine" hidden>💬 รับแจ้งเตือนทาง LINE</button>
+    <p class="hint" id="notifyHint" hidden></p>
   </div>
 
   <p class="foot">🔐 หน้านี้แสดงเฉพาะเลขคิวและขั้นตอน ไม่มีข้อมูลทางการแพทย์<br>QR ใช้ได้เฉพาะวันนี้ · <?= Html::encode(Yii::$app->params['hospitalName']) ?></p>
@@ -87,26 +101,79 @@ $js = <<<JS
   let sent = {}; try { sent = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) {}
   const mark = k => { sent[k] = 1; try { localStorage.setItem(key, JSON.stringify(sent)); } catch(e) {} };
 
-  let swReg = null;
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('{$base}/sw.js').then(r => swReg = r).catch(() => {});
+  const N = {$N};
+  let swReg = null, pushOn = false;
+  const btn = document.getElementById('btnNotify'), btnLine = document.getElementById('btnLine'), hint = document.getElementById('notifyHint');
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !!N.vapid;
+  const b64 = s => { const p = (s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/'); return Uint8Array.from(atob(p), c => c.charCodeAt(0)); };
+  const showHint = t => { hint.textContent = t; hint.hidden = !t; };
 
-  const btn = document.getElementById('btnNotify');
   function syncBtn(){
-    if (!('Notification' in window)) { btn.textContent = 'อุปกรณ์นี้ไม่รองรับการแจ้งเตือน · ดูคิวที่หน้านี้ได้ตลอด'; btn.disabled = true; return; }
-    if (Notification.permission === 'granted') { btn.textContent = '✅ เปิดการแจ้งเตือนแล้ว'; btn.disabled = true; }
+    if (pushOn) { btn.textContent = '✅ เปิดแจ้งเตือนบนเครื่องนี้แล้ว'; btn.disabled = true; return; }
+    if (!canPush && !('Notification' in window)) {
+      btn.textContent = 'เครื่องนี้ไม่รองรับการแจ้งเตือน · ดูคิวที่หน้านี้ได้ตลอด'; btn.disabled = true;
+      if (isIOS && !standalone) showHint('iPhone/iPad: แตะปุ่มแชร์ ⬆️ → "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอน "คิวของฉัน" เพื่อเปิดการแจ้งเตือน' + (N.line ? ' หรือใช้ LINE แทน' : ''));
+      return;
+    }
+    if (Notification.permission === 'denied') { btn.textContent = 'การแจ้งเตือนถูกปิดในการตั้งค่าเบราว์เซอร์'; btn.disabled = true; }
   }
-  btn.addEventListener('click', async () => { try { await Notification.requestPermission(); } catch(e) {} syncBtn(); });
+
+  async function savePush(sub){
+    await SQ.post(N.subscribe, { subscription: JSON.stringify(sub) });
+    pushOn = true; syncBtn();
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('{$base}/sw.js').then(async r => {
+      swReg = r;
+      if (!canPush || Notification.permission !== 'granted') return;
+      // เครื่องนี้เคยเปิดไว้แล้ว: ผูกกับคิว (VN) ของวันนี้ใหม่ทุกครั้งที่เปิดหน้า
+      const ready = await navigator.serviceWorker.ready;
+      const sub = await ready.pushManager.getSubscription();
+      if (sub) savePush(sub).catch(() => {});
+    }).catch(() => {});
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data && e.data.type === 'sq-push') { SQ.toast(e.data.title + ' · ' + e.data.body, 'ok'); if (navigator.vibrate) navigator.vibrate([300,150,300]); }
+    });
+  }
+
+  btn.addEventListener('click', async () => {
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') { syncBtn(); return; }
+      if (canPush) {
+        const ready = await navigator.serviceWorker.ready;
+        const sub = await ready.pushManager.getSubscription() || await ready.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(N.vapid) });
+        await savePush(sub);
+        SQ.toast('เปิดแจ้งเตือนแล้ว ปิดหน้านี้ได้ ระบบจะแจ้งเมื่อใกล้ถึงคิว', 'ok');
+      } else {
+        btn.textContent = '✅ แจ้งเตือนขณะเปิดหน้านี้'; btn.disabled = true;
+      }
+    } catch (e) { SQ.toast(e.message || 'เปิดการแจ้งเตือนไม่สำเร็จ', 'err'); }
+  });
   syncBtn();
+
+  if (N.line) {
+    btnLine.hidden = false;
+    btnLine.addEventListener('click', async () => {
+      try { const r = await SQ.post(N.lineLink); location.href = r.url; }
+      catch (e) { SQ.toast(e.message, 'err'); }
+    });
+  }
 
   function notify(id, title, body){
     if (sent[id]) return; mark(id);
     if (navigator.vibrate) navigator.vibrate([300,150,300,150,600]);
-    if (!('Notification' in window) || Notification.permission !== 'granted') { SQ.toast(title + ' · ' + body, 'ok'); return; }
+    // มี Web Push จากเซิร์ฟเวอร์แล้ว: แสดงในหน้าเว็บอย่างเดียว ไม่เด้งซ้ำกับแจ้งเตือนจากเซิร์ฟเวอร์
+    if (pushOn || !('Notification' in window) || Notification.permission !== 'granted') { SQ.toast(title + ' · ' + body, 'ok'); return; }
     const opt = { body, tag: 'sq', renotify: true, icon: document.querySelector('link[rel=apple-touch-icon]').href, vibrate: [300,150,300] };
     if (swReg && swReg.showNotification) swReg.showNotification(title, opt); else new Notification(title, opt);
   }
 
   function render(d){
+    if (N.line && d.line_linked) { btnLine.textContent = '✅ เชื่อม LINE แล้ว · แจ้งเตือนทาง LINE'; btnLine.disabled = true; }
     if (d.vn_masked) document.getElementById('vn').textContent = 'VN ' + d.vn_masked + ' · อัปเดตสด';
     document.getElementById('name').textContent = d.name_masked || '';
     const hero = document.getElementById('hero'), t = d.ticket;
