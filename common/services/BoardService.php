@@ -204,7 +204,7 @@ class BoardService
             ->orderBy(QueueService::ORDER);
     }
 
-    /** ค่าเฉลี่ยเวลาบริการ 10 คิวล่าสุด (เรียก → เสร็จ) */
+    /** เวลาบริการโดยทั่วไปของ 10 คิวล่าสุด (มัธยฐาน เรียก → เสร็จ) — คิวที่ค้างนานผิดปกติไม่ทำให้ ETA เพี้ยน */
     public function avgServiceSeconds(int $pointId, ?string $roomType = null): int
     {
         $rows = T::find()
@@ -214,7 +214,12 @@ class BoardService
             ->andFilterWhere(['room_type' => $roomType])
             ->orderBy(['finished_at' => SORT_DESC])->limit(10)->column();
         $rows = array_filter(array_map('intval', $rows), fn($s) => $s > 0);
-        return $rows ? (int)(array_sum($rows) / count($rows)) : self::DEFAULT_SERVICE_SECONDS;
+        if (!$rows) {
+            return self::DEFAULT_SERVICE_SECONDS;
+        }
+        sort($rows);
+        $n = count($rows);
+        return (int)($n % 2 ? $rows[intdiv($n, 2)] : ($rows[$n / 2 - 1] + $rows[$n / 2]) / 2);
     }
 
     /** เวลารอเฉลี่ยวันนี้ (เข้าคิว → ถูกเรียก) */

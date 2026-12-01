@@ -92,13 +92,39 @@ final class AdminAccessCest
         $I->assertNotNull(AdminAudit::findOne(['entity' => 'announcement', 'entity_id' => (string)$a->id, 'action' => 'create']));
     }
 
-    public function executiveHasNoQueueAccess(FunctionalTester $I): void
+    public function executiveSeesReportsOnly(FunctionalTester $I): void
     {
         $this->as($I, 'exec');
         $this->denied($I, '/station/index');
         $this->denied($I, '/admin/announcement/index');
         $I->amOnRoute('/site/index');
-        $I->see('ยังไม่มีเมนูที่ใช้ได้');
+        $I->see('Dashboard วันนี้');
+        $this->allowed($I, '/report/today');
+        $json = json_decode($I->grabPageSource(), true);
+        $I->assertSame(date('Y-m-d'), $json['date']);
+        $I->assertArrayHasKey('points', $json);
+        $I->amOnRoute('/report/range', ['from' => date('Y-m-d', strtotime('-6 days')), 'to' => date('Y-m-d')]);
+        $I->see('รายงานย้อนหลัง');
+        $I->see('สรุปรายจุดบริการ');
+        $I->amOnRoute('/report/export', ['from' => date('Y-m-d'), 'to' => date('Y-m-d')]);
+        $I->seeResponseCodeIs(200);
+        $I->assertStringStartsWith('PK', $I->grabPageSource());   // ไฟล์ xlsx (zip)
+    }
+
+    public function staffAndDoctorCannotSeeReports(FunctionalTester $I): void
+    {
+        foreach (['nurse', 'doctor'] as $u) {
+            $this->as($I, $u);
+            $this->denied($I, '/report/index');
+            $this->denied($I, '/report/export');
+        }
+    }
+
+    public function reportRangeIsCapped(FunctionalTester $I): void
+    {
+        $this->as($I, 'admin');
+        $I->amOnRoute('/report/range', ['from' => '2025-01-01', 'to' => '2026-11-30']);
+        $I->see('เลือกได้ไม่เกิน 93 วัน');
     }
 
     public function sidebarShowsOnlyPermittedMenus(FunctionalTester $I): void

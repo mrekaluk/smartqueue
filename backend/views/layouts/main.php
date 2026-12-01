@@ -20,6 +20,7 @@ $can = fn(string ...$perms) => array_filter($perms, fn($p) => Yii::$app->user->c
 $nav = array_filter([
     $can(Rbac::QUEUE_OPERATE) ? ['station', '📣', 'เรียกคิว', ['/station/index']] : null,
     $can(Rbac::SLIP_VIEW) ? ['slip', '🖨️', 'ใบนำทาง (ทดสอบ)', ['/slip/index']] : null,
+    $can(Rbac::REPORT_VIEW) ? ['report', '📊', 'Dashboard / รายงาน', ['/report/index']] : null,
 ]);
 $admin = array_filter([
     $can(Rbac::MASTER_MANAGE) ? ['admin/point', '🏥', 'จุดบริการ', ['/admin/point/index']] : null,
@@ -62,7 +63,6 @@ $admin = array_filter([
         <?php foreach ($nav as [$id, $ic, $label, $url]): ?>
             <a class="nav-i <?= $route === $id ? 'on' : '' ?>" href="<?= Url::to($url) ?>"><span><?= $ic ?></span><?= $label ?></a>
         <?php endforeach ?>
-        <?php if ($can(Rbac::REPORT_VIEW)): ?><span class="soon">📊 Dashboard <small>(เร็ว ๆ นี้)</small></span><?php endif ?>
         <?php if ($admin): ?>
             <div class="sec">ตั้งค่า</div>
             <?php foreach ($admin as [$id, $ic, $label, $url]): ?>

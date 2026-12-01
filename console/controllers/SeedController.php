@@ -158,4 +158,115 @@ class SeedController extends Controller
             'birthdate' => date('Y-m-d', strtotime("-{$ageDays} days")),
         ];
     }
+
+    /**
+     * ข้อมูลย้อนหลังจำลอง (dev/demo เท่านั้น) สำหรับ Dashboard/รายงาน: วันจันทร์–ศุกร์ ย้อนหลัง N วัน
+     * คนมาเยอะช่วง 8–10 โมง ต่อคิวตามจำนวนห้องที่มีจริง เวลาบริการสุ่มแบบ log-normal และมีคนไม่มาตามเรียกบ้าง
+     * รันซ้ำได้ (ลบของเดิมของวันที่เหล่านั้นก่อน — เฉพาะ VN ที่ขึ้นต้นด้วยรหัสวัน + 9)
+     */
+    public function actionHistory(int $days = 21): int
+    {
+        if (YII_ENV_PROD) {
+            $this->stderr("ปฏิเสธ: ห้ามสร้างข้อมูลจำลองบน production\n", Console::FG_RED);
+            return ExitCode::NOPERM;
+        }
+        $db = Yii::$app->db;
+        $routes = Route::find()->with('steps.servicePoint')->where(['is_active' => 1])->orderBy('id')->all();
+        $rooms = $roomName = [];
+        foreach (ServiceRoom::find()->all() as $r) {
+            $rooms[$r->service_point_id][$r->room_type][] = (int)$r->id;
+            $roomName[$r->id] = $r->name;
+        }
+        $mean = ['screen' => 4.0, 'exam' => 9.0, 'vaccine' => 5.0, 'cashier' => 2.5];   // นาที
+        $logn = function (float $m) {                                                 // log-normal, sigma 0.45
+            $z = sqrt(-2 * log(max(1e-9, mt_rand() / mt_getrandmax()))) * cos(2 * M_PI * mt_rand() / mt_getrandmax());
+            return (int)round($m * 60 * exp(0.45 * $z - 0.1));
+        };
+        mt_srand(20261130);
+        $made = 0;
+        for ($back = $days; $back >= 1; $back--) {
+            $ts = strtotime("-{$back} days 00:00:00");
+            if ((int)date('N', $ts) >= 6) {
+                continue;
+            }
+            $date = date('Y-m-d', $ts);
+            $yymmdd = sprintf('%02d', ((int)date('Y', $ts) + 543) % 100) . date('md', $ts);
+            $db->createCommand()->delete('{{%queue_ticket}}', ['and', ['queue_date' => $date], ['like', 'vn', $yymmdd . '9%', false]])->execute();
+
+            $n = mt_rand(45, 80);
+            $visits = [];
+            for ($i = 1; $i <= $n; $i++) {
+                // เวลามาถึงแบบสามเหลี่ยม 07:30–11:45 ยอด 08:45
+                $u = mt_rand() / mt_getrandmax();
+                $a = 7.5; $b = 11.75; $c = 8.75;
+                $h = $u < ($c - $a) / ($b - $a) ? $a + sqrt($u * ($b - $a) * ($c - $a)) : $b - sqrt((1 - $u) * ($b - $a) * ($b - $c));
+                $route = $routes[mt_rand(1, 100) <= 62 ? 0 : min(1, count($routes) - 1)];
+                $vn = $yymmdd . '9' . sprintf('%05d', $i);
+                $hn = sprintf('66%07d', 50000 + ($back * 97 + $i * 13) % 40000);
+                $age = mt_rand(30, 12 * 365);
+                $person = self::demoPerson($i);
+                $db->createCommand()->upsert('{{%patient}}', ['hn' => $hn, 'pname' => $person['pname'], 'fname' => $person['fname'], 'lname' => $person['lname'],
+                    'birthdate' => date('Y-m-d', $ts - $age * 86400)], false)->execute();
+                $db->createCommand()->upsert('{{%visit}}', ['vn' => $vn, 'hn' => $hn, 'route_id' => $route->id, 'visit_date' => $date], false)->execute();
+                $visits[] = ['vn' => $vn, 'route' => $route, 'ready' => $ts + (int)($h * 3600), 'prio' => $age < 365 ? 1 : 0, 'alive' => true, 'nums' => []];
+            }
+
+            $counter = [];
+            $maxSteps = max(array_map(fn($r) => count($r->steps), $routes));
+            for ($k = 0; $k < $maxSteps; $k++) {
+                $lanes = [];   // (point, room_type) => visits ที่ถึงขั้นนี้
+                foreach ($visits as $vi => $v) {
+                    $step = $v['route']->steps[$k] ?? null;
+                    if (!$v['alive'] || !$step || ($step->is_optional && mt_rand(1, 100) > 72)) {
+                        $visits[$vi]['alive'] = false;   // จบเส้นทาง / ข้ามขั้น "ถ้ามี" (ขั้นสุดท้าย)
+                        continue;
+                    }
+                    $lanes[$step->service_point_id . '|' . $step->room_type][] = $vi;
+                }
+                foreach ($lanes as $key => $members) {
+                    [$pid, $type] = explode('|', $key);
+                    $servers = $rooms[$pid][$type] ?? [];
+                    if (!$servers) {
+                        continue;
+                    }
+                    $free = array_fill(0, count($servers), 0);
+                    usort($members, fn($x, $y) => $visits[$x]['ready'] <=> $visits[$y]['ready']);
+                    foreach ($members as $vi) {
+                        $v = &$visits[$vi];
+                        $step = $v['route']->steps[$k];
+                        $point = $step->servicePoint;
+                        $v['nums'][$pid] ??= $point->prefix . str_pad((string)($counter[$pid] = ($counter[$pid] ?? 0) + 1), 3, '0', STR_PAD_LEFT);
+                        $s = array_keys($free, min($free))[0];
+                        $called = max($v['ready'], $free[$s]) + mt_rand(5, 40);
+                        $noshow = $type === 'exam' && mt_rand(1, 100) <= 3;
+                        $finish = $noshow ? null : $called + max(45, $logn($mean[$type]));
+                        $db->createCommand()->insert('{{%queue_ticket}}', [
+                            'vn' => $v['vn'], 'queue_date' => $date, 'service_point_id' => $pid, 'service_room_id' => $noshow ? null : $servers[$s],
+                            'room_type' => $type, 'queue_no' => $v['nums'][$pid], 'step_no' => $step->step_no, 'priority' => $v['prio'],
+                            'status' => $noshow ? 'SKIPPED' : 'COMPLETED', 'call_count' => $noshow ? 3 : 1,
+                            'checkin_at' => date('Y-m-d H:i:s', $v['ready']), 'called_at' => date('Y-m-d H:i:s', $called),
+                            'served_at' => $noshow ? null : date('Y-m-d H:i:s', $called + 20), 'finished_at' => $finish ? date('Y-m-d H:i:s', $finish) : null,
+                        ])->execute();
+                        $tid = (int)$db->getLastInsertID();
+                        $ev = [[$v['ready'], 'checkin', null], [$called, 'call', ['room' => $roomName[$servers[$s]]]]];
+                        $ev[] = $noshow ? [$called + 300, 'skip', null] : [$finish, 'finish', null];
+                        foreach ($ev as [$t, $act, $payload]) {
+                            $db->createCommand()->insert('{{%queue_event}}', ['queue_ticket_id' => $tid, 'service_point_id' => $pid, 'action' => $act,
+                                'payload' => $payload ? json_encode($payload) : null, 'created_at' => date('Y-m-d H:i:s', $t)])->execute();
+                        }
+                        if ($noshow) {
+                            $v['alive'] = false;
+                        } else {
+                            $free[$s] = $finish;
+                            $v['ready'] = $finish + mt_rand(30, 180);
+                        }
+                        unset($v);
+                        $made++;
+                    }
+                }
+            }
+        }
+        $this->stdout("✔ ข้อมูลย้อนหลังจำลอง {$days} วัน (จ.–ศ.): {$made} คิว\n", Console::FG_GREEN);
+        return ExitCode::OK;
+    }
 }

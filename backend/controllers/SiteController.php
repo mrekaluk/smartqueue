@@ -71,6 +71,9 @@ class SiteController extends Controller
         if ($u->can(Rbac::QUEUE_OPERATE)) {
             return $this->redirect(['station/index']);
         }
+        if ($u->can(Rbac::REPORT_VIEW)) {
+            return $this->redirect(['report/index']);
+        }
         if ($u->can(Rbac::MASTER_MANAGE) || $u->can(Rbac::ANNOUNCEMENT_MANAGE) || $u->can(Rbac::USER_MANAGE)) {
             return $this->redirect(['admin/default/index']);
         }
