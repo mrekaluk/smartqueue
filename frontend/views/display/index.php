@@ -15,6 +15,14 @@ $logo = $this->assetManager->getPublishedUrl((new LiquidAsset())->sourcePath) . 
 $dataUrl = Url::to(array_filter(['display/data', 'p' => $point->code, 'device' => $device]));
 $poll = (int)(Yii::$app->params['queue.pollSeconds'] ?? 3);
 $rt = RealtimeAsset::client($this, [Realtime::pointChannel($point->code)], Url::to(['display/rt-token', 'p' => $point->code]));
+$tv = yii\helpers\Json::htmlEncode([
+    'audio' => Yii::getAlias('@web/audio/th'),
+    'status' => Url::to(['display/status']),
+    'device' => $device,
+    'test' => (bool)Yii::$app->request->get('test'),
+    'sampleNo' => $point->prefix . '001',
+    'sampleRoom' => $point->rooms[0]->name ?? '',
+]);
 ?>
 <style>
 /* 1920×1080 canvas scaled to fit any TV */
@@ -123,10 +131,34 @@ $js = <<<JS
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let lastCallId = null, unlocked = false, queue = [], speaking = false;
 
+  const TV = {$tv};
+  let voiceMode = null, wake = null;
+  /** รายงานโหมดเสียงของจอนี้ไปหน้าตั้งค่า "จอทีวี" (ตรวจ Android TV จริงจากระยะไกลได้) */
+  function report(){
+    if (!TV.device) return;
+    const m = SQ.voiceMode(TV.sampleRoom);
+    if (m === voiceMode) return; voiceMode = m;
+    SQ.post(TV.status, { device: TV.device, voice: m, thai: SQ.hasThaiVoice() ? 1 : 0, ua: navigator.userAgent.slice(0, 180),
+      screen: screen.width + 'x' + screen.height }).catch(() => {});
+  }
+  async function keepAwake(){ try { if ('wakeLock' in navigator && document.visibilityState === 'visible') wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
+  document.addEventListener('visibilitychange', keepAwake);
+  if (window.speechSynthesis) speechSynthesis.addEventListener?.('voiceschanged', () => unlocked && report());
+  SQ.loadVoice(TV.audio);
+  setInterval(() => SQ.loadVoice(TV.audio).then(() => unlocked && report()), 15 * 60 * 1000);   // ชื่อห้องเปลี่ยน → ไฟล์เสียงใหม่
+
   const unlock = document.getElementById('unlock');
-  function doUnlock(){ SQ.unlockAudio(); unlocked = true; unlock.remove(); speechSynthesis.getVoices(); }
+  async function doUnlock(){
+    if (!unlock.isConnected) return;
+    SQ.unlockAudio(); unlocked = true; unlock.remove();
+    window.speechSynthesis?.getVoices();
+    keepAwake();
+    await SQ.loadVoice(TV.audio);   // preload ไฟล์เสียงหลังเปิด AudioContext
+    report(); setTimeout(report, 3000);
+    if (TV.test) { await SQ.testVoice(); queue.push({ queue_no: TV.sampleNo, room: TV.sampleRoom, test: true }); playQueue(); }
+  }
   unlock.addEventListener('click', doUnlock);
-  addEventListener('keydown', e => { if (unlock.isConnected) doUnlock(); });
+  addEventListener('keydown', () => doUnlock());
 
   async function playQueue(){
     if (speaking || !queue.length) return; speaking = true;
@@ -135,7 +167,7 @@ $js = <<<JS
     document.getElementById('coNo').textContent = c.queue_no;
     document.getElementById('coTo').textContent = 'ที่ ' + c.room;
     co.classList.add('show');
-    if (unlocked) await SQ.announce(c.queue_no, c.room);
+    if (unlocked) { await SQ.announce(c.queue_no, c.room); report(); }
     setTimeout(() => { co.classList.remove('show'); speaking = false; playQueue(); }, 7000);
   }
 

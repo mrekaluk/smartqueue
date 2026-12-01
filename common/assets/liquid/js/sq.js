@@ -91,21 +91,106 @@ window.SQ = (function () {
     return new Promise(r => setTimeout(r, 1400));
   }
   const TH_DIGIT = ['ศูนย์', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'];
-  const TH_LETTER = { K: 'เค', W: 'ดับเบิลยู', F: 'เอฟ', A: 'เอ', B: 'บี', C: 'ซี' };
+  const TH_LETTER = { A: 'เอ', B: 'บี', C: 'ซี', D: 'ดี', E: 'อี', F: 'เอฟ', G: 'จี', H: 'เอช', I: 'ไอ', J: 'เจ', K: 'เค', L: 'แอล', M: 'เอ็ม',
+    N: 'เอ็น', O: 'โอ', P: 'พี', Q: 'คิว', R: 'อาร์', S: 'เอส', T: 'ที', U: 'ยู', V: 'วี', W: 'ดับเบิลยู', X: 'เอ็กซ์', Y: 'วาย', Z: 'แซด' };
   function spellQueue(q) { return q.split('').map(ch => TH_LETTER[ch] || TH_DIGIT[+ch] || ch).join(' '); }
-  function thaiVoice() { return speechSynthesis.getVoices().find(v => /^th/i.test(v.lang)); }
-  function speak(text, times) {
-    if (!('speechSynthesis' in window)) return;
-    for (let i = 0; i < (times || 2); i++) {
+  function thaiVoice() { return 'speechSynthesis' in window ? speechSynthesis.getVoices().find(v => /^th/i.test(v.lang)) : null; }
+  function speakOnce(text) {
+    return new Promise(res => {
+      if (!('speechSynthesis' in window)) return res(false);
       const u = new SpeechSynthesisUtterance(text); u.lang = 'th-TH'; u.rate = .9;
       const v = thaiVoice(); if (v) u.voice = v;
+      const t = setTimeout(() => res(true), 8000);   // บาง WebView ไม่ยิง onend
+      u.onend = u.onerror = () => { clearTimeout(t); res(true); };
       speechSynthesis.speak(u);
-    }
+    });
   }
-  async function announce(queueNo, room) {
-    await chime();
-    speak('ขอเชิญหมายเลข ' + spellQueue(queueNo) + ' ที่ ' + room, 2);
+  async function speak(text, times) { for (let i = 0; i < (times || 2); i++) await speakOnce(text); }
+
+  /* ---- ไฟล์เสียงจากเซิร์ฟเวอร์ (php yii tts/build): ต่อ "ขอเชิญหมายเลข + อักษร + ตัวเลข + ที่ + ห้อง" ---- */
+  const voice = { base: null, m: null, buf: {} };
+  async function loadVoice(base) {
+    voice.base = base;
+    try {
+      const r = await fetch(base + '/manifest.json?_=' + Date.now(), { cache: 'no-store' });
+      voice.m = r.ok ? await r.json() : null;
+    } catch (e) { voice.m = null; }
+    if (voice.m && audioCtx) Object.values(voice.m.clips).forEach(f => clip(f).catch(() => {}));   // preload
+    return voice.m;
+  }
+  /** ตัดช่วงเงียบหัว/ท้ายไฟล์ ให้ต่อกันแล้วฟังเป็นประโยคเดียว */
+  function trim(b) {
+    const d = b.getChannelData(0), th = 0.012, pad = Math.floor(b.sampleRate * 0.03);
+    let s = 0, e = d.length - 1;
+    while (s < e && Math.abs(d[s]) < th) s++;
+    while (e > s && Math.abs(d[e]) < th) e--;
+    s = Math.max(0, s - pad); e = Math.min(d.length, e + pad);
+    const out = audioCtx.createBuffer(b.numberOfChannels, Math.max(1, e - s), b.sampleRate);
+    for (let c = 0; c < b.numberOfChannels; c++) out.copyToChannel(b.getChannelData(c).subarray(s, e), c);
+    return out;
+  }
+  function clip(file) {
+    return voice.buf[file] ||= fetch(voice.base + '/' + file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(a => new Promise((ok, bad) => audioCtx.decodeAudioData(a, ok, bad))).then(trim)
+      .catch(e => { delete voice.buf[file]; throw e; });
+  }
+  async function playClips(files) {
+    const bufs = await Promise.all(files.map(clip));
+    let t = audioCtx.currentTime + 0.05;
+    bufs.forEach(b => { const src = audioCtx.createBufferSource(); src.buffer = b; src.connect(audioCtx.destination); src.start(t); t += b.duration + 0.06; });
+    await new Promise(r => setTimeout(r, (t - audioCtx.currentTime) * 1000 + 50));
+  }
+  /** ไฟล์ของเลขคิว (null = ไม่ครบ) และไฟล์ชื่อห้อง (null = ไม่มี) */
+  function plan(queueNo) {
+    const c = voice.m && voice.m.clips; if (!c || !c.intro) return null;
+    const parts = [c.intro];
+    for (const ch of String(queueNo)) {
+      const f = /\d/.test(ch) ? c['digit-' + ch] : c['letter-' + ch.toUpperCase()];
+      if (!f) return null;
+      parts.push(f);
+    }
+    return parts;
   }
 
-  return { toast, post, poll, unlockAudio, chime, speak, announce, spellQueue, hasThaiVoice: () => !!thaiVoice() };
+  /**
+   * โหมดเสียงที่จอนี้ใช้ได้ (รายงานไปหน้าตั้งค่าจอทีวี):
+   * clips = ไฟล์ครบ · clips+speech = ไฟล์เลขคิว + ชื่อห้องด้วยเสียงเครื่อง · speech = เสียงพูดของเครื่อง · chime = ดิ๊งด่องอย่างเดียว
+   */
+  function voiceMode(room) {
+    if (!audioCtx) return 'locked';
+    if (plan('A1')) return !room || (voice.m.rooms && voice.m.rooms[room]) ? 'clips' : (thaiVoice() ? 'clips+speech' : 'clips-number');
+    return thaiVoice() ? 'speech' : 'chime';
+  }
+
+  async function announce(queueNo, room, times) {
+    await chime();
+    const parts = plan(queueNo), roomFile = voice.m && voice.m.rooms ? voice.m.rooms[room] : null;
+    for (let i = 0; i < (times || 2); i++) {
+      try {
+        if (parts && (roomFile || !thaiVoice())) {
+          await playClips(roomFile ? parts.concat([voice.m.clips.at, roomFile]) : parts);   // ไม่มีไฟล์ห้อง+ไม่มีเสียงไทย: บอกแค่เลขคิว (จอแสดงห้อง)
+        } else if (parts) {
+          await playClips(parts.concat(voice.m.clips.at ? [voice.m.clips.at] : []));
+          await speakOnce(room);
+        } else if (thaiVoice()) {
+          await speakOnce('ขอเชิญหมายเลข ' + spellQueue(queueNo) + ' ที่ ' + room);
+        } else {
+          return 'chime';
+        }
+      } catch (e) {
+        await speakOnce('ขอเชิญหมายเลข ' + spellQueue(queueNo) + ' ที่ ' + room);
+      }
+      await new Promise(r => setTimeout(r, 500));
+    }
+    return voiceMode(room);
+  }
+
+  async function testVoice() {
+    await chime();
+    const f = voice.m && voice.m.clips && voice.m.clips.test;
+    if (f) { try { await playClips([f]); return; } catch (e) {} }
+    await speakOnce('ทดสอบเสียงเรียกคิว');
+  }
+
+  return { toast, post, poll, unlockAudio, chime, speak, announce, spellQueue, loadVoice, voiceMode, testVoice, hasThaiVoice: () => !!thaiVoice() };
 })();

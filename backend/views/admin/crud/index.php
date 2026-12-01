@@ -13,6 +13,7 @@ $models = $provider->getModels();
 ?>
 <?= $this->render('@backend/views/admin/_head', ['icon' => $c->icon, 'title' => $c->title, 'action' => Html::a('＋ เพิ่ม' . $c->noun, ['create'], ['class' => 'btn-sq c-teal'])]) ?>
 
+<?php if ($n = $c->notice()): ?><div class="admin-flash err"><?= $n ?></div><?php endif ?>
 <section class="glass admin-card">
   <table class="table admin-table">
     <thead><tr>

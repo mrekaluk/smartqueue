@@ -1,0 +1,5 @@
+# ไฟล์เสียงที่สร้างจาก TTS (สร้างใหม่ด้วย php yii tts/build) — ไฟล์อัดเองใน custom/ ให้ commit ได้
+*.m4a
+*.wav
+*.aiff
+manifest.json

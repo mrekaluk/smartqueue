@@ -73,6 +73,17 @@ abstract class CrudController extends Controller
         return isset($m->service_point_id) ? [(int)$m->service_point_id] : [];
     }
 
+    /** ข้อความแจ้งเตือนด้านบนหน้ารายการ (null = ไม่มี) */
+    public function notice(): ?string
+    {
+        return null;
+    }
+
+    /** เรียกหลังเพิ่ม/แก้/ลบสำเร็จ */
+    protected function afterChange(?ActiveRecord $m): void
+    {
+    }
+
     public function newModel(): ActiveRecord
     {
         return new $this->modelClass();
@@ -110,6 +121,7 @@ abstract class CrudController extends Controller
             $m->delete();
             AdminAudit::record('delete', $this->entity(), $id, "ลบ{$this->noun} {$label}", $snapshot);
             $this->notifyDisplays($points);
+            $this->afterChange(null);
             Yii::$app->session->setFlash('success', "ลบ {$label} แล้ว");
         } catch (IntegrityException) {
             Yii::$app->session->setFlash('error', "ลบ {$label} ไม่ได้ เพราะมีข้อมูลอื่นอ้างอิงอยู่ ให้ปิดใช้งานแทน");
@@ -134,6 +146,7 @@ abstract class CrudController extends Controller
             if ($changes || $isNew) {
                 AdminAudit::record($isNew ? 'create' : 'update', $this->entity(), $m->primaryKey, ($isNew ? 'เพิ่ม' : 'แก้ไข') . "{$this->noun} {$this->label($m)}", $changes);
                 $this->notifyDisplays(array_merge($before, $this->affectedPoints($m)));
+                $this->afterChange($m);
             }
             Yii::$app->session->setFlash('success', ($isNew ? 'เพิ่ม ' : 'บันทึก ') . $this->label($m) . ' แล้ว');
             return $this->redirect(['index']);

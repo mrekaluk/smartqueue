@@ -45,6 +45,31 @@ class DisplayController extends Controller
         return $this->board->display($this->findPoint($p));
     }
 
+    /** จอรายงานโหมดเสียง/อุปกรณ์ (แสดงในหน้าตั้งค่า "จอทีวี") */
+    public function actionStatus()
+    {
+        Yii::$app->response->format = Response::FORMAT_JSON;
+        $req = Yii::$app->request;
+        if (!$req->isPost) {
+            throw new \yii\web\MethodNotAllowedHttpException();
+        }
+        $d = DisplayDevice::findOne(['device_key' => (string)$req->post('device')]);
+        if (!$d) {
+            return ['ok' => false];
+        }
+        $voice = (string)$req->post('voice');
+        $d->layout_config = array_merge((array)$d->layout_config, [
+            'voice' => in_array($voice, ['clips', 'clips+speech', 'clips-number', 'speech', 'chime', 'locked'], true) ? $voice : 'unknown',
+            'thai' => (bool)$req->post('thai'),
+            'ua' => mb_substr((string)$req->post('ua'), 0, 180),
+            'screen' => mb_substr((string)$req->post('screen'), 0, 20),
+            'reported_at' => date('Y-m-d H:i:s'),
+        ]);
+        $d->last_seen_at = date('Y-m-d H:i:s');
+        $d->save(false);
+        return ['ok' => true];
+    }
+
     /** ต่ออายุ connection token ของ Centrifugo (centrifuge-js เรียกเองก่อนหมดอายุ) */
     public function actionRtToken(string $p)
     {

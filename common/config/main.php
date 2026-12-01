@@ -30,6 +30,7 @@ return [
                 \Yii::$container->get(\common\services\Realtime::class),
             ),
             \common\services\BoardService::class => \common\services\BoardService::class,
+            \common\services\VoiceClips::class => static fn() => \common\services\VoiceClips::fromParams(\Yii::$app->params),
             // null เมื่อยังไม่ได้ตั้งค่า LINE OA
             \common\services\notify\LineClient::class => static function () {
                 $p = \Yii::$app->params;

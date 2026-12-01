@@ -11,7 +11,7 @@ class LiquidAsset extends AssetBundle
 {
     public $sourcePath = '@common/assets/liquid';
     public $css = [
-        'https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap',
+        'css/fonts.css',   // self-hosted (ไม่พึ่ง Google Fonts)
         'css/liquid.css',
     ];
     public $js = ['js/sq.js'];

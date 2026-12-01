@@ -8,4 +8,6 @@ return [
     // 'centrifugo.apiKey' => '',
     // 'centrifugo.hmacSecret' => '',
     // แจ้งเตือน Web Push: php yii notify/vapid แล้วใส่ push.vapidPublicKey / push.vapidPrivateKey
+    // เสียงเรียกคิว: บน Mac ใช้ 'say' ได้เลย (php yii tts/build)
+    // 'tts.engine' => 'say',
 ];

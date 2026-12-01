@@ -60,6 +60,15 @@ class RoomController extends CrudController
         ];
     }
 
+    /** ชื่อห้องคือคำที่เสียงเรียกอ่าน → สร้างไฟล์เสียงใหม่ทันทีถ้าเซิร์ฟเวอร์มี TTS */
+    protected function afterChange(?ActiveRecord $m): void
+    {
+        $v = Yii::$container->get(\common\services\VoiceClips::class);
+        if ($v->engineAvailable()) {
+            $v->build();
+        }
+    }
+
     public function deleteBlocker(ActiveRecord $m): ?string
     {
         return QueueTicket::find()->where(['service_room_id' => $m->id])->exists() ? 'มีประวัติคิวของห้องนี้แล้ว ให้ปิดห้องแทน' : null;

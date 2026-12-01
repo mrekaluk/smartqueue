@@ -40,4 +40,9 @@ return [
     'line.channelSecret' => '',       // LINE Developers → Messaging API channel
     'line.channelAccessToken' => '',
     'line.basicId' => '',             // เช่น @123abcde
+
+    // เสียงเรียกคิวภาษาไทยของจอทีวี (php yii tts/build) — say = macOS (เสียง Kanya), espeak = espeak-ng, none = ใช้ไฟล์อัดเองเท่านั้น
+    'tts.engine' => 'none',
+    'tts.voice' => 'Kanya',
+    'tts.rate' => 165,
 ];
