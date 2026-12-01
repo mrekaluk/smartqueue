@@ -137,9 +137,10 @@ $js = <<<JS
   function report(){
     if (!TV.device) return;
     const m = SQ.voiceMode(TV.sampleRoom);
-    if (m === voiceMode) return; voiceMode = m;
+    if (m === voiceMode) return;
+    // จำว่ารายงานแล้วเมื่อส่งสำเร็จเท่านั้น (ทีวีเปิดตอน Wi-Fi ยังไม่พร้อม → ส่งใหม่รอบถัดไป)
     SQ.post(TV.status, { device: TV.device, voice: m, thai: SQ.hasThaiVoice() ? 1 : 0, ua: navigator.userAgent.slice(0, 180),
-      screen: screen.width + 'x' + screen.height }).catch(() => {});
+      screen: screen.width + 'x' + screen.height }).then(() => { voiceMode = m; }).catch(() => {});
   }
   async function keepAwake(){ try { if ('wakeLock' in navigator && document.visibilityState === 'visible') wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
   document.addEventListener('visibilitychange', keepAwake);

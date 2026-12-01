@@ -130,9 +130,13 @@ window.SQ = (function () {
     return out;
   }
   function clip(file) {
-    return voice.buf[file] ||= fetch(voice.base + '/' + file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-      .then(a => new Promise((ok, bad) => audioCtx.decodeAudioData(a, ok, bad))).then(trim)
-      .catch(e => { delete voice.buf[file]; throw e; });
+    // ไม่ใช้ ||= (ต้องการ Chrome 85) — WebView ของ Android TV บางรุ่นยังเก่ากว่านั้น
+    if (!voice.buf[file]) {
+      voice.buf[file] = fetch(voice.base + '/' + file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(a => new Promise((ok, bad) => audioCtx.decodeAudioData(a, ok, bad))).then(trim)
+        .catch(e => { delete voice.buf[file]; throw e; });
+    }
+    return voice.buf[file];
   }
   async function playClips(files) {
     const bufs = await Promise.all(files.map(clip));

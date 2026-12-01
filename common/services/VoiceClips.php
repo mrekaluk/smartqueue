@@ -161,7 +161,8 @@ class VoiceClips
     private function prune(array $keep): void
     {
         $keep = array_flip(array_map(fn($f) => strtok($f, '?'), $keep));
-        foreach (glob($this->dir . '/*.{m4a,wav}', GLOB_BRACE) ?: [] as $f) {
+        // ไม่ใช้ GLOB_BRACE: ไม่มีบน Alpine (musl)
+        foreach (array_merge(glob($this->dir . '/*.m4a') ?: [], glob($this->dir . '/*.wav') ?: []) as $f) {
             if (!isset($keep[basename($f)])) {
                 @unlink($f);
             }
