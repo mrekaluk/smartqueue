@@ -19,6 +19,12 @@ final class LoginCest
         ];
     }
 
+    public function _before(FunctionalTester $I): void
+    {
+        \common\rbac\Rbac::sync();
+        \common\rbac\Rbac::assign(\common\models\User::findByUsername('erau'), \common\models\User::ROLE_STAFF);
+    }
+
     public function loginUser(FunctionalTester $I): void
     {
         $I->amOnRoute('/site/login');

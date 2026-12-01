@@ -19,6 +19,11 @@ return [
         '@npm'   => '@vendor/npm-asset',
     ],
     'controllerMap' => [
+        // ตาราง RBAC ของ Yii (m140506…) + migration ของ SmartQueue
+        'migrate' => [
+            'class' => \yii\console\controllers\MigrateController::class,
+            'migrationPath' => ['@yii/rbac/migrations', '@console/migrations'],
+        ],
         'fixture' => [
             'class' => \yii\console\controllers\FixtureController::class,
             'namespace' => 'common\fixtures',

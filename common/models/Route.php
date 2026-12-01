@@ -22,10 +22,16 @@ class Route extends ActiveRecord
     public function rules()
     {
         return [
+            [['name'], 'trim'],
             [['name'], 'required'],
             [['name'], 'string', 'max' => 100],
-            [['is_active'], 'integer'],
+            [['is_active'], 'boolean'],
         ];
+    }
+
+    public function attributeLabels()
+    {
+        return ['name' => 'ชื่อเส้นทาง', 'is_active' => 'เปิดใช้งาน'];
     }
 
     public function getSteps()

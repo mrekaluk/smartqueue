@@ -6,6 +6,7 @@
 use backend\assets\AppAsset;
 use common\assets\LiquidAsset;
 use common\models\User;
+use common\rbac\Rbac;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -14,11 +15,21 @@ LiquidAsset::register($this);
 $logo = $this->assetManager->getPublishedUrl((new LiquidAsset())->sourcePath) . '/img/moph-logo.png';
 /** @var User|null $me */
 $me = Yii::$app->user->identity;
-$route = Yii::$app->controller->id;
-$nav = [
-    ['station', '📣', 'เรียกคิว', ['station/index']],
-    ['slip', '🖨️', 'ใบนำทาง (ทดสอบ)', ['slip/index']],
-];
+$route = Yii::$app->controller->uniqueId;
+$can = fn(string ...$perms) => array_filter($perms, fn($p) => Yii::$app->user->can($p)) !== [];
+$nav = array_filter([
+    $can(Rbac::QUEUE_OPERATE) ? ['station', '📣', 'เรียกคิว', ['/station/index']] : null,
+    $can(Rbac::SLIP_VIEW) ? ['slip', '🖨️', 'ใบนำทาง (ทดสอบ)', ['/slip/index']] : null,
+]);
+$admin = array_filter([
+    $can(Rbac::MASTER_MANAGE) ? ['admin/point', '🏥', 'จุดบริการ', ['/admin/point/index']] : null,
+    $can(Rbac::MASTER_MANAGE) ? ['admin/room', '🚪', 'ห้องบริการ', ['/admin/room/index']] : null,
+    $can(Rbac::MASTER_MANAGE) ? ['admin/route', '🧭', 'เส้นทางบริการ', ['/admin/route/index']] : null,
+    $can(Rbac::ANNOUNCEMENT_MANAGE) ? ['admin/announcement', '📢', 'ประกาศบนจอ', ['/admin/announcement/index']] : null,
+    $can(Rbac::MASTER_MANAGE) ? ['admin/display', '📺', 'จอทีวี', ['/admin/display/index']] : null,
+    $can(Rbac::USER_MANAGE) ? ['admin/user', '👥', 'ผู้ใช้และสิทธิ์', ['/admin/user/index']] : null,
+    $can(Rbac::AUDIT_VIEW) ? ['admin/audit', '📜', 'ประวัติการแก้ไข', ['/admin/audit/index']] : null,
+]);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -31,7 +42,7 @@ $nav = [
     <?php $this->head() ?>
     <style>
     .shell{display:grid;grid-template-columns:240px 1fr;gap:20px;padding:20px;min-height:100vh}
-    .side{padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:20px;height:calc(100vh - 40px)}
+    .side{padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:20px;height:calc(100vh - 40px);overflow-y:auto}
     .side .brand{padding:0 6px 16px}
     .side a.nav-i{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;color:var(--ink);text-decoration:none;font-family:'Prompt';font-weight:500}
     .side a.nav-i:hover{background:rgba(255,255,255,.6)}
@@ -51,8 +62,13 @@ $nav = [
         <?php foreach ($nav as [$id, $ic, $label, $url]): ?>
             <a class="nav-i <?= $route === $id ? 'on' : '' ?>" href="<?= Url::to($url) ?>"><span><?= $ic ?></span><?= $label ?></a>
         <?php endforeach ?>
-        <span class="soon">📊 Dashboard <small>(เฟส 2)</small></span>
-        <span class="soon">⚙️ ตั้งค่าจุดบริการ <small>(เฟส 2)</small></span>
+        <?php if ($can(Rbac::REPORT_VIEW)): ?><span class="soon">📊 Dashboard <small>(เร็ว ๆ นี้)</small></span><?php endif ?>
+        <?php if ($admin): ?>
+            <div class="sec">ตั้งค่า</div>
+            <?php foreach ($admin as [$id, $ic, $label, $url]): ?>
+                <a class="nav-i <?= $route === $id ? 'on' : '' ?>" href="<?= Url::to($url) ?>"><span><?= $ic ?></span><?= $label ?></a>
+            <?php endforeach ?>
+        <?php endif ?>
         <?php if ($me): ?>
         <div class="me">
             <b><?= Html::encode($me->fullname ?: $me->username) ?></b>

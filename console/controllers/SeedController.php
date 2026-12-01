@@ -114,6 +114,7 @@ class SeedController extends Controller
                 $user->generateAuthKey();
             }
             $user->save(false);
+            \common\rbac\Rbac::assign($user, $role);
         }
 
         $tx->commit();

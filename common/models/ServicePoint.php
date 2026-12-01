@@ -17,6 +17,11 @@ use yii\db\ActiveRecord;
  */
 class ServicePoint extends ActiveRecord
 {
+    /** สีของธีม (CSS class c-<ชื่อ>) — ใช้ร่วมกับห้องบริการ */
+    public const COLORS = [
+        'teal' => 'เขียวอมฟ้า', 'sky' => 'ฟ้า', 'green' => 'เขียว', 'pink' => 'ชมพู', 'amber' => 'ส้ม', 'violet' => 'ม่วง',
+    ];
+
     public static function tableName()
     {
         return '{{%service_point}}';
@@ -25,14 +30,26 @@ class ServicePoint extends ActiveRecord
     public function rules()
     {
         return [
+            [['code', 'prefix', 'name', 'name_en', 'color'], 'trim'],
+            [['code', 'prefix'], 'filter', 'filter' => 'strtoupper'],
             [['code', 'name', 'prefix'], 'required'],
             [['code'], 'string', 'max' => 10],
-            [['code'], 'unique'],
-            [['prefix'], 'string', 'length' => 1],
+            [['code'], 'match', 'pattern' => '/^[A-Z0-9_]+$/', 'message' => 'ใช้ได้เฉพาะ A-Z 0-9 _ (ใช้ใน URL จอทีวี)'],
+            [['code'], 'unique', 'message' => 'รหัสนี้มีแล้ว'],
+            [['prefix'], 'match', 'pattern' => '/^[A-Z]$/', 'message' => 'ตัวอักษรภาษาอังกฤษ 1 ตัว'],
+            [['prefix'], 'unique', 'message' => 'อักษรนำหน้าคิวนี้ใช้กับจุดอื่นแล้ว (เลขคิวบนจอจะชนกัน)'],
             [['name', 'name_en'], 'string', 'max' => 100],
-            [['color'], 'string', 'max' => 20],
-            [['sort_order', 'is_active'], 'integer'],
+            [['color'], 'in', 'range' => array_keys(self::COLORS)],
+            [['sort_order'], 'integer', 'min' => 0],
+            [['sort_order'], 'default', 'value' => 0],
+            [['is_active'], 'boolean'],
         ];
+    }
+
+    public function attributeLabels()
+    {
+        return ['code' => 'รหัสจุด', 'name' => 'ชื่อจุดบริการ', 'name_en' => 'ชื่อภาษาอังกฤษ', 'prefix' => 'อักษรนำหน้าคิว',
+            'color' => 'สี', 'sort_order' => 'ลำดับ', 'is_active' => 'เปิดใช้งาน'];
     }
 
     public function getRooms()

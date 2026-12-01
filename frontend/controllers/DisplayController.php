@@ -33,9 +33,15 @@ class DisplayController extends Controller
         return $this->render('index', ['point' => $point, 'device' => $device]);
     }
 
-    public function actionData(string $p)
+    public function actionData(string $p, ?string $device = null)
     {
         Yii::$app->response->format = Response::FORMAT_JSON;
+        if ($device) {
+            // heartbeat: ใช้แสดงสถานะ "ออนไลน์" ในหน้าตั้งค่าจอทีวี (เขียนไม่เกินนาทีละครั้ง)
+            DisplayDevice::updateAll(['last_seen_at' => date('Y-m-d H:i:s')], ['and',
+                ['device_key' => $device],
+                ['or', ['last_seen_at' => null], ['<', 'last_seen_at', date('Y-m-d H:i:s', time() - 60)]]]);
+        }
         return $this->board->display($this->findPoint($p));
     }
 

@@ -63,9 +63,9 @@ window.SQ = (function () {
       c.on('publication', ctx => {
         const d = ctx.data || {};
         if (d.a === 'ping') return;
-        // กระจายโหลด: มือถือหลายร้อยเครื่องไม่ยิงพร้อมกัน (jitter) — สัญญาณ 'room' (เปิด/ปิดห้อง) ไม่เปลี่ยน version จึงบังคับ render
+        // กระจายโหลด: มือถือหลายร้อยเครื่องไม่ยิงพร้อมกัน (jitter) — 'room' (เปิด/ปิดห้อง) และ 'config' (แก้ตั้งค่า) ไม่เปลี่ยน version จึงบังคับ render
         clearTimeout(soon);
-        soon = setTimeout(() => tick(d.a === 'room'), rt.jitter ? Math.random() * rt.jitter : 30);
+        soon = setTimeout(() => tick(d.a === 'room' || d.a === 'config'), rt.jitter ? Math.random() * rt.jitter : 30);
       });
       c.on('connected', () => { live = true; document.body.dataset.rt = 'live'; tick(false); });
       c.on('disconnected', () => { live = false; document.body.dataset.rt = 'off'; tick(false); });

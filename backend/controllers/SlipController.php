@@ -21,7 +21,7 @@ class SlipController extends Controller
 {
     public function behaviors(): array
     {
-        return ['access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => ['@']]]]];
+        return ['access' => ['class' => AccessControl::class, 'rules' => [['allow' => true, 'roles' => [\common\rbac\Rbac::SLIP_VIEW]]]]];
     }
 
     public function actionIndex(): string

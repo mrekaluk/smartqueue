@@ -7,6 +7,7 @@ namespace backend\controllers;
 use common\models\LoginForm;
 use Yii;
 use yii\filters\AccessControl;
+use common\rbac\Rbac;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\ErrorAction;
@@ -63,9 +64,17 @@ class SiteController extends Controller
      *
      * @return string
      */
-    public function actionIndex(): Response
+    /** หน้าแรกตามสิทธิ์: เรียกคิว → ตั้งค่า → หน้ารอ (เช่น ผู้บริหารก่อนมี Dashboard) */
+    public function actionIndex()
     {
-        return $this->redirect(['station/index']);
+        $u = Yii::$app->user;
+        if ($u->can(Rbac::QUEUE_OPERATE)) {
+            return $this->redirect(['station/index']);
+        }
+        if ($u->can(Rbac::MASTER_MANAGE) || $u->can(Rbac::ANNOUNCEMENT_MANAGE) || $u->can(Rbac::USER_MANAGE)) {
+            return $this->redirect(['admin/default/index']);
+        }
+        return $this->render('home');
     }
 
     /**

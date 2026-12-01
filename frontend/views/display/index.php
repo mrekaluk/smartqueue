@@ -12,7 +12,7 @@ use yii\helpers\Url;
 $this->title = 'จอแสดงคิว · ' . $point->name;
 $this->params['bodyClass'] = 'tv';
 $logo = $this->assetManager->getPublishedUrl((new LiquidAsset())->sourcePath) . '/img/moph-logo.png';
-$dataUrl = Url::to(['display/data', 'p' => $point->code]);
+$dataUrl = Url::to(array_filter(['display/data', 'p' => $point->code, 'device' => $device]));
 $poll = (int)(Yii::$app->params['queue.pollSeconds'] ?? 3);
 $rt = RealtimeAsset::client($this, [Realtime::pointChannel($point->code)], Url::to(['display/rt-token', 'p' => $point->code]));
 ?>

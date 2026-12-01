@@ -46,7 +46,7 @@ class BoardService
             $roomRows[] = [
                 'id' => $r->id,
                 'name' => $r->name,
-                'color' => $r->color,
+                'color' => $r->color ?: $point->color,
                 'is_open' => (bool)$r->is_open,
                 'queue_no' => $t?->queue_no,
                 'name_masked' => $t ? self::masked($t) : null,

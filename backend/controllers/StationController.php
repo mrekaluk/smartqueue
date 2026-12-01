@@ -6,7 +6,6 @@ use common\models\QueueTicket;
 use common\models\ServicePoint;
 use common\models\ServiceRoom;
 use common\models\StaffAssignment;
-use common\models\User;
 use common\services\BoardService;
 use common\services\QueueException;
 use common\services\QueueService;
@@ -38,11 +37,7 @@ class StationController extends Controller
         return [
             'access' => [
                 'class' => AccessControl::class,
-                'rules' => [[
-                    'allow' => true,
-                    'roles' => ['@'],
-                    'matchCallback' => fn() => Yii::$app->user->identity->role !== User::ROLE_EXECUTIVE,
-                ]],
+                'rules' => [['allow' => true, 'roles' => [\common\rbac\Rbac::QUEUE_OPERATE]]],
             ],
             'verbs' => [
                 'class' => VerbFilter::class,
