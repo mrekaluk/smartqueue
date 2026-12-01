@@ -60,8 +60,8 @@ class SeedController extends Controller
                 $r->setAttributes(['name' => $rn, 'room_type' => $type, 'color' => $rcolor, 'sort_order' => $j + 1, 'is_open' => 1], false);
                 $r->save(false);
             }
-            if (!DisplayDevice::findOne(['device_key' => 'TV-' . $code])) {
-                (new DisplayDevice(['service_point_id' => $p->id, 'device_key' => 'TV-' . $code, 'name' => 'Android TV ' . $name]))->save(false);
+            if (!DisplayDevice::find()->where(['service_point_id' => $p->id])->exists()) {
+                (new DisplayDevice(['service_point_id' => $p->id, 'name' => 'Android TV ' . $name]))->save();   // รหัสจอสุ่ม (default ของ model)
             }
         }
 

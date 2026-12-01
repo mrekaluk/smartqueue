@@ -64,7 +64,8 @@ class RoomController extends CrudController
     protected function afterChange(?ActiveRecord $m): void
     {
         $v = Yii::$container->get(\common\services\VoiceClips::class);
-        if ($v->engineAvailable()) {
+        // ยังไม่เคยรัน tts/build: สร้างครบชุด (~25 วินาที) ในคำขอเว็บจะหมดเวลา — หน้า "จอทีวี" เตือนให้รันคำสั่งแทน
+        if ($v->manifest() && $v->engineAvailable()) {
             $v->build();
         }
     }

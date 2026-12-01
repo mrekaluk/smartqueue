@@ -17,7 +17,7 @@ $logo = $this->assetManager->getPublishedUrl((new LiquidAsset())->sourcePath) . 
     <p class="ink2" style="margin-top:0">ตั้ง URL ด้านล่างเป็นหน้าแรกของ Kiosk Browser บนทีวีแต่ละจุด</p>
     <div style="display:grid;gap:12px">
     <?php foreach ($points as $p): ?>
-      <a class="btn-sq c-<?= Html::encode($p->color) ?>" style="justify-content:space-between" href="<?= Url::to(['display/index', 'p' => $p->code, 'device' => 'TV-' . $p->code]) ?>">
+      <a class="btn-sq c-<?= Html::encode($p->color) ?>" style="justify-content:space-between" href="<?= Url::to(['display/index', 'p' => $p->code]) ?>">
         <span><?= Html::encode($p->name) ?></span><span class="pill" style="color:var(--ink)">คิว <?= Html::encode($p->prefix) ?>xxx</span>
       </a>
     <?php endforeach ?>
