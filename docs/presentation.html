@@ -70,8 +70,17 @@ table.t th{font-family:'Prompt';font-weight:600;text-align:left;padding:14px 18p
 table.t th:first-child{border-top-left-radius:16px} table.t th:last-child{border-top-right-radius:16px}
 table.t td{padding:12px 18px;border-bottom:1px solid rgba(15,42,61,.08);color:var(--ink2);vertical-align:top;line-height:1.45}
 table.t td b{color:var(--ink)}
+table.t td:first-child b{white-space:nowrap}
+table.t td:nth-child(2),table.t td:nth-child(3){white-space:nowrap}
 .tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:17px;font-family:'Prompt';font-weight:500}
 .must{background:#fee2e2;color:#b91c1c} .should{background:#fef3c7;color:#92400e} .could{background:#e0f2fe;color:#075985}
+.tag{white-space:nowrap}
+.done{background:#dcfce7;color:#166534} .part{background:#e0f2fe;color:#075985} .todo{background:#fef3c7;color:#92400e}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.mod{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid #fff}
+.mod .ico{width:52px;height:52px;font-size:26px}
+.mod b{font-family:'Prompt';font-size:21px;color:var(--ink);display:block}
+.mod span{font-size:17px;color:var(--ink2);line-height:1.4;display:block}
 
 /* ---------- cover ---------- */
 .cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%}
@@ -200,15 +209,16 @@ table.t td b{color:var(--ink)}
     <img src="assets/moph-logo.png" alt="ตรากระทรวงสาธารณสุข">
     <h1>SmartQueue</h1>
     <h2>ระบบเรียกคิวอัจฉริยะแบบไร้กระดาษ (Paperless Hospital Queue)</h2>
-    <p class="sub">ข้อกำหนดและสถาปัตยกรรมระบบ เพื่อนำเสนอผู้บริหาร · โครงการนำร่อง 3 จุดบริการ</p>
+    <p class="sub">ข้อกำหนด สถาปัตยกรรม และผลการพัฒนา · โครงการนำร่อง 3 จุดบริการ</p>
     <div class="chips">
       <span class="chip">🧒 คลินิกตรวจโรคเด็ก</span>
       <span class="chip">💉 ตรวจสุขภาพเด็กดี (WCC)</span>
       <span class="chip">💳 ห้องการเงิน</span>
-      <span class="chip">⚙️ Yii2 + MySQL</span>
-      <span class="chip">📺 Android TV Full HD</span>
+      <span class="chip">⚙️ Yii2 + MariaDB</span>
+      <span class="chip">🏥 เชื่อม HOSxP</span>
+      <span class="chip">📺 Android TV + เสียงไทย</span>
     </div>
-    <p class="sub" style="font-size:22px;margin-top:60px">จัดทำโดย ทีมพัฒนาระบบสารสนเทศ · ฉบับร่าง v1.0 · 30 พฤศจิกายน 2569</p>
+    <p class="sub" style="font-size:22px;margin-top:60px">จัดทำโดย ทีมพัฒนาระบบสารสนเทศ · ฉบับ v2.0 พัฒนาเสร็จ พร้อมติดตั้ง · 2 ธันวาคม 2569</p>
   </div>
 </div></section>
 
@@ -228,14 +238,45 @@ table.t td b{color:var(--ink)}
     <div class="glass kpi"><div class="v">0</div><div class="k">แผ่นบัตรคิวที่ต้องพิมพ์</div></div>
     <div class="glass kpi"><div class="v">&lt; 2 วิ</div><div class="k">เวลาจากกดเรียกถึงจอ/มือถือ</div></div>
     <div class="glass kpi"><div class="v">3 จุด / 7 ห้อง</div><div class="k">ขอบเขตนำร่อง</div></div>
-    <div class="glass kpi"><div class="v">12 สัปดาห์</div><div class="k">ระยะเวลาพัฒนาถึง Go-live</div></div>
+    <div class="glass kpi"><div class="v">พร้อม</div><div class="k">ติดตั้ง · พัฒนาครบทุกโมดูลแล้ว</div></div>
   </div>
   <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>ตัวเลข KPI เป็นเป้าหมายโครงการ</span></div>
 </div></section>
 
-<!-- ============ 3. SCOPE ============ -->
+<!-- ============ 2b. PROGRESS ============ -->
 <section class="slide" id="s3"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ขอบเขตโครงการนำร่อง</div><span class="pg glass">03</span></div>
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ความก้าวหน้า</div><span class="pg glass">03</span></div>
+  <h1 class="title"><small>Project Status · ธันวาคม 2569</small>พัฒนาเสร็จครบทุกโมดูล พร้อมติดตั้งที่โรงพยาบาล</h1>
+  <div class="grid" style="grid-template-columns:1.35fr 1fr;margin-top:30px">
+    <div class="glass card"><h3><span class="ico i-green">✅</span>ทำเสร็จและทดสอบแล้ว</h3>
+      <div class="mods">
+        <div class="mod"><span class="ico i-green">🎫</span><div><b>ออกคิว / เรียกคิว</b><span>สแกน VN · คิวกลางรายห้อง · ข้าม/พัก/ส่งต่อ · คีย์ลัด F1–F5</span></div></div>
+        <div class="mod"><span class="ico i-violet">🏥</span><div><b>เชื่อม HOSxP</b><span>อ่านอย่างเดียว · หมดเวลา 3 วินาที · HOSxP ล่มยังใช้ข้อมูลที่ดึงไว้ได้</span></div></div>
+        <div class="mod"><span class="ico i-teal">⚡</span><div><b>Realtime</b><span>Redis + Centrifugo · จออัปเดตทันที · หลุดเมื่อไรกลับไปเช็กทุก 3 วินาที</span></div></div>
+        <div class="mod"><span class="ico i-pink">🔔</span><div><b>แจ้งเตือนผู้ปกครอง</b><span>Web Push + LINE OA · ใกล้ถึงคิว / ถูกเรียก · ไม่ส่งซ้ำ</span></div></div>
+        <div class="mod"><span class="ico i-sky">⚙️</span><div><b>ผู้ดูแลระบบ + สิทธิ์</b><span>จุด/ห้อง/เส้นทาง/จอ/ประกาศ/ผู้ใช้ · 5 บทบาท · บันทึกทุกการแก้ไข</span></div></div>
+        <div class="mod"><span class="ico i-amber">📊</span><div><b>Dashboard + รายงาน</b><span>สดรายวัน · เวลารอ median/P90 · รายชั่วโมง · ส่งออก Excel</span></div></div>
+        <div class="mod"><span class="ico i-green">📺</span><div><b>จอทีวี + เสียงไทย</b><span>ไฟล์เสียงไทยสร้างล่วงหน้า · ฟอนต์ในเครื่อง · ทดสอบเสียงจากหน้าตั้งค่า</span></div></div>
+        <div class="mod"><span class="ico i-violet">🛡️</span><div><b>พร้อมใช้งานจริง</b><span>แยกเครือข่ายด้วย nginx · ลบข้อมูลส่วนบุคคลตาม PDPA · คู่มือติดตั้ง</span></div></div>
+      </div>
+      <p style="margin-top:14px;font-size:20px">ชุดทดสอบอัตโนมัติ <b>85 รายการผ่านทั้งหมด</b> · โค้ดอยู่บน GitHub พร้อมประวัติการแก้ไขทุกขั้น</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div class="glass card"><h3><span class="ico i-amber">⏳</span>ยังเหลือ</h3><table class="t">
+        <tr><td><b>เพิ่ม QR ในใบนำทาง HOSxP</b></td><td><span class="tag todo">รอทีม HIS</span></td></tr>
+        <tr><td><b>เลือกเส้นทางตามแผนก HOSxP</b></td><td><span class="tag todo">เฟสถัดไป</span></td></tr>
+        <tr><td><b>คิวนัดหมาย · แบบประเมินความพึงพอใจ</b></td><td><span class="tag todo">เฟสถัดไป</span></td></tr>
+      </table></div>
+      <div class="glass card"><h3><span class="ico i-sky">🧪</span>ยังไม่ได้ทดสอบกับของจริง</h3>
+        <ul><li>ฐาน HOSxP จริง (ทดสอบกับฐานจำลองแล้ว)</li><li>จอ Android TV ที่หน้างาน</li><li>LINE OA ของโรงพยาบาล</li><li>มือถือ Android / iPhone ของผู้ปกครอง</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>ทดสอบของจริงทั้งหมดในช่วง UAT ตามรายการตรวจใน docs/DEPLOY.md</span></div>
+</div></section>
+
+<!-- ============ 3. SCOPE ============ -->
+<section class="slide" id="s4"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ขอบเขตโครงการนำร่อง</div><span class="pg glass">04</span></div>
   <h1 class="title"><small>Pilot Scope</small>3 จุดบริการ · 7 ห้องย่อย · 3 จอ Android TV</h1>
   <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:40px">
     <div class="glass card" style="border-top:8px solid #f472b6">
@@ -265,27 +306,27 @@ table.t td b{color:var(--ink)}
 </div></section>
 
 <!-- ============ 4. INFRASTRUCTURE ============ -->
-<section class="slide" id="s4"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>Infographic Infrastructure</div><span class="pg glass">04</span></div>
+<section class="slide" id="s5"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>Infographic Infrastructure</div><span class="pg glass">05</span></div>
   <h1 class="title" style="font-size:46px"><small>Infrastructure</small>โครงสร้างพื้นฐานระบบ: ห้อง Server → เครือข่าย → จุดบริการ</h1>
   <div class="infra" style="margin-top:26px">
     <div class="glass zone">
       <h4><span class="ico i-violet" style="width:46px;height:46px;font-size:22px">🗄️</span>ห้อง Server (On-premise)</h4>
       <div class="node"><span class="ico i-sky">🏥</span><div><b>HIS เดิม (เช่น HOSxP)</b><span>แหล่งข้อมูล VN/HN · เชื่อมแบบ Read-only</span></div></div>
-      <div class="node"><span class="ico i-teal">🧩</span><div><b>App Server: Yii2 Advanced</b><span>Nginx + PHP 8.2-FPM · frontend / backend / api / console</span></div></div>
-      <div class="node"><span class="ico i-green">🐬</span><div><b>MySQL 8.0 (InnoDB)</b><span>Primary + Replica · utf8mb4 · Backup รายวัน</span></div></div>
-      <div class="node"><span class="ico i-pink">⚡</span><div><b>Redis 7</b><span>Cache · Pub/Sub · Session · yii2-queue Job</span></div></div>
-      <div class="node"><span class="ico i-amber">📡</span><div><b>Realtime Gateway</b><span>Centrifugo/Socket.IO (WebSocket) · Fallback SSE/Polling</span></div></div>
-      <div class="node"><span class="ico i-violet">🔊</span><div><b>TTS Service</b><span>สร้างไฟล์เสียงภาษาไทย แคชไว้ใช้ซ้ำ</span></div></div>
+      <div class="node"><span class="ico i-teal">🧩</span><div><b>App Server: Yii2 Advanced</b><span>Nginx + PHP 8.2+ FPM · frontend / backend / console · Supervisor</span></div></div>
+      <div class="node"><span class="ico i-green">🐬</span><div><b>MariaDB / MySQL (InnoDB)</b><span>utf8mb4 · Backup รายคืนเก็บนอกเครื่อง</span></div></div>
+      <div class="node"><span class="ico i-pink">⚡</span><div><b>Redis 8 + Centrifugo 6</b><span>ส่งสัญญาณคิวแบบ WebSocket · Docker Compose · สำรอง: เช็กทุก 3 วินาที</span></div></div>
+      <div class="node"><span class="ico i-amber">🔔</span><div><b>Notify Worker</b><span>อ่าน queue_event แล้วส่ง Web Push / LINE · ไม่ส่งซ้ำ</span></div></div>
+      <div class="node"><span class="ico i-violet">🔊</span><div><b>ไฟล์เสียงเรียกคิวไทย</b><span>สร้างล่วงหน้าด้วย TTS หรือไฟล์ที่ รพ. อัดเอง</span></div></div>
     </div>
     <div class="link"><div class="bar"></div><div class="arr">⇄</div>LAN<br>1 Gbps<div class="bar"></div></div>
     <div class="glass zone">
       <h4><span class="ico i-sky" style="width:46px;height:46px;font-size:22px">🌐</span>เครือข่าย</h4>
-      <div class="node"><span class="ico i-violet">🛡️</span><div><b>Firewall / Reverse Proxy</b><span>HTTPS (TLS 1.2+) · WAF · Rate limit</span></div></div>
-      <div class="node"><span class="ico i-teal">🔀</span><div><b>Core Switch + VLAN</b><span>VLAN-Queue แยกจาก VLAN-HIS</span></div></div>
+      <div class="node"><span class="ico i-violet">🛡️</span><div><b>Firewall / Reverse Proxy</b><span>HTTPS · nginx: ภายนอกเข้าได้เฉพาะหน้าคิวผู้ปกครอง + LINE webhook</span></div></div>
+      <div class="node"><span class="ico i-teal">🔀</span><div><b>Core Switch + VLAN</b><span>Backend เฉพาะ VLAN เจ้าหน้าที่ · จอทีวีเฉพาะเครือข่ายภายใน</span></div></div>
       <div class="node"><span class="ico i-sky">📶</span><div><b>Wi-Fi AP (5 GHz)</b><span>SSID ซ่อนสำหรับ TV · Guest Wi-Fi สำหรับผู้ป่วย</span></div></div>
       <div class="node"><span class="ico i-green">☁️</span><div><b>Internet Gateway</b><span>LINE Messaging API · Web Push (FCM/APNs)</span></div></div>
-      <div class="node"><span class="ico i-amber">⏱️</span><div><b>NTP + Monitoring</b><span>นาฬิกาตรงกันทุกจอ · แจ้งเตือนจอ Offline</span></div></div>
+      <div class="node"><span class="ico i-amber">⏱️</span><div><b>NTP + Monitoring</b><span>นาฬิกาตรงกันทุกจอ · หน้าตั้งค่าแสดงสถานะจอล่าสุด</span></div></div>
     </div>
     <div class="link"><div class="bar"></div><div class="arr">⇄</div>Wi-Fi<br>/ LAN<div class="bar"></div></div>
     <div class="glass zone">
@@ -301,44 +342,40 @@ table.t td b{color:var(--ink)}
       <div class="node" style="margin-top:4px"><span class="ico i-amber">📱</span><div><b>มือถือผู้ปกครอง</b><span>สแกน QR → PWA ดูคิว + Web Push / LINE OA (ไม่ต้องลงแอป)</span></div></div>
     </div>
   </div>
-  <div class="foot"><span>Android TV ใช้ Kiosk Browser/WebView APK เปิดอัตโนมัติเมื่อเปิดเครื่อง และเชื่อมต่อใหม่อัตโนมัติเมื่อ Wi-Fi หลุด</span><span>04</span></div>
+  <div class="foot"><span>Android TV ใช้ Kiosk Browser (WebView Chrome 80+) · URL มีรหัสจอสุ่มเฉพาะเครื่อง · เชื่อมต่อใหม่อัตโนมัติเมื่อ Wi-Fi หลุด</span><span>05</span></div>
 </div></section>
 
 <!-- ============ 5. SOFTWARE ARCHITECTURE ============ -->
-<section class="slide" id="s5"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>สถาปัตยกรรมซอฟต์แวร์</div><span class="pg glass">05</span></div>
+<section class="slide" id="s6"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>สถาปัตยกรรมซอฟต์แวร์</div><span class="pg glass">06</span></div>
   <h1 class="title"><small>Software Architecture · Yii2 Advanced Template</small>แยกแอปตามผู้ใช้งาน ใช้ Model กลางร่วมกัน</h1>
   <div class="grid" style="grid-template-columns:1.25fr 1fr;margin-top:30px;height:760px">
     <div class="glass diagram"><pre class="mermaid">
 flowchart TB
   subgraph Clients["ผู้ใช้งาน"]
-    TV["📺 Android TV<br/>/display/{point}"]
+    TV["📺 Android TV<br/>จอคิว + เสียงไทย"]
     ST["💻 เจ้าหน้าที่/แพทย์<br/>Backend Console"]
     PT["📱 ผู้ปกครอง<br/>PWA /q/{token}"]
   end
-  subgraph Yii2["Yii2 Application (PHP 8.2)"]
-    FE["frontend<br/>Display + Patient PWA"]
-    BE["backend<br/>Console + Admin + RBAC"]
-    API["api (REST v1)<br/>JWT / HMAC"]
-    CON["console<br/>Cron + Queue Worker"]
-    CM["common<br/>Models · Services · Events"]
+  subgraph Yii2["Yii2 Application (PHP 8.2+)"]
+    FE["frontend<br/>จอทีวี · PWA · LINE webhook"]
+    BE["backend<br/>เรียกคิว · Admin · Dashboard"]
+    CON["console<br/>Notify worker · เสียง · PDPA"]
+    CM["common<br/>QueueService · RBAC · HIS Adapter"]
   end
-  HIS[("HIS DB<br/>Read-only")]
-  DB[("MySQL 8")]
-  RD[("Redis")]
-  WS["Realtime Gateway<br/>WebSocket"]
+  HIS[("HOSxP<br/>Read-only")]
+  DB[("MariaDB")]
+  WS["Centrifugo + Redis<br/>WebSocket"]
   NT["LINE OA / Web Push"]
   TV --> FE
   PT --> FE
   ST --> BE
-  FE --> API
+  FE --> CM
   BE --> CM
-  API --> CM
   CON --> CM
   CM --> DB
-  CM --> RD
-  CON -. Sync VN .-> HIS
-  RD -- Pub/Sub --> WS
+  CM -. ดึง Visit ตอนสแกน .-> HIS
+  CM -- publish หลัง commit --> WS
   WS == push ==> TV
   WS == push ==> PT
   WS == push ==> ST
@@ -346,23 +383,22 @@ flowchart TB
 </pre></div>
     <div style="display:flex;flex-direction:column;gap:20px">
       <div class="glass card"><h3><span class="ico i-teal">🧱</span>Technology Stack</h3>
-        <table class="t"><tr><td><b>Framework</b></td><td>Yii2 2.0.5x Advanced</td></tr>
-        <tr><td><b>Database</b></td><td>MySQL 8.0 InnoDB, utf8mb4</td></tr>
-        <tr><td><b>Realtime</b></td><td>Redis Pub/Sub + WebSocket</td></tr>
-        <tr><td><b>Job Queue</b></td><td>yii2-queue (Redis driver)</td></tr>
-        <tr><td><b>Frontend</b></td><td>Bootstrap 5 + Vanilla JS/PWA</td></tr>
-        <tr><td><b>Auth</b></td><td>RBAC (DbManager) + LDAP/AD (ทางเลือก)</td></tr>
-        <tr><td><b>Deploy</b></td><td>Docker Compose / Ubuntu 24.04 LTS</td></tr></table></div>
+        <table class="t" style="font-size:18px"><tr><td><b>Framework</b></td><td>Yii2 Advanced · PHP 8.2+</td></tr>
+        <tr><td><b>Database</b></td><td>MariaDB / MySQL InnoDB, utf8mb4</td></tr>
+        <tr><td><b>Realtime</b></td><td>Centrifugo 6 + Redis 8 (WebSocket)</td></tr>
+        <tr><td><b>แจ้งเตือน</b></td><td>Web Push (VAPID) · LINE Messaging API</td></tr>
+        <tr><td><b>Frontend</b></td><td>Liquid Glass CSS + Vanilla JS/PWA</td></tr>
+        <tr><td><b>Deploy</b></td><td>nginx + PHP-FPM · Supervisor · Docker Compose</td></tr></table></div>
       <div class="glass card"><h3><span class="ico i-pink">🔐</span>หลักการออกแบบสำคัญ</h3>
-        <ul><li>ออกเลขคิวแบบ Atomic (<code>SELECT … FOR UPDATE</code>) ไม่ซ้ำแม้กดพร้อมกัน</li><li>ทุกการเปลี่ยนสถานะบันทึก <b>queue_event</b> (Audit trail)</li><li>QR ใช้ Token สุ่ม + HMAC หมดอายุสิ้นวัน ป้องกันเดาเลข VN</li></ul></div>
+        <ul><li>ออกเลขคิว Atomic ไม่ซ้ำแม้กดพร้อมกัน</li><li>บันทึก <b>queue_event</b> + <b>admin_audit</b></li><li>QR = Token HMAC เดา VN ไม่ได้</li></ul></div>
     </div>
   </div>
-  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>05</span></div>
+  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>06</span></div>
 </div></section>
 
 <!-- ============ 6. WORKFLOW ============ -->
-<section class="slide" id="s6"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>Work Flow Diagram</div><span class="pg glass">06</span></div>
+<section class="slide" id="s7"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>Work Flow Diagram</div><span class="pg glass">07</span></div>
   <h1 class="title"><small>Patient Journey Workflow</small>เส้นทางผู้ป่วย ตั้งแต่ออก VN จนชำระเงินเสร็จ</h1>
   <div class="glass diagram" style="margin-top:26px;height:790px"><pre class="mermaid">
 flowchart LR
@@ -370,7 +406,7 @@ flowchart LR
   B --> C{"แผนกที่ส่งตรวจ"}
   B -. สแกน QR (ไม่บังคับ) .-> P["📱 เปิด PWA ดูคิว<br/>กดรับแจ้งเตือน"]
   subgraph K["🧒 คลินิกตรวจโรคเด็ก (K)"]
-    K1["สแกน Barcode เข้าคิว"] --> K2["คัดกรอง/วัดสัญญาณชีพ"] --> K3{"เลือกห้องตรวจ<br/>Auto-balance/ระบุแพทย์"}
+    K1["สแกน Barcode เข้าคิว"] --> K2["คัดกรอง/วัดสัญญาณชีพ"] --> K3{"คิวกลาง<br/>ห้องว่างเรียกถัดไป"}
     K3 --> R1["ห้องตรวจ 1"] & R2["ห้องตรวจ 2"] & R3["ห้องตรวจ 3"]
   end
   subgraph W["💉 ตรวจสุขภาพเด็กดี (W)"]
@@ -390,12 +426,12 @@ flowchart LR
   F3 --> Z
   P -. แจ้งเตือนเมื่อใกล้ถึงคิว/ถึงคิว .-> K1
 </pre></div>
-  <div class="foot"><span>ทุกจุด: เรียกคิว → ไม่มา 3 ครั้ง = พักคิว (Skip) → เรียกซ้ำได้ · การส่งต่อคิวข้ามจุดเป็นอัตโนมัติตาม Clinic Route</span><span>06</span></div>
+  <div class="foot"><span>ทุกจุด: เรียกได้สูงสุด 3 ครั้ง → ข้าม (Skip) → กลับมาแทรกเป็นลำดับถัดไป · ส่งต่อคิวข้ามจุดอัตโนมัติตาม Route</span><span>07</span></div>
 </div></section>
 
 <!-- ============ 7. SEQUENCE + STATE ============ -->
-<section class="slide" id="s7"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ลำดับการทำงาน &amp; สถานะคิว</div><span class="pg glass">07</span></div>
+<section class="slide" id="s8"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ลำดับการทำงาน &amp; สถานะคิว</div><span class="pg glass">08</span></div>
   <h1 class="title"><small>Calling Sequence &amp; Queue State</small>กดเรียกครั้งเดียว ขึ้นจอ + เสียง + มือถือ พร้อมกันใน 2 วินาที</h1>
   <div class="grid" style="grid-template-columns:1.45fr 1fr;margin-top:26px;height:780px">
     <div class="glass diagram"><pre class="mermaid">
@@ -403,25 +439,25 @@ sequenceDiagram
   autonumber
   actor S as เจ้าหน้าที่/แพทย์
   participant B as Yii2 Backend
-  participant D as MySQL
-  participant R as Redis Pub/Sub
-  participant G as WS Gateway
+  participant D as MariaDB
+  participant G as Centrifugo
+  participant W as Notify worker
   participant T as Android TV
   participant P as มือถือผู้ปกครอง
   S->>B: สแกน Barcode (VN)
-  B->>D: สร้าง queue_ticket (ออกเลข K015)
+  B->>D: ดึง Visit จาก HOSxP + ออกเลข K015
   B-->>S: แสดงในรายการรอ
   S->>B: กด "เรียกคิว" ห้องตรวจ 2
   B->>D: status=CALLED, บันทึก queue_event
-  B->>R: publish point.K {K015, ห้อง 2}
-  R->>G: event
+  B->>G: publish point:PED หลัง commit
   par แสดงผลพร้อมกัน
-    G->>T: อัปเดตจอ + เล่นเสียง TTS
+    G->>T: อัปเดตจอ + เล่นไฟล์เสียงไทย
   and
     G->>P: อัปเดต PWA (Real-time)
   end
-  B->>P: Web Push / LINE "ถึงคิวแล้ว"
-  B->>P: แจ้งล่วงหน้าคิวถัดไป (เหลือ 3 คิว)
+  W->>D: อ่าน queue_event ใหม่
+  W->>P: Web Push / LINE "ถึงคิวแล้ว"
+  W->>P: แจ้งคิวที่เหลืออีก 3 คิว
 </pre></div>
     <div class="glass diagram"><pre class="mermaid">
 stateDiagram-v2
@@ -429,24 +465,22 @@ stateDiagram-v2
   WAITING --> CALLED: เรียกคิว
   CALLED --> CALLED: เรียกซ้ำ (≤3)
   CALLED --> SERVING: ผู้ป่วยมาถึง
-  CALLED --> SKIPPED: ไม่มา 3 ครั้ง
-  SKIPPED --> WAITING: กลับมา/เรียกใหม่
+  CALLED --> SKIPPED: ไม่มา
+  SKIPPED --> WAITING: กลับมา (แทรกลำดับถัดไป)
   SERVING --> HOLD: ส่งแล็บ/X-ray
   HOLD --> WAITING: กลับมารอตรวจ
-  SERVING --> COMPLETED: เสร็จสิ้น
-  SERVING --> TRANSFERRED: ส่งต่อจุดถัดไป
-  TRANSFERRED --> [*]
-  COMPLETED --> [*]
+  SERVING --> COMPLETED: เสร็จสิ้น / ส่งต่อ
+  COMPLETED --> [*]: สร้างคิวจุดถัดไปตาม Route
   WAITING --> CANCELLED: ยกเลิก
   CANCELLED --> [*]
 </pre></div>
   </div>
-  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>07</span></div>
+  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>08</span></div>
 </div></section>
 
 <!-- ============ 8. DFD LEVEL 0 ============ -->
-<section class="slide" id="s8"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>Data Flow Diagram</div><span class="pg glass">08</span></div>
+<section class="slide" id="s9"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>Data Flow Diagram</div><span class="pg glass">09</span></div>
   <h1 class="title"><small>DFD Level 0 · Context Diagram</small>ภาพรวมการไหลของข้อมูลระหว่างระบบกับผู้เกี่ยวข้อง</h1>
   <div class="glass diagram" style="margin-top:26px;height:790px"><pre class="mermaid">
 flowchart LR
@@ -459,7 +493,7 @@ flowchart LR
   P0(("0<br/>ระบบ SmartQueue"))
   E2 -- "ข้อมูล Visit: VN, HN, ชื่อ, สิทธิ์, แผนก" --> P0
   E1 -- "สแกน QR, ขอรับแจ้งเตือน" --> P0
-  P0 -- "สถานะคิว, จำนวนคิวก่อนหน้า, เวลารอโดยประมาณ" --> E1
+  P0 -- "สถานะคิว, จำนวนคิวก่อนหน้า, ขั้นตอนวันนี้" --> E1
   E3 -- "สแกน Barcode, เรียก/ข้าม/ส่งต่อ/เสร็จสิ้น" --> P0
   P0 -- "รายการคิวรอ, ข้อมูลผู้ป่วย" --> E3
   P0 -- "หมายเลขคิว, ห้อง, เสียงเรียก" --> E4
@@ -468,12 +502,12 @@ flowchart LR
   E5 -- "ผลการส่ง" --> P0
   P0 -- "รายงาน/Dashboard เวลารอคอย" --> E6
 </pre></div>
-  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>08</span></div>
+  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>09</span></div>
 </div></section>
 
 <!-- ============ 9. DFD LEVEL 1 ============ -->
-<section class="slide" id="s9"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>Data Flow Diagram</div><span class="pg glass">09</span></div>
+<section class="slide" id="s10"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>Data Flow Diagram</div><span class="pg glass">10</span></div>
   <h1 class="title"><small>DFD Level 1</small>กระบวนการย่อย 6 กระบวนการ และแหล่งเก็บข้อมูล</h1>
   <div class="glass diagram" style="margin-top:26px;height:790px"><pre class="mermaid">
 flowchart LR
@@ -512,14 +546,14 @@ flowchart LR
   D3 --> P6
   P6 --> EXE
 </pre></div>
-  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>09</span></div>
+  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>10</span></div>
 </div></section>
 
 <!-- ============ 10. ER DIAGRAM ============ -->
-<section class="slide" id="s10"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ER Diagram</div><span class="pg glass">10</span></div>
-  <h1 class="title" style="font-size:46px"><small>Entity Relationship Diagram · MySQL 8</small>โครงสร้างฐานข้อมูลหลัก 13 ตาราง</h1>
-  <div class="glass diagram" style="margin-top:18px;height:830px;padding:14px"><pre class="mermaid">
+<section class="slide" id="s11"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ER Diagram</div><span class="pg glass">11</span></div>
+  <h1 class="title" style="font-size:46px"><small>Entity Relationship Diagram · MariaDB / MySQL</small>โครงสร้างฐานข้อมูลหลัก 17 ตาราง</h1>
+  <div class="glass diagram" style="margin-top:18px;height:790px;padding:14px"><pre class="mermaid">
 erDiagram
   patient ||--o{ visit : "มา รพ."
   visit ||--o{ queue_ticket : "ออกคิว"
@@ -528,115 +562,120 @@ erDiagram
   service_point ||--o{ queue_ticket : "เป็นเจ้าของคิว"
   service_point ||--o{ queue_counter : "นับเลขรายวัน"
   service_point ||--o{ display_device : "แสดงผล"
+  service_point ||--o{ announcement : "ประกาศ"
   service_room |o--o{ queue_ticket : "ให้บริการ"
-  clinic_route ||--|{ route_step : "ลำดับขั้น"
+  route ||--|{ route_step : "ลำดับขั้น"
   service_point ||--o{ route_step : "อยู่ใน"
-  clinic_route |o--o{ visit : "ใช้เส้นทาง"
+  route |o--o{ visit : "ใช้เส้นทาง"
   queue_ticket ||--o{ queue_event : "บันทึกเหตุการณ์"
-  queue_ticket |o--o| queue_ticket : "ส่งต่อจาก"
   user ||--o{ queue_event : "ดำเนินการ"
-  user ||--o{ staff_room : "ประจำห้อง"
-  service_room ||--o{ staff_room : "มีเจ้าหน้าที่"
+  user ||--o{ staff_assignment : "ประจำห้อง"
+  user ||--o{ admin_audit : "แก้ตั้งค่า"
+  service_room ||--o{ staff_assignment : "มีเจ้าหน้าที่"
   notify_subscription ||--o{ notify_log : "ส่งแล้ว"
   patient {
     varchar hn PK
-    varchar cid_hash "SHA-256"
-    varchar display_name "ชื่อปกปิดบางส่วน"
-    date birthdate
+    varchar pname_fname_lname "ปิดบังบนจอ"
+    date birthdate "ลบตาม PDPA"
   }
   visit {
     varchar vn PK
     varchar hn FK
-    date visit_date
-    varchar pttype "สิทธิ์"
     int route_id FK
-    char qr_token UK
+    date visit_date
+    datetime synced_at
   }
   queue_ticket {
     bigint id PK
     varchar vn FK
-    int point_id FK
-    int room_id FK
+    int service_point_id FK
+    int service_room_id FK
     varchar queue_no "K015"
+    tinyint step_no
     tinyint priority
     enum status
-    bigint parent_id FK
-    datetime created_at
+    tinyint call_count
+    datetime checkin_at
     datetime called_at
-    datetime served_at
     datetime finished_at
   }
   queue_event {
     bigint id PK
-    bigint ticket_id FK
+    bigint queue_ticket_id FK
     int user_id FK
     varchar action
     json payload
-    datetime created_at
   }
   service_point {
     int id PK
-    varchar code "KID WCC FIN"
-    varchar name
-    char prefix
+    varchar code "PED WCC FIN"
+    char prefix UK
   }
   service_room {
     int id PK
-    int point_id FK
+    int service_point_id FK
     varchar name
-    tinyint is_active
+    varchar room_type
   }
   queue_counter {
-    int point_id PK
-    date q_date PK
+    int service_point_id PK
+    date queue_date PK
     int last_no
   }
-  clinic_route {
+  route {
     int id PK
     varchar name
   }
   route_step {
     int id PK
     int route_id FK
-    int point_id FK
-    tinyint seq
-    tinyint optional
+    int service_point_id FK
+    tinyint step_no
   }
   display_device {
     int id PK
-    int point_id FK
-    varchar device_key UK
-    datetime last_seen
+    int service_point_id FK
+    varchar device_key UK "สุ่ม"
+    datetime last_seen_at
+  }
+  announcement {
+    int id PK
+    int service_point_id FK
+    varchar message
   }
   notify_subscription {
     bigint id PK
     varchar vn FK
     enum channel "webpush line"
-    text endpoint
+    datetime expires_at
   }
   notify_log {
     bigint id PK
     bigint subscription_id FK
-    varchar message
-    enum result
+    varchar dedupe_key UK
   }
   user {
     int id PK
     varchar username UK
-    varchar fullname
   }
-  staff_room {
-    int user_id PK
-    int room_id PK
+  staff_assignment {
+    int user_id FK
+    int service_room_id FK
     date work_date
   }
+  admin_audit {
+    bigint id PK
+    int user_id FK
+    varchar entity
+    json changes
+  }
 </pre></div>
-  <div class="foot"><span>Index สำคัญ: queue_ticket(point_id, status, priority, created_at) · visit(visit_date) · RBAC ใช้ตาราง auth_* มาตรฐาน Yii2</span><span>10</span></div>
+  <div class="foot"><span>ไม่แสดง: notify_state (ตำแหน่ง worker) · RBAC ใช้ตาราง auth_* มาตรฐาน Yii2</span><span>11</span></div>
 </div></section>
 
 <!-- ============ 11. UI: TV ============ -->
-<section class="slide" id="s11"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>UX/UI · Liquid Glass Theme</div><span class="pg glass">11</span></div>
+<section class="slide" id="s12"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>UX/UI · Liquid Glass Theme</div><span class="pg glass">12</span></div>
   <h1 class="title"><small>UX/UI · จอ Android TV Full HD (1920×1080)</small>อ่านง่ายจากระยะ 8 เมตร สดใส เป็นมิตรกับเด็ก</h1>
   <div style="display:flex;gap:40px;margin-top:30px;align-items:flex-start">
     <div class="tv"><div class="scr">
@@ -651,26 +690,26 @@ erDiagram
           <div class="wq"><div>K016</div><div>K017</div><div>K018</div><div>K019</div><div>K020</div><div>K021</div></div>
           <h5 style="margin-top:14px">⏸️ พักคิว (เรียกแล้วไม่มา)</h5>
           <div class="wq"><div style="color:#b45309">K009</div><div style="color:#b45309">K011</div></div>
-          <p style="font-size:15px;color:var(--ink2);margin-top:12px">เวลารอเฉลี่ย ~ 18 นาที</p>
+          <p style="font-size:15px;color:var(--ink2);margin-top:12px">สแกน QR บนใบนำทาง รับแจ้งเตือนทางมือถือ</p>
         </div>
       </div>
       <div class="ticker glass"><b>ประกาศ</b> สแกน QR Code บนใบนำทาง เพื่อดูคิวและรับแจ้งเตือนผ่านมือถือ · กรุณาสวมหน้ากากอนามัย</div>
     </div></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:18px">
       <div class="glass card"><h3><span class="ico i-teal">🎨</span>Design System</h3>
-        <ul><li><b>Liquid Glass:</b> พื้นกระจกโปร่งแสง blur 26px + ไฮไลต์ขอบ</li><li><b>สี:</b> เขียว สธ. #0B7A4B · ฟ้า · ชมพูพาสเทล</li><li><b>ฟอนต์:</b> Prompt (หัวข้อ) + Sarabun (เนื้อหา)</li><li><b>เลขคิว:</b> ≥ 120px บนจอจริง ความต่างสี ≥ 4.5:1 (WCAG AA)</li></ul></div>
+        <ul><li><b>Liquid Glass:</b> พื้นกระจกโปร่งแสง blur 26px + ไฮไลต์ขอบ</li><li><b>ฟอนต์</b> Prompt + Sarabun ฝังในระบบ</li><li>จอรีเฟรชเอง · หน้าจอไม่ดับ</li></ul></div>
       <div class="glass card"><h3><span class="ico i-amber">🔊</span>เสียงเรียกภาษาไทย</h3>
-        <p>"ขอเชิญหมายเลข เค หนึ่งศูนย์ห้า ที่ห้องตรวจสอง ค่ะ" เล่นซ้ำ 2 รอบ พร้อมเสียง Chime และไฮไลต์กะพริบ</p></div>
-      <div class="glass card"><h3><span class="ico i-pink">🛡️</span>PDPA</h3>
-        <p>แสดงชื่อแบบปกปิดบางส่วน หรือแสดงเฉพาะเลขคิว (ตั้งค่าได้ต่อจุด)</p></div>
+        <p>ต่อจากไฟล์เสียงที่สร้างไว้ ใช้ได้แม้ทีวีไม่มีเสียงไทย · อัดเสียงจริงแทนได้</p></div>
+      <div class="glass card"><h3><span class="ico i-pink">🛡️</span>PDPA + ดูแลง่าย</h3>
+        <p>ปกปิดชื่อ · หน้าตั้งค่าเห็นสถานะจอ + ทดสอบเสียง</p></div>
     </div>
   </div>
-  <div class="foot"><span>Mockup จำลองสัดส่วน 16:9 · ค่าสถานะ/ชื่อในภาพเป็นข้อมูลตัวอย่าง</span><span>11</span></div>
+  <div class="foot"><span>Mockup จำลองสัดส่วน 16:9 · ค่าสถานะ/ชื่อในภาพเป็นข้อมูลตัวอย่าง</span><span>12</span></div>
 </div></section>
 
 <!-- ============ 12. UI: STAFF CONSOLE ============ -->
-<section class="slide" id="s12"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>UX/UI · Liquid Glass Theme</div><span class="pg glass">12</span></div>
+<section class="slide" id="s13"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>UX/UI · Liquid Glass Theme</div><span class="pg glass">13</span></div>
   <h1 class="title"><small>UX/UI · หน้าจอเจ้าหน้าที่/แพทย์ (Backend Console)</small>ทุกคำสั่งสำคัญอยู่ในคลิกเดียว รองรับคีย์ลัด</h1>
   <div style="display:flex;gap:40px;margin-top:30px;align-items:flex-start">
     <div class="console glass">
@@ -682,35 +721,35 @@ erDiagram
       <div class="main">
         <div class="mrow"><div class="scan">🔫 สแกน Barcode ใบนำทาง / พิมพ์ VN หรือ HN …</div><span class="chip">🟢 Realtime เชื่อมต่อ</span></div>
         <div class="glass now-card strong"><div class="q">K015</div><div class="pn">ด.ญ. ปาริดา (HN 6612345) · 4 ปี 2 เดือน</div><div class="meta">VN 691130080123 · สิทธิ์ UC · รอ 16 นาที · เรียกแล้ว 1 ครั้ง</div></div>
-        <div class="btns"><div class="btn b1">📣 เรียกถัดไป<br><small>F1</small></div><div class="btn b2">🔁 เรียกซ้ำ<br><small>F2</small></div><div class="btn b3">⏸️ พักคิว<br><small>F3</small></div><div class="btn b4">🔀 ส่งต่อ<br><small>F4</small></div><div class="btn b5">✅ เสร็จสิ้น<br><small>F5</small></div></div>
+        <div class="btns"><div class="btn b1">📣 เรียกถัดไป<br><small>F1</small></div><div class="btn b2">🔁 เรียกซ้ำ<br><small>F2</small></div><div class="btn b3">⏭️ ข้าม<br><small>F3</small></div><div class="btn b4">🔀 ส่งต่อ<br><small>F4</small></div><div class="btn b5">✅ เสร็จสิ้น<br><small>F5</small></div></div>
         <div class="glass qtable"><table>
           <tr><th>คิว</th><th>ชื่อ</th><th>รอ (นาที)</th><th>ประเภท</th><th>สถานะ</th></tr>
           <tr><td><b>K016</b></td><td>ด.ช. ธนกร</td><td>14</td><td>ทั่วไป</td><td><span class="st s-w">รอเรียก</span></td></tr>
-          <tr><td><b>K022</b></td><td>ด.ญ. มินตรา</td><td>3</td><td>⚡ เร่งด่วน (ไข้สูง)</td><td><span class="st s-p">ลำดับก่อน</span></td></tr>
-          <tr><td><b>K017</b></td><td>ด.ช. ภูมิ</td><td>12</td><td>นัดแพทย์</td><td><span class="st s-w">รอเรียก</span></td></tr>
+          <tr><td><b>K022</b></td><td>ด.ญ. มินตรา</td><td>3</td><td>⚡ เด็ก &lt; 1 ปี</td><td><span class="st s-p">ลำดับก่อน</span></td></tr>
+          <tr><td><b>K017</b></td><td>ด.ช. ภูมิ</td><td>12</td><td>ทั่วไป</td><td><span class="st s-w">รอเรียก</span></td></tr>
           <tr><td><b>K011</b></td><td>ด.ญ. ใบเตย</td><td>31</td><td>ทั่วไป</td><td><span class="st s-h">พักคิว</span></td></tr>
         </table></div>
       </div>
     </div>
     <div style="flex:1;display:flex;flex-direction:column;gap:18px">
       <div class="glass card"><h3><span class="ico i-green">⚡</span>ฟีเจอร์เด่น</h3>
-        <ul><li>สแกนแล้วเข้าคิวทันที (&lt; 1 วินาที)</li><li>จัดลำดับความสำคัญ: เร่งด่วน, ผู้พิการ, นัดหมาย</li><li>ส่งต่อห้อง/จุด พร้อมเหตุผล</li><li>ซิงก์หลายเครื่องแบบ Real-time ไม่ต้องรีเฟรช</li></ul></div>
-      <div class="glass card"><h3><span class="ico i-violet">👥</span>สิทธิ์ผู้ใช้ (RBAC)</h3>
-        <ul><li><b>Admin</b> ตั้งค่าทั้งหมด</li><li><b>Supervisor</b> ดูทุกห้องในจุด + รายงาน</li><li><b>Staff/แพทย์</b> เรียกคิวห้องตนเอง</li><li><b>Executive</b> Dashboard อย่างเดียว</li></ul></div>
+        <ul><li>สแกนแล้วเข้าคิวทันที · สแกนซ้ำได้คิวเดิม</li><li>เด็ก &lt; 1 ปี ได้ลำดับก่อนอัตโนมัติ</li><li>ส่งต่อห้อง/จุด · พักคิวส่งแล็บ</li><li>ซิงก์หลายเครื่องแบบ Real-time ไม่ต้องรีเฟรช</li></ul></div>
+      <div class="glass card"><h3><span class="ico i-violet">👥</span>สิทธิ์ผู้ใช้ (RBAC 5 บทบาท)</h3>
+        <ul><li><b>Admin</b> ตั้งค่า ผู้ใช้ บันทึกการแก้ไข</li><li><b>หัวหน้า</b> ประกาศ + รายงาน + เรียกคิว</li><li><b>เจ้าหน้าที่ / แพทย์</b> เรียกคิว</li><li><b>ผู้บริหาร</b> Dashboard + รายงาน + Excel</li></ul></div>
     </div>
   </div>
-  <div class="foot"><span>รองรับ PC และแท็บเล็ต (Responsive) · ข้อมูลในภาพเป็นข้อมูลสมมติ</span><span>12</span></div>
+  <div class="foot"><span>รองรับ PC และแท็บเล็ต (Responsive) · ข้อมูลในภาพเป็นข้อมูลสมมติ</span><span>13</span></div>
 </div></section>
 
 <!-- ============ 13. UI: PATIENT MOBILE ============ -->
-<section class="slide" id="s13"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>UX/UI · Liquid Glass Theme</div><span class="pg glass">13</span></div>
+<section class="slide" id="s14"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>UX/UI · Liquid Glass Theme</div><span class="pg glass">14</span></div>
   <h1 class="title"><small>UX/UI · มือถือผู้ปกครอง (PWA ไม่ต้องติดตั้งแอป)</small>สแกน QR บนใบนำทาง → ดูคิว → รับแจ้งเตือน</h1>
   <div style="display:flex;gap:48px;margin-top:26px;align-items:center">
     <div class="phone"><div class="scr"><div class="notch"></div>
       <div class="ph-h"><img src="assets/moph-logo.png" alt="">SmartQueue · โรงพยาบาลตัวอย่าง</div>
       <div class="glass myq"><div class="l">คิวของ ด.ญ. ป***ดา · คลินิกเด็ก</div><div class="n">K015</div>
-        <div class="s"><div><b>3</b>คิวก่อนหน้า</div><div><b>~9</b>นาที</div><div><b>ห้อง 2</b>ห้องตรวจ</div></div></div>
+        <div class="s"><div><b>3</b>คิวก่อนหน้า</div><div><b>รอ</b>สถานะ</div><div><b>ห้อง 2</b>ห้องตรวจ</div></div></div>
       <div class="glass steps">
         <div class="stp"><span class="dot d-ok">✓</span>เวชระเบียน · ออก VN 08:52</div>
         <div class="stp"><span class="dot d-ok">✓</span>คัดกรอง/วัดสัญญาณชีพ 09:20</div>
@@ -724,69 +763,70 @@ erDiagram
       <div class="notif"><img src="assets/moph-logo.png" alt=""><div><b>ถึงคิวของคุณแล้ว! K015</b>กรุณาพาน้องไปที่ ห้องตรวจ 2 คลินิกเด็ก</div></div>
       <div style="height:90px"></div>
       <div class="glass myq" style="background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(255,255,255,.7))"><div class="l">🔊 กำลังเรียก</div><div class="n">K015</div><div style="font-family:Prompt;font-size:22px;font-weight:600">เชิญที่ ห้องตรวจ 2</div></div>
-      <div class="glass steps"><div class="stp">🗺️ แผนที่: ชั้น 1 อาคารผู้ป่วยนอก โซน B</div><div class="stp">⏱️ หากไม่มาภายใน 3 ครั้ง ระบบจะพักคิวไว้</div></div>
+      <div class="glass steps"><div class="stp">⏱️ เรียกได้สูงสุด 3 ครั้ง ถ้าไม่มาจะถูกข้าม</div><div class="stp">↩️ กลับมาแจ้งเจ้าหน้าที่ ได้คิวถัดไปทันที</div></div>
     </div></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:18px">
       <div class="glass card"><h3><span class="ico i-sky">🔔</span>ช่องทางแจ้งเตือน</h3>
-        <ul><li><b>Web Push</b> ผ่านเบราว์เซอร์ (Android/iOS 16.4+ เมื่อเพิ่มลงหน้าจอโฮม)</li><li><b>LINE OA</b> ผ่าน LINE Messaging API</li><li>สั่นเครื่อง + เสียง เมื่อเปิดหน้าเว็บค้างไว้</li></ul></div>
+        <ul><li><b>Web Push</b> ผ่านเบราว์เซอร์ (Android/iOS 16.4+ เมื่อเพิ่มลงหน้าจอโฮม)</li><li><b>LINE OA</b> กดปุ่ม → ส่งรหัส SQ-xxxxxx ให้ LINE OA ของ รพ.</li><li>ไม่ต้องสมัคร · หมดอายุสิ้นวันและลบอัตโนมัติ</li></ul></div>
       <div class="glass card"><h3><span class="ico i-amber">⏰</span>จังหวะการแจ้ง</h3>
-        <ul><li>เมื่อเข้าคิวสำเร็จ</li><li>เหลืออีก 3 คิว (ตั้งค่าได้)</li><li>ถึงคิว / ถูกส่งต่อไปจุดถัดไป</li></ul></div>
+        <ul><li>เหลืออีก N คิว (ค่าเริ่มต้น 3)</li><li>ถึงคิว / ถูกส่งต่อไปจุดถัดไป</li><li>ไม่ส่งซ้ำแม้ worker รีสตาร์ต</li></ul></div>
       <div class="glass card"><h3><span class="ico i-pink">👵</span>ไม่มีสมาร์ทโฟน?</h3>
-        <p>ยังใช้งานได้ปกติ ดูเลขคิวจากจอ TV และฟังเสียงเรียก โดยเลขคิวเขียนลงใบนำทางเดิม</p></div>
+        <p>ยังใช้งานได้ปกติ ดูเลขคิวจากจอ TV และฟังเสียงเรียก · <span class="tag todo">รอทีม HIS</span> เพิ่ม QR ในใบนำทาง HOSxP</p></div>
     </div>
   </div>
-  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>13</span></div>
-</div></section>
-
-<!-- ============ 14. FUNCTIONAL REQUIREMENTS ============ -->
-<section class="slide" id="s14"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ข้อกำหนดระบบ</div><span class="pg glass">14</span></div>
-  <h1 class="title"><small>Functional Requirements (MoSCoW)</small>ข้อกำหนดด้านฟังก์ชัน</h1>
-  <div class="glass card" style="margin-top:26px;padding:20px 26px">
-  <table class="t">
-    <tr><th style="width:90px">รหัส</th><th>ข้อกำหนด</th><th style="width:330px">ผู้ใช้</th><th style="width:150px">ระดับ</th></tr>
-    <tr><td><b>FR-01</b></td><td>ดึงข้อมูล Visit (VN, HN, ชื่อ, สิทธิ์, แผนก) จาก HIS ทุก 30 วินาทีหรือผ่าน API</td><td>ระบบ</td><td><span class="tag must">Must</span></td></tr>
-    <tr><td><b>FR-02</b></td><td>สแกน Barcode/QR บนใบนำทางเพื่อลงทะเบียนเข้าคิว ออกเลขคิวไม่ซ้ำรายจุดรายวัน</td><td>เจ้าหน้าที่</td><td><span class="tag must">Must</span></td></tr>
-    <tr><td><b>FR-03</b></td><td>เรียกคิว / เรียกซ้ำ / พักคิว / ส่งต่อ / เสร็จสิ้น / ยกเลิก แยกตามห้องย่อย</td><td>เจ้าหน้าที่, แพทย์</td><td><span class="tag must">Must</span></td></tr>
-    <tr><td><b>FR-04</b></td><td>จอ Android TV แสดงคิวที่กำลังเรียก คิวถัดไป คิวที่พัก พร้อมเสียง TTS ภาษาไทย</td><td>ผู้ป่วย</td><td><span class="tag must">Must</span></td></tr>
-    <tr><td><b>FR-05</b></td><td>ผู้ปกครองสแกน QR ดูสถานะคิว จำนวนคิวก่อนหน้า และเวลารอโดยประมาณแบบ Real-time</td><td>ผู้ปกครอง</td><td><span class="tag must">Must</span></td></tr>
-    <tr><td><b>FR-06</b></td><td>แจ้งเตือนเมื่อใกล้ถึงคิว/ถึงคิว ผ่าน Web Push และ LINE OA</td><td>ผู้ปกครอง</td><td><span class="tag must">Must</span></td></tr>
-    <tr><td><b>FR-07</b></td><td>ส่งต่อคิวอัตโนมัติตาม Clinic Route (ตรวจ → วัคซีน → การเงิน) และข้ามจุดตามสิทธิ์</td><td>ระบบ</td><td><span class="tag should">Should</span></td></tr>
-    <tr><td><b>FR-08</b></td><td>จัดลำดับความสำคัญ (เร่งด่วน, ผู้พิการ, นัดหมาย) และกระจายคิวเข้าห้องอัตโนมัติ</td><td>เจ้าหน้าที่</td><td><span class="tag should">Should</span></td></tr>
-    <tr><td><b>FR-09</b></td><td>Dashboard เวลารอคอย / เวลาให้บริการ / จำนวนผู้รับบริการ รายจุด รายชั่วโมง</td><td>ผู้บริหาร</td><td><span class="tag should">Should</span></td></tr>
-    <tr><td><b>FR-10</b></td><td>จัดการ Master: จุดบริการ, ห้อง, Prefix, Route, จอ TV, ข้อความประกาศ, ผู้ใช้/สิทธิ์</td><td>Admin</td><td><span class="tag must">Must</span></td></tr>
-    <tr><td><b>FR-11</b></td><td>ตรวจสอบสถานะจอ TV (Heartbeat) แจ้งเตือนเมื่อออฟไลน์เกิน 1 นาที</td><td>IT</td><td><span class="tag should">Should</span></td></tr>
-    <tr><td><b>FR-12</b></td><td>แบบประเมินความพึงพอใจหลังรับบริการผ่านมือถือ</td><td>ผู้ปกครอง</td><td><span class="tag could">Could</span></td></tr>
-  </table></div>
   <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>14</span></div>
 </div></section>
 
-<!-- ============ 15. NON-FUNCTIONAL ============ -->
+<!-- ============ 14. FUNCTIONAL REQUIREMENTS ============ -->
 <section class="slide" id="s15"><div class="canvas">
   <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ข้อกำหนดระบบ</div><span class="pg glass">15</span></div>
+  <h1 class="title"><small>Functional Requirements (MoSCoW)</small>ข้อกำหนดด้านฟังก์ชัน · เสร็จแล้ว 9 จาก 12 ข้อ</h1>
+  <div class="glass card" style="margin-top:26px;padding:20px 26px">
+  <table class="t" style="font-size:19px">
+    <tr><th style="width:110px">รหัส</th><th>ข้อกำหนด</th><th style="width:210px">ผู้ใช้</th><th style="width:130px">ระดับ</th><th style="width:150px">สถานะ</th></tr>
+    <tr><td><b>FR-01</b></td><td>ดึงข้อมูล Visit (VN, HN, ชื่อ, วันเกิด) จาก HOSxP ตอนสแกน แบบอ่านอย่างเดียว</td><td>ระบบ</td><td><span class="tag must">Must</span></td><td><span class="tag done">✓ เสร็จ</span></td></tr>
+    <tr><td><b>FR-02</b></td><td>สแกน Barcode/QR บนใบนำทางเพื่อลงทะเบียนเข้าคิว ออกเลขคิวไม่ซ้ำรายจุดรายวัน</td><td>เจ้าหน้าที่</td><td><span class="tag must">Must</span></td><td><span class="tag done">✓ เสร็จ</span></td></tr>
+    <tr><td><b>FR-03</b></td><td>เรียกคิว / เรียกซ้ำ / พักคิว / ส่งต่อ / เสร็จสิ้น / ยกเลิก แยกตามห้องย่อย</td><td>เจ้าหน้าที่, แพทย์</td><td><span class="tag must">Must</span></td><td><span class="tag done">✓ เสร็จ</span></td></tr>
+    <tr><td><b>FR-04</b></td><td>จอ Android TV แสดงคิวที่กำลังเรียก คิวถัดไป คิวที่ข้าม พร้อมเสียงเรียกภาษาไทย</td><td>ผู้ป่วย</td><td><span class="tag must">Must</span></td><td><span class="tag done">✓ เสร็จ</span></td></tr>
+    <tr><td><b>FR-05</b></td><td>ผู้ปกครองสแกน QR ดูสถานะคิว จำนวนคิวก่อนหน้า และขั้นตอนวันนี้แบบ Real-time</td><td>ผู้ปกครอง</td><td><span class="tag must">Must</span></td><td><span class="tag done">✓ เสร็จ</span></td></tr>
+    <tr><td><b>FR-06</b></td><td>แจ้งเตือนเมื่อใกล้ถึงคิว/ถึงคิว ผ่าน Web Push และ LINE OA</td><td>ผู้ปกครอง</td><td><span class="tag must">Must</span></td><td><span class="tag done">✓ เสร็จ</span></td></tr>
+    <tr><td><b>FR-07</b></td><td>ส่งต่อคิวอัตโนมัติตาม Route (ตรวจ → วัคซีน → การเงิน) · ขั้นไม่บังคับข้ามได้</td><td>ระบบ</td><td><span class="tag should">Should</span></td><td><span class="tag done">✓ เสร็จ</span></td></tr>
+    <tr><td><b>FR-08</b></td><td>จัดลำดับความสำคัญ (เด็ก &lt; 1 ปี ✓ · นัดหมาย, ผู้พิการ ยังไม่ทำ) และคิวกลางรายห้อง ✓</td><td>เจ้าหน้าที่</td><td><span class="tag should">Should</span></td><td><span class="tag part">บางส่วน</span></td></tr>
+    <tr><td><b>FR-09</b></td><td>Dashboard เวลารอคอย / เวลาให้บริการ / จำนวนผู้รับบริการ รายจุด รายชั่วโมง</td><td>ผู้บริหาร</td><td><span class="tag should">Should</span></td><td><span class="tag done">✓ เสร็จ</span></td></tr>
+    <tr><td><b>FR-10</b></td><td>จัดการ Master: จุดบริการ, ห้อง, Prefix, Route, จอ TV, ข้อความประกาศ, ผู้ใช้/สิทธิ์</td><td>Admin</td><td><span class="tag must">Must</span></td><td><span class="tag done">✓ เสร็จ</span></td></tr>
+    <tr><td><b>FR-11</b></td><td>ตรวจสอบสถานะจอ TV (Heartbeat) · แสดงสถานะในหน้าตั้งค่าแล้ว ยังไม่มีแจ้งเตือนอัตโนมัติ</td><td>IT</td><td><span class="tag should">Should</span></td><td><span class="tag part">บางส่วน</span></td></tr>
+    <tr><td><b>FR-12</b></td><td>แบบประเมินความพึงพอใจหลังรับบริการผ่านมือถือ</td><td>ผู้ปกครอง</td><td><span class="tag could">Could</span></td><td><span class="tag todo">เฟสถัดไป</span></td></tr>
+  </table></div>
+  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>15</span></div>
+</div></section>
+
+<!-- ============ 15. NON-FUNCTIONAL ============ -->
+<section class="slide" id="s16"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ข้อกำหนดระบบ</div><span class="pg glass">16</span></div>
   <h1 class="title"><small>Non-Functional Requirements</small>ประสิทธิภาพ ความมั่นคงปลอดภัย และ PDPA</h1>
   <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:34px">
     <div class="glass card"><h3><span class="ico i-sky">🚀</span>ประสิทธิภาพ</h3><ul><li>Latency กดเรียก → จอ/มือถือ &lt; 2 วินาที</li><li>API response p95 &lt; 300 ms</li><li>รองรับ 2,000 visit/วัน และ 500 ผู้ใช้มือถือพร้อมกัน</li></ul></div>
-    <div class="glass card"><h3><span class="ico i-green">🟢</span>ความพร้อมใช้งาน</h3><ul><li>Uptime ≥ 99.5% ในเวลาราชการ</li><li>จอ TV เชื่อมต่อใหม่อัตโนมัติ และแสดงข้อมูลล่าสุดจากแคชเมื่อเน็ตหลุด</li><li>Backup DB รายวัน เก็บ 30 วัน · RPO 24 ชม. · RTO 2 ชม.</li></ul></div>
-    <div class="glass card"><h3><span class="ico i-pink">🔐</span>ความมั่นคงปลอดภัย</h3><ul><li>HTTPS ทุกช่องทาง · CSRF/XSS/SQLi ตามมาตรฐาน Yii2</li><li>QR Token สุ่ม 128-bit + HMAC หมดอายุสิ้นวัน</li><li>Audit log ทุกการกระทำ · เข้าถึง HIS แบบ Read-only</li></ul></div>
-    <div class="glass card"><h3><span class="ico i-violet">⚖️</span>PDPA</h3><ul><li>เก็บข้อมูลเท่าที่จำเป็น ปกปิดชื่อบนจอสาธารณะ</li><li>ไม่เก็บเลขบัตรประชาชนแบบเปิด (Hash)</li><li>ขอความยินยอมก่อนผูก LINE · ลบข้อมูลแจ้งเตือนเมื่อพ้น 90 วัน</li></ul></div>
+    <div class="glass card"><h3><span class="ico i-green">🟢</span>ความพร้อมใช้งาน</h3><ul><li>Uptime ≥ 99.5% ในเวลาราชการ</li><li>Realtime ล่ม → จอเช็กเองทุก 3 วินาที · HOSxP ล่ม → คิวที่มีอยู่ทำงานต่อ</li><li>Backup DB รายคืน เก็บนอกเครื่อง · ซ้อมกู้คืนก่อนเปิดใช้</li></ul></div>
+    <div class="glass card"><h3><span class="ico i-pink">🔐</span>ความมั่นคงปลอดภัย</h3><ul><li>HTTPS · CSRF/XSS/SQLi ตามมาตรฐาน Yii2</li><li>nginx: ภายนอกเห็นแค่หน้าคิว · Backend เฉพาะ VLAN เจ้าหน้าที่</li><li>ไม่มีบัญชีทดสอบบนเครื่องจริง · รหัสจอสุ่ม · Audit log คิว + ตั้งค่า</li></ul></div>
+    <div class="glass card"><h3><span class="ico i-violet">⚖️</span>PDPA</h3><ul><li>เก็บข้อมูลเท่าที่จำเป็น ไม่เก็บเลขบัตรประชาชน · ปกปิดชื่อบนจอ</li><li>ลบชื่อ/วันเกิดอัตโนมัติหลัง 90 วัน (ปรับได้) สถิติยังนับได้</li><li>แจ้งความเป็นส่วนตัวก่อนเปิดแจ้งเตือน · ลบช่องทางที่หมดอายุ</li></ul></div>
     <div class="glass card"><h3><span class="ico i-amber">♿</span>Usability</h3><ul><li>ฟอนต์ไทยอ่านง่าย คอนทราสต์ WCAG 2.1 AA</li><li>หน้ามือถือใช้งานได้ภายใน 1 แตะหลังสแกน</li><li>สีและไอคอนสื่อความหมาย เป็นมิตรกับเด็ก</li></ul></div>
-    <div class="glass card"><h3><span class="ico i-teal">🔧</span>Maintainability</h3><ul><li>โครงสร้าง Yii2 Advanced + Migration ทุกตาราง</li><li>Unit/Functional test ด้วย Codeception</li><li>Deploy ด้วย Docker · เอกสาร API (OpenAPI)</li></ul></div>
+    <div class="glass card"><h3><span class="ico i-teal">🔧</span>Maintainability</h3><ul><li>โครงสร้าง Yii2 Advanced + Migration ทุกตาราง</li><li>ทดสอบอัตโนมัติ 85 รายการ (Codeception)</li><li>คู่มือติดตั้ง docs/DEPLOY.md · อัปเดตด้วยชุดคำสั่งเดียว</li></ul></div>
   </div>
-  <div class="foot"><span>อ้างอิง พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 และมาตรฐานความมั่นคงปลอดภัยสารสนเทศของหน่วยงาน</span><span>15</span></div>
+  <div class="foot"><span>อ้างอิง พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 และมาตรฐานความมั่นคงปลอดภัยสารสนเทศของหน่วยงาน</span><span>16</span></div>
 </div></section>
 
 <!-- ============ 16. HARDWARE & BUDGET ============ -->
-<section class="slide" id="s16"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>อุปกรณ์และทรัพยากร</div><span class="pg glass">16</span></div>
+<section class="slide" id="s17"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>อุปกรณ์และทรัพยากร</div><span class="pg glass">17</span></div>
   <h1 class="title"><small>Hardware &amp; Resources</small>ใช้ประโยชน์จากอุปกรณ์เดิม ลงทุนเพิ่มเฉพาะที่จำเป็น</h1>
   <div class="grid" style="grid-template-columns:1.6fr 1fr;margin-top:30px">
-    <div class="glass card" style="padding:20px 26px"><table class="t">
-      <tr><th>รายการ</th><th>จำนวน</th><th>สถานะ</th><th>หมายเหตุ</th></tr>
+    <div class="glass card" style="padding:20px 26px"><table class="t" style="font-size:18px">
+      <tr><th>รายการ</th><th style="white-space:nowrap">จำนวน</th><th>สถานะ</th><th>หมายเหตุ</th></tr>
       <tr><td><b>Android TV Full HD</b></td><td>3 เครื่อง</td><td>✅ มีอยู่แล้ว</td><td>ติดตั้ง Kiosk Browser / WebView APK</td></tr>
       <tr><td><b>Wi-Fi Access Point</b></td><td>ตามจุด</td><td>✅ มีอยู่แล้ว</td><td>ตรวจสัญญาณ ≥ -65 dBm ที่ตำแหน่งจอ</td></tr>
-      <tr><td><b>Virtual Server (App + Realtime)</b></td><td>1 VM</td><td>🔄 ใช้ทรัพยากรเดิม</td><td>4 vCPU · 8 GB RAM · 100 GB SSD</td></tr>
-      <tr><td><b>Database Server (MySQL)</b></td><td>1 VM</td><td>🔄 ใช้ทรัพยากรเดิม</td><td>4 vCPU · 8 GB RAM · 200 GB SSD</td></tr>
+      <tr><td><b>Virtual Server (App + Realtime)</b></td><td>1 VM</td><td>🔄 ใช้ทรัพยากรเดิม</td><td>4 vCPU · 8 GB RAM · 100 GB SSD · Docker</td></tr>
+      <tr><td><b>Database Server (MariaDB)</b></td><td>1 VM</td><td>🔄 ใช้ทรัพยากรเดิม</td><td>4 vCPU · 8 GB RAM · 200 GB SSD</td></tr>
+      <tr><td><b>Domain + ใบรับรอง HTTPS</b></td><td>1</td><td>🔄 จัดสรร</td><td>จำเป็นสำหรับ Web Push / LINE webhook</td></tr>
       <tr><td><b>เครื่องสแกน Barcode 2D (USB)</b></td><td>5 เครื่อง</td><td>🛒 จัดหาเพิ่ม</td><td>อ่านได้ทั้ง Barcode และ QR</td></tr>
       <tr><td><b>ลำโพงขยายเสียง</b></td><td>3 ชุด</td><td>🛒 จัดหาเพิ่ม</td><td>ต่อกับ TV (ถ้าลำโพงในตัวไม่พอ)</td></tr>
       <tr><td><b>PC/แท็บเล็ต ห้องตรวจ/ช่องบริการ</b></td><td>9 จุด</td><td>✅ ใช้เครื่องเดิม</td><td>เบราว์เซอร์ Chrome/Edge รุ่นปัจจุบัน</td></tr>
@@ -794,32 +834,32 @@ erDiagram
     </table></div>
     <div style="display:flex;flex-direction:column;gap:20px">
       <div class="glass card"><h3><span class="ico i-green">💰</span>งบประมาณ</h3><p>ลงทุนต่ำ: ซอฟต์แวร์พัฒนาเองด้วย Open-source (Yii2, MySQL, Redis) ไม่มีค่า License · ค่าใช้จ่ายหลักคือเครื่องสแกนและลำโพง</p><p style="margin-top:10px;font-size:19px;color:var(--muted)">* ราคาให้ฝ่ายพัสดุสืบราคาตามระเบียบ</p></div>
-      <div class="glass card"><h3><span class="ico i-sky">👨‍💻</span>ทีมงาน</h3><ul><li>System Analyst / PM 1 คน</li><li>Full-stack Developer (Yii2) 2 คน</li><li>Network / Infra 1 คน</li><li>ผู้แทนพยาบาลแต่ละจุด (Key user)</li></ul></div>
+      <div class="glass card"><h3><span class="ico i-sky">👨‍💻</span>งานที่ต้องการจากทีม รพ.</h3><ul><li><b>IT:</b> VM · VLAN · HTTPS · Backup</li><li><b>DBA HOSxP:</b> user อ่านอย่างเดียว</li><li><b>ทีม HIS:</b> เพิ่ม QR ในใบนำทาง</li><li><b>Key user</b> แต่ละจุด (UAT + อบรม)</li></ul></div>
     </div>
-  </div>
-  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>16</span></div>
-</div></section>
-
-<!-- ============ 17. TIMELINE ============ -->
-<section class="slide" id="s17"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>แผนดำเนินงาน</div><span class="pg glass">17</span></div>
-  <h1 class="title"><small>Implementation Roadmap</small>12 สัปดาห์สู่การใช้งานจริง แล้วขยายผลทั้งโรงพยาบาล</h1>
-  <div class="grid" style="grid-template-columns:repeat(5,1fr);margin-top:40px">
-    <div class="glass phase" style="border-top:8px solid #a78bfa"><div class="w">สัปดาห์ 1–2</div><h4>วิเคราะห์ &amp; ออกแบบ</h4><ul><li>เก็บ Requirement ทั้ง 3 จุด</li><li>ยืนยันโครงสร้าง HIS / VN</li><li>อนุมัติ UX/UI</li></ul></div>
-    <div class="glass phase" style="border-top:8px solid #38bdf8"><div class="w">สัปดาห์ 3–6</div><h4>พัฒนา Core</h4><ul><li>DB + Migration</li><li>ออกคิว / เรียกคิว</li><li>Console เจ้าหน้าที่</li><li>จอ TV + TTS</li></ul></div>
-    <div class="glass phase" style="border-top:8px solid #34d399"><div class="w">สัปดาห์ 7–8</div><h4>พัฒนาส่วนเสริม</h4><ul><li>PWA ผู้ปกครอง</li><li>Web Push / LINE OA</li><li>Clinic Route</li><li>Dashboard</li></ul></div>
-    <div class="glass phase" style="border-top:8px solid #fbbf24"><div class="w">สัปดาห์ 9–10</div><h4>ทดสอบ &amp; อบรม</h4><ul><li>UAT กับ Key user</li><li>Load test / Security test</li><li>อบรมเจ้าหน้าที่</li><li>ติดตั้งจอ/สแกนเนอร์</li></ul></div>
-    <div class="glass phase" style="border-top:8px solid #f472b6"><div class="w">สัปดาห์ 11–12</div><h4>นำร่อง Go-live</h4><ul><li>ใช้งานคู่ขนานระบบเดิม 1 สัปดาห์</li><li>เก็บ KPI / ปรับปรุง</li><li>สรุปผลเสนอผู้บริหาร</li></ul></div>
-  </div>
-  <div class="glass card strong" style="margin-top:34px;display:flex;align-items:center;gap:26px">
-    <span class="ico i-teal">🚀</span><p style="font-size:24px"><b>ระยะที่ 2 (หลังนำร่อง):</b> ขยายไปห้องยา, ห้องแล็บ, X-ray, OPD อายุรกรรม · เชื่อม Kiosk ออก VN อัตโนมัติ · แจ้งเตือนผ่านหมอพร้อม (ถ้ามีช่องทางเชื่อมต่อ)</p>
   </div>
   <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>17</span></div>
 </div></section>
 
-<!-- ============ 18. KPI & RISK ============ -->
+<!-- ============ 17. TIMELINE ============ -->
 <section class="slide" id="s18"><div class="canvas">
-  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ตัวชี้วัดและความเสี่ยง</div><span class="pg glass">18</span></div>
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>แผนดำเนินงาน</div><span class="pg glass">18</span></div>
+  <h1 class="title"><small>Implementation Roadmap</small>พัฒนาเสร็จแล้ว · ขั้นต่อไปคือติดตั้ง ทดสอบ และนำร่อง</h1>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr);margin-top:40px">
+    <div class="glass phase" style="border-top:8px solid #a78bfa"><div class="w">ระยะที่ 1</div><h4>วิเคราะห์ &amp; ออกแบบ</h4><span class="tag done">✓ เสร็จ</span><ul><li>Requirement ทั้ง 3 จุด</li><li>ER / Workflow</li><li>UX/UI Liquid Glass</li></ul></div>
+    <div class="glass phase" style="border-top:8px solid #38bdf8"><div class="w">ระยะที่ 2</div><h4>พัฒนา Core</h4><span class="tag done">✓ เสร็จ</span><ul><li>ออกคิว / เรียกคิว</li><li>เชื่อม HOSxP</li><li>Realtime · จอ TV + เสียงไทย</li><li>Admin + RBAC</li></ul></div>
+    <div class="glass phase" style="border-top:8px solid #34d399"><div class="w">ระยะที่ 3</div><h4>พัฒนาส่วนเสริม</h4><span class="tag done">✓ เสร็จ</span><ul><li>PWA + Web Push / LINE OA</li><li>Dashboard / Excel</li><li>PDPA · คู่มือติดตั้ง</li></ul></div>
+    <div class="glass phase" style="border-top:8px solid #fbbf24"><div class="w">ถัดไป · 2–3 สัปดาห์</div><h4>ติดตั้ง &amp; UAT</h4><span class="tag todo">รออนุมัติ</span><ul><li>ติดตั้ง Server + เครือข่าย</li><li>ทดสอบกับ HOSxP / ทีวี / LINE จริง</li><li>เพิ่ม QR ในใบนำทาง</li><li>อบรมเจ้าหน้าที่</li></ul></div>
+    <div class="glass phase" style="border-top:8px solid #f472b6"><div class="w">ถัดไป · 4 สัปดาห์</div><h4>นำร่อง Go-live</h4><span class="tag todo">รออนุมัติ</span><ul><li>ใช้คู่ระบบเดิม 1–2 วัน</li><li>เก็บ KPI / ปรับปรุง</li><li>สรุปผลเสนอผู้บริหาร</li></ul></div>
+  </div>
+  <div class="glass card strong" style="margin-top:34px;display:flex;align-items:center;gap:26px">
+    <span class="ico i-teal">🚀</span><p style="font-size:24px"><b>ระยะถัดไป:</b> เลือกเส้นทางตามแผนก HOSxP · คิวนัดหมาย · แบบประเมินความพึงพอใจ · ขยายไปห้องยา แล็บ X-ray OPD อายุรกรรม · Kiosk ออก VN อัตโนมัติ</p>
+  </div>
+  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>18</span></div>
+</div></section>
+
+<!-- ============ 18. KPI & RISK ============ -->
+<section class="slide" id="s19"><div class="canvas">
+  <div class="topbar"><img src="assets/moph-logo.png" alt=""><div class="org"><b>SmartQueue</b><br>ตัวชี้วัดและความเสี่ยง</div><span class="pg glass">19</span></div>
   <h1 class="title"><small>KPIs &amp; Risk Management</small>วัดผลได้ชัดเจน มีแผนรองรับความเสี่ยง</h1>
   <div class="grid" style="grid-template-columns:1fr 1.25fr;margin-top:30px">
     <div class="glass card" style="padding:20px 26px"><h3><span class="ico i-green">🎯</span>ตัวชี้วัดความสำเร็จ</h3><table class="t">
@@ -834,26 +874,27 @@ erDiagram
     <div class="glass card" style="padding:20px 26px"><h3><span class="ico i-amber">⚠️</span>ความเสี่ยงและแผนรองรับ</h3><table class="t">
       <tr><th>ความเสี่ยง</th><th>แนวทางรองรับ</th></tr>
       <tr><td><b>Wi-Fi ไม่เสถียรที่จอ TV</b></td><td>สำรวจสัญญาณก่อนติดตั้ง · Auto-reconnect · ใช้สาย LAN หากทำได้</td></tr>
-      <tr><td><b>HIS ล่ม/ดึงข้อมูลไม่ได้</b></td><td>คีย์ VN/HN เข้าคิวด้วยมือได้ (Manual mode) แล้วซิงก์ภายหลัง</td></tr>
+      <tr><td><b>HOSxP ล่ม/ช้า</b></td><td>รอไม่เกิน 3 วินาที · คนที่เข้าคิวแล้วทำงานต่อได้ · สำรองด้วยใบนำทางกระดาษ</td></tr>
+      <tr><td><b>Realtime ล่ม</b></td><td>จอและมือถือกลับไปเช็กเองทุก 3 วินาที</td></tr>
       <tr><td><b>ผู้สูงอายุ/ผู้ไม่มีมือถือ</b></td><td>จอ TV + เสียงเรียกยังใช้ได้ 100% · เจ้าหน้าที่เขียนเลขคิวบนใบนำทาง</td></tr>
       <tr><td><b>iOS ไม่รองรับ Push บางรุ่น</b></td><td>เสนอช่องทาง LINE OA เป็นทางเลือก</td></tr>
       <tr><td><b>เจ้าหน้าที่ไม่คุ้นระบบ</b></td><td>UI ปุ่มใหญ่ คีย์ลัด อบรม + คู่มือ + พี่เลี้ยงช่วงนำร่อง</td></tr>
-      <tr><td><b>ข้อมูลส่วนบุคคลรั่วไหล</b></td><td>ปกปิดชื่อ · Token หมดอายุ · HTTPS · Audit log</td></tr>
+      <tr><td><b>ข้อมูลส่วนบุคคลรั่วไหล</b></td><td>ปกปิดชื่อ · แยกเครือข่าย · ลบข้อมูลตาม PDPA · Audit log</td></tr>
     </table></div>
   </div>
-  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>18</span></div>
+  <div class="foot"><span>SmartQueue · Paperless Hospital Queue</span><span>19</span></div>
 </div></section>
 
 <!-- ============ 19. CLOSING ============ -->
-<section class="slide" id="s19"><div class="canvas">
+<section class="slide" id="s20"><div class="canvas">
   <div class="cover">
     <img src="assets/moph-logo.png" alt="" style="width:150px;height:150px">
-    <h1 style="font-size:80px">ขออนุมัติดำเนินโครงการ</h1>
-    <h2>SmartQueue · ระบบเรียกคิวอัจฉริยะแบบไร้กระดาษ</h2>
+    <h1 style="font-size:80px">ขออนุมัติติดตั้งและนำร่อง</h1>
+    <h2>SmartQueue · พัฒนาเสร็จแล้ว พร้อมติดตั้ง</h2>
     <div class="grid" style="grid-template-columns:repeat(3,420px);margin-top:46px;text-align:left">
-      <div class="glass card"><h3><span class="ico i-teal">1</span>อนุมัติขอบเขต</h3><p>นำร่อง 3 จุดบริการ 7 ห้องย่อย</p></div>
-      <div class="glass card"><h3><span class="ico i-sky">2</span>อนุมัติทรัพยากร</h3><p>VM 2 เครื่อง · สแกนเนอร์ · ลำโพง · LINE OA</p></div>
-      <div class="glass card"><h3><span class="ico i-pink">3</span>แต่งตั้งทีม</h3><p>ทีมพัฒนา + Key user ประจำแต่ละจุด</p></div>
+      <div class="glass card"><h3><span class="ico i-teal">1</span>อนุมัตินำร่อง</h3><p>ติดตั้ง + UAT 2–3 สัปดาห์ · นำร่อง 3 จุด 4 สัปดาห์</p></div>
+      <div class="glass card"><h3><span class="ico i-sky">2</span>อนุมัติทรัพยากร</h3><p>VM 2 เครื่อง · สแกนเนอร์ · ลำโพง · LINE OA · HTTPS</p></div>
+      <div class="glass card"><h3><span class="ico i-pink">3</span>แต่งตั้งทีม</h3><p>IT · ทีม HIS · Key user ประจำแต่ละจุด</p></div>
     </div>
     <p class="sub" style="margin-top:50px">ขอบคุณครับ/ค่ะ · ถาม-ตอบ</p>
   </div>
@@ -875,7 +916,7 @@ addEventListener('keydown',e=>{
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
   if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
 });
-mermaid.initialize({startOnLoad:true,securityLevel:'loose',theme:'base',
+mermaid.initialize({startOnLoad:false,securityLevel:'loose',theme:'base',
   flowchart:{curve:'basis',htmlLabels:true,useMaxWidth:true},
   er:{useMaxWidth:true},sequence:{useMaxWidth:true,mirrorActors:false},
   themeVariables:{fontFamily:'Sarabun, sans-serif',fontSize:'20px',
@@ -883,6 +924,16 @@ mermaid.initialize({startOnLoad:true,securityLevel:'loose',theme:'base',
     lineColor:'#0ea5a4',secondaryColor:'#e0f2fe',tertiaryColor:'#fdf2f8',
     clusterBkg:'rgba(255,255,255,0.55)',clusterBorder:'#99f6e4',
     actorBkg:'#e6fffa',actorBorder:'#14b8a6',noteBkgColor:'#fef9c3'}});
+// วัดขนาดตัวอักษรตอนสไลด์ยังไม่ถูกย่อ ไม่งั้นป้ายในแผนภาพถูกตัด
+(async()=>{
+  canvases.forEach(c=>c.style.transform='none');
+  await document.fonts.ready;
+  await mermaid.run({querySelector:'.mermaid'});
+  // ให้แผนภาพพอดีกรอบทั้งกว้างและสูง
+  document.querySelectorAll('.diagram svg').forEach(svg=>{const box=svg.closest('.diagram');svg.style.maxWidth='100%';svg.style.width='100%';svg.style.height=(box.clientHeight-40)+'px'});
+  fit();
+  document.body.dataset.ready='1';
+})();
 </script>
 </body>
 </html>
