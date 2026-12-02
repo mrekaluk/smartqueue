@@ -1,6 +1,8 @@
 <?php
 
 return [
+    // กุญแจเข้ารหัสรหัสผ่าน HOSxP ที่บันทึกจากหน้าเว็บ (สุ่ม 64 hex · ห้ามเปลี่ยนภายหลัง ไม่งั้นต้องกรอกรหัสใหม่)
+    'settings.secretKey' => '',
     'centrifugo.enabled' => true,
     'centrifugo.apiUrl' => 'http://centrifugo:8000',
     'centrifugo.wsUrl' => '/connection/websocket',

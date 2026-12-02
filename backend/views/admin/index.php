@@ -20,6 +20,8 @@ $cards = array_filter([
     $u->can(Rbac::ANNOUNCEMENT_MANAGE) ? ['bullhorn', 'ประกาศบนจอ', 'ข้อความแถบวิ่งบนจอทีวี', '/admin/announcement/index'] : null,
     $u->can(Rbac::MASTER_MANAGE) ? ['tv', 'จอทีวี', DisplayDevice::find()->count() . ' จอ · URL สำหรับตั้งบนทีวี และสถานะออนไลน์', '/admin/display/index'] : null,
     $u->can(Rbac::USER_MANAGE) ? ['users', 'ผู้ใช้และสิทธิ์', User::find()->where(['status' => User::STATUS_ACTIVE])->count() . ' บัญชีที่ใช้งาน · บทบาท รหัสผ่าน', '/admin/user/index'] : null,
+    $u->can(Rbac::SYSTEM_MANAGE) ? ['plug', 'เชื่อมต่อ HOSxP', (\common\models\HisSettings::current()->driver === 'hosxp' ? 'เชื่อม HOSxP อยู่' : 'ใช้ข้อมูลตัวอย่าง') . ' · เซิร์ฟเวอร์ ฐานข้อมูล บัญชีอ่านอย่างเดียว', '/admin/system/his'] : null,
+    $u->can(Rbac::SYSTEM_MANAGE) ? ['stethoscope', 'ทดสอบการเชื่อมต่อ', 'ฐานข้อมูล HOSxP Realtime จอทีวี LINE เครื่องสแกน/พิมพ์', '/admin/system/index'] : null,
     $u->can(Rbac::AUDIT_VIEW) ? ['clock-rotate-left', 'ประวัติการแก้ไข', 'ใคร แก้อะไร เมื่อไร', '/admin/audit/index'] : null,
 ]);
 ?>

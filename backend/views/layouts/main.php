@@ -17,6 +17,7 @@ $logo = $this->assetManager->getPublishedUrl((new LiquidAsset())->sourcePath) . 
 /** @var User|null $me */
 $me = Yii::$app->user->identity;
 $route = Yii::$app->controller->uniqueId;
+$route = $route === 'admin/system' ? Yii::$app->controller->route : $route;   // 2 เมนูในคอนโทรลเลอร์เดียว
 $can = fn(string ...$perms) => array_filter($perms, fn($p) => Yii::$app->user->can($p)) !== [];
 $nav = array_filter([
     $can(Rbac::QUEUE_OPERATE) ? ['station', 'bullhorn', 'เรียกคิว', ['/station/index']] : null,
@@ -30,6 +31,8 @@ $admin = array_filter([
     $can(Rbac::ANNOUNCEMENT_MANAGE) ? ['admin/announcement', 'bullhorn', 'ประกาศบนจอ', ['/admin/announcement/index']] : null,
     $can(Rbac::MASTER_MANAGE) ? ['admin/display', 'tv', 'จอทีวี', ['/admin/display/index']] : null,
     $can(Rbac::USER_MANAGE) ? ['admin/user', 'users', 'ผู้ใช้และสิทธิ์', ['/admin/user/index']] : null,
+    $can(Rbac::SYSTEM_MANAGE) ? ['admin/system/his', 'plug', 'เชื่อมต่อ HOSxP', ['/admin/system/his']] : null,
+    $can(Rbac::SYSTEM_MANAGE) ? ['admin/system/index', 'stethoscope', 'ทดสอบการเชื่อมต่อ', ['/admin/system/index']] : null,
     $can(Rbac::AUDIT_VIEW) ? ['admin/audit', 'clock-rotate-left', 'ประวัติการแก้ไข', ['/admin/audit/index']] : null,
 ]);
 ?>

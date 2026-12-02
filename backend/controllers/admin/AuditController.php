@@ -12,7 +12,7 @@ class AuditController extends Controller
 {
     public const ENTITIES = [
         'point' => 'จุดบริการ', 'room' => 'ห้อง', 'route' => 'เส้นทาง', 'announcement' => 'ประกาศ',
-        'display' => 'จอทีวี', 'user' => 'ผู้ใช้',
+        'display' => 'จอทีวี', 'user' => 'ผู้ใช้', 'setting' => 'ตั้งค่าระบบ',
     ];
 
     public function behaviors(): array

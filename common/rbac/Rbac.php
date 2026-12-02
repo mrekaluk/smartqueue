@@ -20,6 +20,7 @@ final class Rbac
     public const USER_MANAGE = 'user.manage';
     public const AUDIT_VIEW = 'audit.view';
     public const REPORT_VIEW = 'report.view';
+    public const SYSTEM_MANAGE = 'system.manage';       // เชื่อมต่อ HIS และตรวจสอบระบบ
 
     public const PERMISSIONS = [
         self::QUEUE_OPERATE => 'เรียกคิว เปิด/ปิดห้อง',
@@ -29,6 +30,7 @@ final class Rbac
         self::USER_MANAGE => 'จัดการผู้ใช้และสิทธิ์',
         self::AUDIT_VIEW => 'ดูประวัติการแก้ไขตั้งค่า',
         self::REPORT_VIEW => 'ดู Dashboard / รายงาน',
+        self::SYSTEM_MANAGE => 'ตั้งค่าการเชื่อมต่อ HOSxP และทดสอบการเชื่อมต่อระบบ/อุปกรณ์',
     ];
 
     /** role => [permissions ของตัวเอง, role ลูกที่สืบทอด] */
@@ -37,7 +39,7 @@ final class Rbac
         User::ROLE_DOCTOR => [[self::QUEUE_OPERATE], []],
         User::ROLE_EXECUTIVE => [[self::REPORT_VIEW], []],
         User::ROLE_HEAD => [[self::ANNOUNCEMENT_MANAGE, self::REPORT_VIEW, self::AUDIT_VIEW], [User::ROLE_STAFF]],
-        User::ROLE_ADMIN => [[self::MASTER_MANAGE, self::USER_MANAGE], [User::ROLE_HEAD, User::ROLE_DOCTOR]],
+        User::ROLE_ADMIN => [[self::MASTER_MANAGE, self::USER_MANAGE, self::SYSTEM_MANAGE], [User::ROLE_HEAD, User::ROLE_DOCTOR]],
     ];
 
     public static function sync(?ManagerInterface $auth = null): void
@@ -71,6 +73,25 @@ final class Rbac
                 $item = $auth->getRole($c);
                 if (!$auth->hasChild($role, $item)) {
                     $auth->addChild($role, $item);
+                }
+            }
+        }
+    }
+
+    /**
+     * ล้าง cache RBAC ของแอป frontend/backend ด้วย (แต่ละแอปมี FileCache ใน runtime ของตัวเอง
+     * invalidateCache() จาก console ล้างแค่ของ console → หน้าเว็บยังเห็นสิทธิ์ชุดเก่า)
+     */
+    public static function flushWebCaches(): void
+    {
+        $key = Yii::$app->authManager instanceof \yii\rbac\DbManager ? Yii::$app->authManager->cacheKey : 'rbac';
+        foreach (['@frontend/runtime/cache', '@backend/runtime/cache'] as $path) {
+            $dir = Yii::getAlias($path, false);
+            if ($dir && is_dir($dir)) {
+                try {
+                    (new \yii\caching\FileCache(['cachePath' => $dir]))->delete($key);
+                } catch (\Throwable $e) {
+                    Yii::warning("flush RBAC cache {$dir}: " . $e->getMessage(), __METHOD__);
                 }
             }
         }

@@ -15,14 +15,8 @@ return [
     'timeZone' => 'Asia/Bangkok',
     'container' => [
         'singletons' => [
-            // params['his.driver']: 'local' = ข้อมูลตัวอย่างในฐาน SmartQueue, 'hosxp' = อ่านจาก component `hosxp`
-            \common\services\his\HisAdapterInterface::class => static function () {
-                $local = new \common\services\his\LocalHisAdapter();
-                $p = \Yii::$app->params;
-                return ($p['his.driver'] ?? 'local') === 'hosxp'
-                    ? new \common\services\his\HosxpAdapter(\Yii::$app->get('hosxp'), $local, (int)($p['his.hnLength'] ?? 9))
-                    : $local;
-            },
+            // ตั้งค่าจากหน้า "ตั้งค่า → เชื่อมต่อ HOSxP" (app_setting) ก่อน ถ้ายังไม่เคยบันทึกใช้ params['his.driver'] + component `hosxp`
+            \common\services\his\HisAdapterInterface::class => static fn() => \common\models\HisSettings::adapter(),
             \common\services\Realtime::class => static fn() => \common\services\Realtime::fromParams(\Yii::$app->params),
             \common\services\QueueService::class => static fn() => new \common\services\QueueService(
                 \Yii::$container->get(\common\services\his\HisAdapterInterface::class),

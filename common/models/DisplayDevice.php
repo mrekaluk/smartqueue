@@ -14,6 +14,16 @@ use yii\db\ActiveRecord;
  */
 class DisplayDevice extends ActiveRecord
 {
+    /** โหมดเสียงที่จอรายงาน => [class ของ .tag, คำอธิบาย] */
+    public const VOICE = [
+        'clips' => ['on', 'ไฟล์เสียงครบ'],
+        'clips+speech' => ['on', 'ไฟล์เสียง + ชื่อห้องด้วยเสียงเครื่อง'],
+        'clips-number' => ['warn', 'บอกเลขคิว (ไม่มีเสียงชื่อห้อง)'],
+        'speech' => ['warn', 'เสียงพูดของเครื่อง'],
+        'chime' => ['off', 'ดิ๊งด่องอย่างเดียว'],
+        'locked' => ['warn', 'ยังไม่ได้กด OK เปิดเสียง'],
+    ];
+
     public static function tableName()
     {
         return '{{%display_device}}';

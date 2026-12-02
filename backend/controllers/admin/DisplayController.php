@@ -50,14 +50,7 @@ class DisplayController extends CrudController
         return $miss ? '<i class="fa-solid fa-volume-xmark" aria-hidden="true"></i> ห้องที่ยังไม่มีไฟล์เสียง: ' . Html::encode(implode(', ', $miss)) . ' — รัน <code>php yii tts/build</code> หรือวางไฟล์อัดเองใน <code>frontend/web/audio/th/custom/</code>' : null;
     }
 
-    public const VOICE = [
-        'clips' => ['on', 'ไฟล์เสียงครบ'],
-        'clips+speech' => ['on', 'ไฟล์เสียง + ชื่อห้องด้วยเสียงเครื่อง'],
-        'clips-number' => ['warn', 'บอกเลขคิว (ไม่มีเสียงชื่อห้อง)'],
-        'speech' => ['warn', 'เสียงพูดของเครื่อง'],
-        'chime' => ['off', 'ดิ๊งด่องอย่างเดียว'],
-        'locked' => ['warn', 'ยังไม่ได้กด OK เปิดเสียง'],
-    ];
+    public const VOICE = DisplayDevice::VOICE;
 
     public static function voiceTag(DisplayDevice $d): string
     {

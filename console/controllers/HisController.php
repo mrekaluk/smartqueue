@@ -22,9 +22,9 @@ class HisController extends Controller
 {
     public function actionCheck(string $input = ''): int
     {
-        $driver = Yii::$app->params['his.driver'] ?? 'local';
+        $cfg = \common\models\HisSettings::current();
         $his = Yii::$container->get(HisAdapterInterface::class);
-        $this->stdout("HIS driver: {$driver} (" . get_class($his) . ")\n");
+        $this->stdout("HIS driver: {$cfg->driver} (" . get_class($his) . ') · ค่าจาก ' . ($cfg->isStored() ? 'หน้าตั้งค่า (app_setting)' : 'ไฟล์ config') . "\n");
 
         if ($his instanceof HosxpAdapter) {
             try {

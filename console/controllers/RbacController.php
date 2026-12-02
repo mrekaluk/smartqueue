@@ -20,6 +20,7 @@ class RbacController extends Controller
     {
         Yii::$app->authManager->invalidateCache();
         Rbac::sync();
+        Rbac::flushWebCaches();
         $this->stdout('✔ RBAC: ' . count(Rbac::ROLES) . ' roles, ' . count(Rbac::PERMISSIONS) . " permissions\n", Console::FG_GREEN);
         return ExitCode::OK;
     }

@@ -44,6 +44,20 @@ class LineClient
         return $this->request('/v2/bot/message/push', ['to' => $to, 'messages' => self::textMessages($texts)], $retryKey);
     }
 
+    /** ข้อมูลบัญชี OA (ใช้ทดสอบ token) — @return array{0:int,1:string} */
+    public function botInfo(): array
+    {
+        $ch = curl_init('https://api.line.me/v2/bot/info');
+        curl_setopt_array($ch, [
+            CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $this->accessToken],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 3,
+            CURLOPT_TIMEOUT_MS => (int)($this->timeout * 1000),
+        ]);
+        $body = curl_exec($ch);
+        return [(int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE), $body === false ? curl_error($ch) : (string)$body];
+    }
+
     /** @return array{0:int,1:string} [HTTP status, body] — status 0 = เชื่อมต่อไม่ได้ */
     protected function request(string $path, array $payload, ?string $retryKey = null): array
     {

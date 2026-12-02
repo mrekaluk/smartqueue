@@ -13,7 +13,7 @@ class DefaultController extends Controller
     {
         return ['access' => ['class' => AccessControl::class, 'rules' => [[
             'allow' => true,
-            'roles' => [Rbac::MASTER_MANAGE, Rbac::ANNOUNCEMENT_MANAGE, Rbac::USER_MANAGE, Rbac::AUDIT_VIEW],
+            'roles' => [Rbac::MASTER_MANAGE, Rbac::ANNOUNCEMENT_MANAGE, Rbac::USER_MANAGE, Rbac::AUDIT_VIEW, Rbac::SYSTEM_MANAGE],
         ]]]];
     }
 
