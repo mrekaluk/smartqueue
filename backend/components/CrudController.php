@@ -28,7 +28,8 @@ abstract class CrudController extends Controller
     public string $permission = Rbac::MASTER_MANAGE;
     public string $title;          // ชื่อหน้า เช่น "จุดบริการ"
     public string $noun;           // คำเรียกรายการ เช่น "จุดบริการ"
-    public string $icon = '⚙️';
+    /** ชื่อไอคอน Font Awesome */
+    public string $icon = 'gear';
 
     /** @return array<string|int,array{0:string|\Closure,1:string}> คอลัมน์ในตาราง: [ค่า, หัวคอลัมน์] */
     abstract public function columns(): array;

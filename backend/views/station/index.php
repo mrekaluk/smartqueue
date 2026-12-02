@@ -9,7 +9,7 @@ use yii\helpers\Url;
 
 $this->title = 'เลือกห้องที่ประจำ · SmartQueue';
 ?>
-<h1 style="font-size:30px;margin:6px 0 4px">📣 เลือกห้องที่ประจำวันนี้</h1>
+<h1 style="font-size:30px;margin:6px 0 4px"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> เลือกห้องที่ประจำวันนี้</h1>
 <p class="ink2">ระบบจะจำห้องที่เลือกไว้ทั้งวัน เปลี่ยนได้จากหน้าจอเรียกคิว</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
 <?php foreach ($points as $p): ?>

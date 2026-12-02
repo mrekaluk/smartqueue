@@ -45,7 +45,8 @@ body.tv{overflow:hidden;height:100vh}
 .room.empty .qno{color:#cbd5e1;font-size:90px}
 .room.closed{opacity:.5}
 .room.hot{background:linear-gradient(120deg,rgba(209,250,229,.95),rgba(255,255,255,.75));animation:flash 1s ease-in-out 6}
-.room.hot .rn::before{content:"🔔 เชิญที่ ";color:var(--green)}
+.room .hot-lbl{display:none;color:var(--green)}
+.room.hot .hot-lbl{display:inline}
 .side{display:grid;grid-template-rows:1fr auto auto;gap:22px;min-height:0}
 .panel{padding:24px 30px}
 .panel h3{font-size:30px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
@@ -75,7 +76,7 @@ body.tv{overflow:hidden;height:100vh}
 .unlock .card{padding:40px 60px;text-align:center;font-family:'Prompt';font-size:32px}
 </style>
 
-<div class="unlock" id="unlock"><div class="glass card">🔊 แตะ / กด OK ที่รีโมท 1 ครั้ง<br><span class="muted" style="font-size:22px">เพื่อเปิดเสียงเรียกคิว</span></div></div>
+<div class="unlock" id="unlock"><div class="glass card"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> แตะ / กด OK ที่รีโมท 1 ครั้ง<br><span class="muted" style="font-size:22px">เพื่อเปิดเสียงเรียกคิว</span></div></div>
 
 <div class="stage" id="stage">
   <header class="tv-head">
@@ -92,22 +93,22 @@ body.tv{overflow:hidden;height:100vh}
     <section class="rooms" id="rooms"></section>
     <section class="side">
       <div class="glass panel">
-        <h3>⏳ คิวถัดไป <span class="pill count" id="wcount">0 คิว</span></h3>
+        <h3><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> คิวถัดไป <span class="pill count" id="wcount">0 คิว</span></h3>
         <div class="wait-grid" id="waiting"></div>
       </div>
       <div class="glass panel" id="skipPanel">
-        <h3>↩️ เรียกแล้วไม่มา <span class="muted" style="font-size:20px;font-weight:400">กรุณาติดต่อเจ้าหน้าที่</span></h3>
+        <h3><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> เรียกแล้วไม่มา <span class="muted" style="font-size:20px;font-weight:400">กรุณาติดต่อเจ้าหน้าที่</span></h3>
         <div class="skip-row" id="skipped"></div>
       </div>
       <div class="glass panel qr">
-        <div class="ic">📱</div>
+        <div class="ic"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
         <div><b>สแกน QR บนใบนำทาง</b><span>ติดตามคิวบนมือถือ ไม่ต้องรอหน้าห้อง</span></div>
         <div class="avg"><span>รอเฉลี่ย</span><b id="avg">–</b></div>
       </div>
     </section>
   </main>
 
-  <footer class="ticker"><div class="lbl">📢 ประกาศ</div><div class="track" id="ticker"></div></footer>
+  <footer class="ticker"><div class="lbl"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> ประกาศ</div><div class="track" id="ticker"></div></footer>
 </div>
 
 <div class="callout" id="callout"><div class="glass glass-strong card">
@@ -175,7 +176,7 @@ $js = <<<JS
   function render(d){
     document.getElementById('rooms').innerHTML = d.rooms.map(r =>
       '<div class="glass room c-'+esc(r.color||'sky')+(r.queue_no?'':' empty')+(r.is_open?'':' closed')+(d.lastCall && r.queue_no===d.lastCall.queue_no && r.name===d.lastCall.room ? ' hot':'')+'">'+
-        '<div><div class="rn">'+esc(r.name)+'</div><div class="nm">'+(r.is_open ? esc(r.name_masked||'ว่าง') : 'ปิดให้บริการ')+'</div></div>'+
+        '<div><div class="rn"><span class="hot-lbl"><i class="fa-solid fa-bell" aria-hidden="true"></i> เชิญที่ </span>'+esc(r.name)+'</div><div class="nm">'+(r.is_open ? esc(r.name_masked||'ว่าง') : 'ปิดให้บริการ')+'</div></div>'+
         '<div class="qno">'+esc(r.queue_no||'—')+'</div></div>').join('');
     document.getElementById('waiting').innerHTML = d.waiting.length
       ? d.waiting.map(w => '<div class="'+(w.priority>0?'pri':'')+'">'+esc(w.queue_no)+'</div>').join('')

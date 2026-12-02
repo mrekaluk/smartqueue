@@ -16,7 +16,7 @@ $fmt = function ($v): string {
 };
 $tag = ['create' => 'on', 'update' => '', 'delete' => 'off', 'password' => 'warn'];
 ?>
-<?= $this->render('../_head', ['icon' => '📜', 'title' => 'ประวัติการแก้ไขตั้งค่า', 'action' => null]) ?>
+<?= $this->render('../_head', ['icon' => 'clock-rotate-left', 'title' => 'ประวัติการแก้ไขตั้งค่า', 'action' => null]) ?>
 
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
   <?= Html::a('ทั้งหมด', ['index'], ['class' => 'btn-sq mini ' . ($entity === '' ? 'c-sky' : 'ghost')]) ?>

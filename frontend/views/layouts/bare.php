@@ -21,7 +21,7 @@ LiquidAsset::register($this);
 </head>
 <body class="sq <?= Html::encode($this->params['bodyClass'] ?? '') ?>">
 <?php $this->beginBody() ?>
-<span class="pill conn">⚠️ กำลังเชื่อมต่อใหม่…</span>
+<span class="pill conn"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> กำลังเชื่อมต่อใหม่…</span>
 <?= $content ?>
 <?php $this->endBody() ?>
 </body>

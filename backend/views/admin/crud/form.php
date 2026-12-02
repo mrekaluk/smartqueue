@@ -11,7 +11,7 @@ $isNew = $model->isNewRecord;
 $this->title = ($isNew ? 'เพิ่ม' : 'แก้ไข') . $c->noun . ' · ตั้งค่า';
 ?>
 <?= $this->render('@backend/views/admin/_head', ['icon' => $c->icon, 'title' => ($isNew ? 'เพิ่ม' : 'แก้ไข') . $c->noun . ($isNew ? '' : ' · ' . $c->label($model)),
-    'action' => Html::a('← กลับ', ['index'], ['class' => 'btn-sq ghost'])]) ?>
+    'action' => Html::a('<i class="fa-solid fa-arrow-left" aria-hidden="true"></i> กลับ', ['index'], ['class' => 'btn-sq ghost'])]) ?>
 
 <section class="glass admin-card" style="max-width:760px">
   <?php $f = ActiveForm::begin(); ?>

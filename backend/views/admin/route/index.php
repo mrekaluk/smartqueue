@@ -10,10 +10,10 @@ use yii\helpers\Html;
 
 $this->title = 'เส้นทางบริการ · ตั้งค่า';
 ?>
-<?= $this->render('../_head', ['icon' => '🧭', 'title' => 'เส้นทางบริการ', 'action' => Html::a('＋ เพิ่มเส้นทาง', ['create'], ['class' => 'btn-sq c-teal'])]) ?>
+<?= $this->render('../_head', ['icon' => 'route', 'title' => 'เส้นทางบริการ', 'action' => Html::a('<i class="fa-solid fa-plus" aria-hidden="true"></i> เพิ่มเส้นทาง', ['create'], ['class' => 'btn-sq c-teal'])]) ?>
 
 <?php foreach ($entryConflicts as $rs): ?>
-  <div class="admin-flash err">⚠️ เส้นทาง <?= Html::encode(implode(', ', array_map(fn($r) => $r->name, $rs))) ?> เริ่มที่ <?= Html::encode($rs[0]->steps[0]->servicePoint->name) ?> เหมือนกัน —
+  <div class="admin-flash err"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> เส้นทาง <?= Html::encode(implode(', ', array_map(fn($r) => $r->name, $rs))) ?> เริ่มที่ <?= Html::encode($rs[0]->steps[0]->servicePoint->name) ?> เหมือนกัน —
     ตอนเข้าคิวระบบจะใช้ "<?= Html::encode($rs[0]->name) ?>" เสมอ ให้ปิดเส้นทางที่ไม่ใช้ หรือเปลี่ยนจุดเริ่มต้น</div>
 <?php endforeach ?>
 

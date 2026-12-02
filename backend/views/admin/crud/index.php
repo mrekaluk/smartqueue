@@ -11,7 +11,7 @@ use yii\widgets\LinkPager;
 $this->title = $c->title . ' · ตั้งค่า';
 $models = $provider->getModels();
 ?>
-<?= $this->render('@backend/views/admin/_head', ['icon' => $c->icon, 'title' => $c->title, 'action' => Html::a('＋ เพิ่ม' . $c->noun, ['create'], ['class' => 'btn-sq c-teal'])]) ?>
+<?= $this->render('@backend/views/admin/_head', ['icon' => $c->icon, 'title' => $c->title, 'action' => Html::a('<i class="fa-solid fa-plus" aria-hidden="true"></i> เพิ่ม' . $c->noun, ['create'], ['class' => 'btn-sq c-teal'])]) ?>
 
 <?php if ($n = $c->notice()): ?><div class="admin-flash err"><?= $n ?></div><?php endif ?>
 <section class="glass admin-card">

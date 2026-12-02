@@ -14,8 +14,8 @@ $rt = RealtimeAsset::client($this, ReportController::channels(), Url::to(['rt-to
 $todayUrl = Url::to(['today']);
 $poll = 30;   // ไม่มี realtime ก็อัปเดตทุก 30 วินาที (Dashboard ไม่ต้องเร็วเท่าจอเรียกคิว)
 ?>
-<?= $this->render('@backend/views/admin/_head', ['icon' => '📊', 'title' => 'Dashboard วันนี้',
-    'action' => '<span class="pill" id="upd">กำลังโหลด…</span> ' . Html::a('รายงานย้อนหลัง →', ['range'], ['class' => 'btn-sq ghost'])]) ?>
+<?= $this->render('@backend/views/admin/_head', ['icon' => 'chart-column', 'title' => 'Dashboard วันนี้',
+    'action' => '<span class="pill" id="upd">กำลังโหลด…</span> ' . Html::a('รายงานย้อนหลัง <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>', ['range'], ['class' => 'btn-sq ghost'])]) ?>
 
 <div class="kpis">
   <div class="glass kpi"><span>ผู้ป่วยวันนี้</span><b id="k-visits">–</b><small>ราย (นับครั้งเดียวต่อคน)</small></div>
@@ -41,7 +41,7 @@ $js = <<<JS
 (function(){
   const esc = SQChart.esc, m = v => v === null || v === undefined ? '–' : v;
   function render(d){
-    document.getElementById('upd').textContent = '● อัปเดต ' + d.updatedAt;
+    document.getElementById('upd').innerHTML = '<i class="fa-solid fa-circle" aria-hidden="true"></i> อัปเดต ' + d.updatedAt;
     document.getElementById('k-visits').textContent = d.all.visits;
     document.getElementById('k-waiting').textContent = d.all.waiting;
     document.getElementById('k-done').textContent = d.all.completed;
@@ -50,7 +50,7 @@ $js = <<<JS
     document.getElementById('k-noshow').textContent = d.all.noshow;
     document.getElementById('points').innerHTML = d.points.map(p => {
       const long = p.longestWaitMin;
-      const longTxt = long === null ? '–' : (long >= 30 ? '<span class="tag off">⚠️ ' + long + ' นาที</span>' : long + ' นาที');
+      const longTxt = long === null ? '–' : (long >= 30 ? '<span class="tag off"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> ' + long + ' นาที</span>' : long + ' นาที');
       return '<section class="glass pcard c-' + esc(p.point.color) + '">' +
         '<h3>' + esc(p.point.name) + ' <small class="muted">ห้องเปิด ' + p.roomsOpen + '/' + p.roomsTotal + '</small></h3>' +
         '<div class="big">' + p.waiting + ' <small style="font-size:16px;color:var(--ink2);font-weight:500">คิวรอ</small></div>' +

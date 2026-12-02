@@ -21,7 +21,9 @@
     const updateToggle = theme => {
         const toggle = document.getElementById('theme-toggle')
         if (!toggle) return
-        toggle.textContent = theme === 'dark' ? '☀' : '🌙'
+        toggle.innerHTML = theme === 'dark'
+            ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
+            : '<i class="fa-solid fa-moon" aria-hidden="true"></i>'
         toggle.setAttribute(
             'aria-label',
             theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'

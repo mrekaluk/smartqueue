@@ -16,7 +16,7 @@ foreach (Rbac::ROLES as $r => [$perms, $children]) {
     $roleItems[$r] = User::ROLES[$r] . ' — ' . implode(', ', array_map(fn($p) => Rbac::PERMISSIONS[$p->name] ?? $p->name, $all));
 }
 ?>
-<?= $this->render('../_head', ['icon' => '👥', 'title' => $isNew ? 'เพิ่มผู้ใช้' : 'แก้ไขผู้ใช้ · ' . $model->user->username, 'action' => Html::a('← กลับ', ['index'], ['class' => 'btn-sq ghost'])]) ?>
+<?= $this->render('../_head', ['icon' => 'users', 'title' => $isNew ? 'เพิ่มผู้ใช้' : 'แก้ไขผู้ใช้ · ' . $model->user->username, 'action' => Html::a('<i class="fa-solid fa-arrow-left" aria-hidden="true"></i> กลับ', ['index'], ['class' => 'btn-sq ghost'])]) ?>
 
 <section class="glass admin-card" style="max-width:760px">
   <?php $f = ActiveForm::begin(['options' => ['autocomplete' => 'off']]); ?>

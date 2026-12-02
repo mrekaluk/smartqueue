@@ -64,7 +64,7 @@ $rt = RealtimeAsset::client($this, QController::channels(), Url::to(['q/rt-token
 <div class="wrap">
   <header>
     <div class="brand"><img src="<?= $logo ?>" alt=""><div><b>คิวของฉัน</b><span id="vn">อัปเดตสด</span></div></div>
-    <span class="pill" id="live">● สด</span>
+    <span class="pill" id="live"><i class="fa-solid fa-circle" aria-hidden="true"></i> สด</span>
   </header>
 
   <section class="glass hero" id="hero">
@@ -80,18 +80,18 @@ $rt = RealtimeAsset::client($this, QController::channels(), Url::to(['q/rt-token
   </section>
 
   <section class="glass card">
-    <h3>🧭 เส้นทางวันนี้</h3>
+    <h3><i class="fa-solid fa-compass" aria-hidden="true"></i> เส้นทางวันนี้</h3>
     <ol class="steps" id="journey"></ol>
   </section>
 
   <div class="notify">
-    <button class="btn-sq c-teal" id="btnNotify">🔔 แจ้งเตือนบนมือถือเครื่องนี้</button>
-    <button class="btn-sq btn-line" id="btnLine" hidden>💬 รับแจ้งเตือนทาง LINE</button>
+    <button class="btn-sq c-teal" id="btnNotify"><i class="fa-solid fa-bell" aria-hidden="true"></i> แจ้งเตือนบนมือถือเครื่องนี้</button>
+    <button class="btn-sq btn-line" id="btnLine" hidden><i class="fa-brands fa-line" aria-hidden="true"></i> รับแจ้งเตือนทาง LINE</button>
     <p class="hint" id="notifyHint" hidden></p>
     <p class="hint" style="font-size:13px;color:var(--muted)">เมื่อเปิดแจ้งเตือน ระบบเก็บรหัสเครื่องหรือบัญชี LINE ไว้ใช้แจ้งเตือนคิวของวันนี้เท่านั้น และลบทิ้งหลังสิ้นวัน</p>
   </div>
 
-  <p class="foot">🔐 หน้านี้แสดงเฉพาะเลขคิวและขั้นตอน ไม่มีข้อมูลทางการแพทย์<br>QR ใช้ได้เฉพาะวันนี้ · <?= Html::encode(Yii::$app->params['hospitalName']) ?></p>
+  <p class="foot"><i class="fa-solid fa-lock" aria-hidden="true"></i> หน้านี้แสดงเฉพาะเลขคิวและขั้นตอน ไม่มีข้อมูลทางการแพทย์<br>QR ใช้ได้เฉพาะวันนี้ · <?= Html::encode(Yii::$app->params['hospitalName']) ?></p>
 </div>
 
 <?php
@@ -112,10 +112,10 @@ $js = <<<JS
   const showHint = t => { hint.textContent = t; hint.hidden = !t; };
 
   function syncBtn(){
-    if (pushOn) { btn.textContent = '✅ เปิดแจ้งเตือนบนเครื่องนี้แล้ว'; btn.disabled = true; return; }
+    if (pushOn) { btn.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> เปิดแจ้งเตือนบนเครื่องนี้แล้ว'; btn.disabled = true; return; }
     if (!canPush && !('Notification' in window)) {
       btn.textContent = 'เครื่องนี้ไม่รองรับการแจ้งเตือน · ดูคิวที่หน้านี้ได้ตลอด'; btn.disabled = true;
-      if (isIOS && !standalone) showHint('iPhone/iPad: แตะปุ่มแชร์ ⬆️ → "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอน "คิวของฉัน" เพื่อเปิดการแจ้งเตือน' + (N.line ? ' หรือใช้ LINE แทน' : ''));
+      if (isIOS && !standalone) showHint('iPhone/iPad: แตะปุ่มแชร์ <i class="fa-solid fa-arrow-up" aria-hidden="true"></i> → "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอน "คิวของฉัน" เพื่อเปิดการแจ้งเตือน' + (N.line ? ' หรือใช้ LINE แทน' : ''));
       return;
     }
     if (Notification.permission === 'denied') { btn.textContent = 'การแจ้งเตือนถูกปิดในการตั้งค่าเบราว์เซอร์'; btn.disabled = true; }
@@ -150,7 +150,7 @@ $js = <<<JS
         await savePush(sub);
         SQ.toast('เปิดแจ้งเตือนแล้ว ปิดหน้านี้ได้ ระบบจะแจ้งเมื่อใกล้ถึงคิว', 'ok');
       } else {
-        btn.textContent = '✅ แจ้งเตือนขณะเปิดหน้านี้'; btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> แจ้งเตือนขณะเปิดหน้านี้'; btn.disabled = true;
       }
     } catch (e) { SQ.toast(e.message || 'เปิดการแจ้งเตือนไม่สำเร็จ', 'err'); }
   });
@@ -174,7 +174,7 @@ $js = <<<JS
   }
 
   function render(d){
-    if (N.line && d.line_linked) { btnLine.textContent = '✅ เชื่อม LINE แล้ว · แจ้งเตือนทาง LINE'; btnLine.disabled = true; }
+    if (N.line && d.line_linked) { btnLine.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> เชื่อม LINE แล้ว · แจ้งเตือนทาง LINE'; btnLine.disabled = true; }
     if (d.vn_masked) document.getElementById('vn').textContent = 'VN ' + d.vn_masked + ' · อัปเดตสด';
     document.getElementById('name').textContent = d.name_masked || '';
     const hero = document.getElementById('hero'), t = d.ticket;
@@ -184,10 +184,10 @@ $js = <<<JS
       document.getElementById('point').textContent = t.point + ' · ' + t.step_label;
       document.getElementById('qno').textContent = t.queue_no;
       let st = t.status_label;
-      if (t.status === 'CALLED') st = '🔔 ถึงคิวแล้ว! เชิญที่ ' + (t.room || '');
+      if (t.status === 'CALLED') st = 'ถึงคิวแล้ว! เชิญที่ ' + (t.room || '');
       if (t.status === 'SERVING') st = 'กำลังรับบริการที่ ' + (t.room || '');
       if (t.status === 'SKIPPED') st = 'เรียกแล้วไม่พบ กรุณาติดต่อเจ้าหน้าที่';
-      document.getElementById('status').textContent = st;
+      document.getElementById('status').innerHTML = (t.status === 'CALLED' ? '<i class="fa-solid fa-bell" aria-hidden="true"></i> ' : '') + esc(st);
       document.getElementById('ahead').textContent = t.ahead ?? '–';
       document.getElementById('eta').textContent = t.eta_minutes ? '~' + t.eta_minutes : '–';
       document.getElementById('now').textContent = t.now_calling || '–';
@@ -198,14 +198,14 @@ $js = <<<JS
         notify('call-' + t.queue_no + '-' + t.step_label + '-' + t.call_count, 'ถึงคิว ' + t.queue_no + ' แล้ว', 'เชิญที่ ' + (t.room || '') + ' · ' + t.point);
     } else if (d.finished) {
       document.getElementById('point').textContent = 'เสร็จสิ้นการรับบริการวันนี้';
-      document.getElementById('qno').textContent = '✓';
+      document.getElementById('qno').innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
       document.getElementById('status').textContent = 'ขอบคุณที่ใช้บริการ ขอให้น้องหายไว ๆ นะคะ';
     } else {
       document.getElementById('point').textContent = 'ยังไม่ได้เข้าคิว';
       document.getElementById('qno').textContent = '—';
       document.getElementById('status').textContent = 'กรุณายื่นใบนำทางให้เจ้าหน้าที่ที่จุดคัดกรอง';
     }
-    const icon = s => s === 'done' ? '✓' : (s === 'current' ? '●' : '');
+    const icon = s => s === 'done' ? '<i class="fa-solid fa-check" aria-hidden="true"></i>' : (s === 'current' ? '<i class="fa-solid fa-circle" aria-hidden="true"></i>' : '');
     document.getElementById('journey').innerHTML = (d.journey || []).map((s, i) =>
       '<li class="'+s.state+'"><span class="dot">'+(icon(s.state) || (i+1))+'</span><span>'+esc(s.label)+(s.optional?' <span class="muted">(ถ้ามี)</span>':'')+'</span><time>'+esc(s.time||'')+'</time></li>').join('');
   }

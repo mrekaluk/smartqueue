@@ -43,8 +43,8 @@ $quick = [
     'เดือนที่แล้ว' => [date('Y-m-01', strtotime('first day of last month')), date('Y-m-t', strtotime('last day of last month'))],
 ];
 ?>
-<?= $this->render('@backend/views/admin/_head', ['icon' => '📈', 'title' => 'รายงานย้อนหลัง',
-    'action' => Html::a('⬇️ ส่งออก Excel', ['export'] + $q, ['class' => 'btn-sq c-green']) . ' ' . Html::a('← Dashboard วันนี้', ['index'], ['class' => 'btn-sq ghost'])]) ?>
+<?= $this->render('@backend/views/admin/_head', ['icon' => 'chart-line', 'title' => 'รายงานย้อนหลัง',
+    'action' => Html::a('<i class="fa-solid fa-file-excel" aria-hidden="true"></i> ส่งออก Excel', ['export'] + $q, ['class' => 'btn-sq c-green']) . ' ' . Html::a('<i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Dashboard วันนี้', ['index'], ['class' => 'btn-sq ghost'])]) ?>
 
 <?= Html::beginForm(['range'], 'get', ['class' => 'glass filters']) ?>
   <div><label>ตั้งแต่</label><?= Html::input('date', 'from', $from, ['class' => 'form-control', 'max' => date('Y-m-d')]) ?></div>

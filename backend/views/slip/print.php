@@ -32,9 +32,9 @@ $p = $visit->patient;
   <div>วันที่ <?= Yii::$app->formatter->asDate($visit->visit_date, 'php:j/n/') . ((int)substr($visit->visit_date, 0, 4) + 543) ?></div>
   <hr>
   <div class="qr"><?= $qr ?></div>
-  <div class="hint">📱 สแกน QR เพื่อดูคิวและรับแจ้งเตือนบนมือถือ<br>(ใช้ได้เฉพาะวันนี้)</div>
+  <div class="hint"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> สแกน QR เพื่อดูคิวและรับแจ้งเตือนบนมือถือ<br>(ใช้ได้เฉพาะวันนี้)</div>
   <div class="bc"><?= $barcode ?><div style="letter-spacing:2px"><?= Html::encode($visit->vn) ?></div></div>
 </div>
-<p class="noprint" style="text-align:center;margin-top:14px"><button class="btn-sq c-teal" onclick="print()">🖨️ พิมพ์</button>
+<p class="noprint" style="text-align:center;margin-top:14px"><button class="btn-sq c-teal" onclick="print()"><i class="fa-solid fa-print" aria-hidden="true"></i> พิมพ์</button>
 <a class="btn-sq ghost" target="_blank" href="<?= Html::encode($url) ?>">เปิดหน้าคิวของผู้ปกครอง</a></p>
 </div>

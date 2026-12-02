@@ -15,5 +15,6 @@ class LiquidAsset extends AssetBundle
         'css/liquid.css',
     ];
     public $js = ['js/sq.js'];
+    public $depends = [FontAwesomeAsset::class];
     public $publishOptions = ['forceCopy' => YII_ENV_DEV];
 }

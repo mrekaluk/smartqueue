@@ -14,7 +14,7 @@ class PointController extends CrudController
     public string $modelClass = ServicePoint::class;
     public string $title = 'จุดบริการ';
     public string $noun = 'จุดบริการ';
-    public string $icon = '🏥';
+    public string $icon = 'hospital';
 
     public function query(): \yii\db\ActiveQuery
     {
@@ -34,7 +34,7 @@ class PointController extends CrudController
             [fn($m) => '<span class="swatch" style="background:var(--' . Html::encode($m->color) . ')"></span> ' . Html::encode($m->name)
                 . ($m->name_en ? '<br><small class="muted">' . Html::encode($m->name_en) . '</small>' : ''), 'ชื่อ'],
             [fn($m) => Html::a(count($m->rooms) . ' ห้อง', ['admin/room/index', 'p' => $m->id]), 'ห้อง'],
-            [fn($m) => Html::a('เปิดจอ ↗', rtrim(\Yii::$app->params['publicBaseUrl'], '/') . '/index.php?r=display/index&p=' . rawurlencode($m->code), ['target' => '_blank', 'rel' => 'noopener']), 'จอทีวี'],
+            [fn($m) => Html::a('เปิดจอ <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>', rtrim(\Yii::$app->params['publicBaseUrl'], '/') . '/index.php?r=display/index&p=' . rawurlencode($m->code), ['target' => '_blank', 'rel' => 'noopener']), 'จอทีวี'],
             [fn($m) => $m->is_active ? '<span class="tag on">เปิด</span>' : '<span class="tag off">ปิด</span>', 'สถานะ'],
         ];
     }

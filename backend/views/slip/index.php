@@ -10,7 +10,7 @@ use yii\helpers\Url;
 $this->title = 'ใบนำทาง (ทดสอบ) · SmartQueue';
 $active = QueueTicket::find()->select(['queue_no', 'vn'])->where(['queue_date' => date('Y-m-d'), 'status' => QueueTicket::ACTIVE])->indexBy('vn')->column();
 ?>
-<h1 style="font-size:28px;margin:6px 0 4px">🖨️ ใบนำทางตัวอย่าง (Visit วันนี้)</h1>
+<h1 style="font-size:28px;margin:6px 0 4px"><i class="fa-solid fa-print" aria-hidden="true"></i> ใบนำทางตัวอย่าง (Visit วันนี้)</h1>
 <p class="ink2">ใช้ทดสอบระหว่างพัฒนา: เปิดใบนำทาง แล้วสแกน Barcode ที่หน้าจอเรียกคิว หรือสแกน QR ด้วยมือถือ<br>
 ระบบจริง: QR และ Barcode จะพิมพ์บนใบนำทางของ HIS ตอนออก VN · สร้าง Visit ทดสอบเพิ่มด้วย <code>php yii seed/demo</code></p>
 <div class="glass" style="padding:8px 20px">

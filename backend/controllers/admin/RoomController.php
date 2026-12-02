@@ -16,7 +16,7 @@ class RoomController extends CrudController
     public string $modelClass = ServiceRoom::class;
     public string $title = 'ห้องบริการ';
     public string $noun = 'ห้อง';
-    public string $icon = '🚪';
+    public string $icon = 'door-open';
 
     public function query(): \yii\db\ActiveQuery
     {

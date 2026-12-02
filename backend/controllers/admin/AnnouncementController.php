@@ -17,7 +17,7 @@ class AnnouncementController extends CrudController
     public string $permission = Rbac::ANNOUNCEMENT_MANAGE;
     public string $title = 'ประกาศบนจอทีวี';
     public string $noun = 'ประกาศ';
-    public string $icon = '📢';
+    public string $icon = 'bullhorn';
 
     public function query(): \yii\db\ActiveQuery
     {

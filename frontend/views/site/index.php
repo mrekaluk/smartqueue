@@ -13,7 +13,7 @@ $logo = $this->assetManager->getPublishedUrl((new LiquidAsset())->sourcePath) . 
 <div style="max-width:760px;margin:0 auto;padding:40px 16px">
   <div class="brand" style="margin-bottom:24px"><img src="<?= $logo ?>" alt=""><div><b>SmartQueue</b><span><?= Html::encode(Yii::$app->params['hospitalName']) ?></span></div></div>
   <div class="glass" style="padding:28px">
-    <h2 style="margin-bottom:6px">📺 จอแสดงคิว Android TV</h2>
+    <h2 style="margin-bottom:6px"><i class="fa-solid fa-tv" aria-hidden="true"></i> จอแสดงคิว Android TV</h2>
     <p class="ink2" style="margin-top:0">ตั้ง URL ด้านล่างเป็นหน้าแรกของ Kiosk Browser บนทีวีแต่ละจุด</p>
     <div style="display:grid;gap:12px">
     <?php foreach ($points as $p): ?>

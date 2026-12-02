@@ -65,14 +65,14 @@ dialog select,dialog input{width:100%;font-size:17px;padding:10px;border-radius:
     <div class="ink2"><?= Html::encode($point->name) ?> · <a href="<?= Url::to(['index', 'change' => 1]) ?>">เปลี่ยนห้อง</a></div>
   </div>
   <form class="glass scan" id="scanForm" autocomplete="off">
-    <span style="font-size:24px">▮▯▮▮▯▮</span>
+    <span style="font-size:24px"><i class="fa-solid fa-barcode" aria-hidden="true"></i></span>
     <input id="scan" name="input" placeholder="สแกน Barcode/QR ใบนำทาง หรือพิมพ์ VN / HN แล้วกด Enter" autofocus>
     <button class="btn-sq c-teal" type="submit">เข้าคิว</button>
   </form>
   <div class="stat">
     <button class="pill" id="toggle" style="cursor:pointer">…</button>
-    <span class="pill" id="avg">⏱️ –</span>
-    <span class="pill" id="done">✅ 0 ราย</span>
+    <span class="pill" id="avg"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> –</span>
+    <span class="pill" id="done"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 0 ราย</span>
   </div>
 </div>
 
@@ -84,25 +84,25 @@ dialog select,dialog input{width:100%;font-size:17px;padding:10px;border-radius:
       <div class="nm" id="curName">กด "เรียกถัดไป" (F1) เพื่อเรียกคิว</div>
       <div class="meta" id="curMeta"></div>
       <div class="actions">
-        <button class="btn-sq c-sky wide" data-op="next" style="padding:18px;font-size:20px">📣 เรียกถัดไป <kbd>F1</kbd></button>
-        <button class="btn-sq c-violet" data-op="recall" data-cur>🔁 เรียกซ้ำ <kbd>F2</kbd></button>
-        <button class="btn-sq c-amber" data-op="skip" data-cur>⏭️ ข้าม <kbd>F3</kbd></button>
-        <button class="btn-sq ghost" data-op="transfer" data-cur>🔀 ส่งต่อ <kbd>F4</kbd></button>
-        <button class="btn-sq ghost" data-op="serve" data-cur>🚪 รับเข้าห้อง</button>
-        <button class="btn-sq ghost" data-op="hold" data-cur>⏸️ พัก / Lab</button>
-        <button class="btn-sq c-green" data-op="finish" data-cur>✅ เสร็จสิ้น <kbd>F5</kbd></button>
+        <button class="btn-sq c-sky wide" data-op="next" style="padding:18px;font-size:20px"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> เรียกถัดไป <kbd>F1</kbd></button>
+        <button class="btn-sq c-violet" data-op="recall" data-cur><i class="fa-solid fa-repeat" aria-hidden="true"></i> เรียกซ้ำ <kbd>F2</kbd></button>
+        <button class="btn-sq c-amber" data-op="skip" data-cur><i class="fa-solid fa-forward-step" aria-hidden="true"></i> ข้าม <kbd>F3</kbd></button>
+        <button class="btn-sq ghost" data-op="transfer" data-cur><i class="fa-solid fa-shuffle" aria-hidden="true"></i> ส่งต่อ <kbd>F4</kbd></button>
+        <button class="btn-sq ghost" data-op="serve" data-cur><i class="fa-solid fa-door-open" aria-hidden="true"></i> รับเข้าห้อง</button>
+        <button class="btn-sq ghost" data-op="hold" data-cur><i class="fa-solid fa-pause" aria-hidden="true"></i> พัก / Lab</button>
+        <button class="btn-sq c-green" data-op="finish" data-cur><i class="fa-solid fa-circle-check" aria-hidden="true"></i> เสร็จสิ้น <kbd>F5</kbd></button>
         <?php if ($finishOptional): ?>
-        <button class="btn-sq ghost wide" data-op="finish" data-skip-optional="1" data-cur>✅ เสร็จสิ้น · ไม่มีค่าใช้จ่าย (ไม่ต้องไปการเงิน)</button>
+        <button class="btn-sq ghost wide" data-op="finish" data-skip-optional="1" data-cur><i class="fa-solid fa-circle-check" aria-hidden="true"></i> เสร็จสิ้น · ไม่มีค่าใช้จ่าย (ไม่ต้องไปการเงิน)</button>
         <?php endif ?>
       </div>
     </div>
     <div class="glass list" style="margin-top:20px">
-      <h3>↩️ ข้าม / พัก <span class="pill" id="parkedCount">0</span></h3>
+      <h3><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> ข้าม / พัก <span class="pill" id="parkedCount">0</span></h3>
       <table class="q"><tbody id="parked"></tbody></table>
     </div>
   </section>
   <section class="glass list">
-    <h3>⏳ คิวรอ <span class="pill" id="waitCount">0</span> <span class="muted" style="margin-left:auto;font-size:13px;font-weight:400">🔄 อัปเดตอัตโนมัติ</span></h3>
+    <h3><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> คิวรอ <span class="pill" id="waitCount">0</span> <span class="muted" style="margin-left:auto;font-size:13px;font-weight:400"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> อัปเดตอัตโนมัติ</span></h3>
     <table class="q">
       <thead><tr><th>คิว</th><th>ชื่อ</th><th>รอ</th><th>หมายเหตุ</th><th></th></tr></thead>
       <tbody id="waiting"></tbody>
@@ -111,7 +111,7 @@ dialog select,dialog input{width:100%;font-size:17px;padding:10px;border-radius:
 </div>
 
 <dialog id="dlgTransfer"><form method="dialog" class="glass">
-  <h3 style="font-size:20px">🔀 ส่งต่อคิว <span id="trNo"></span></h3>
+  <h3 style="font-size:20px"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> ส่งต่อคิว <span id="trNo"></span></h3>
   <?= Html::dropDownList('to', null, $targets, ['id' => 'trTo']) ?>
   <div style="display:flex;gap:10px;justify-content:flex-end">
     <button class="btn-sq ghost" value="cancel">ยกเลิก</button>
@@ -119,7 +119,7 @@ dialog select,dialog input{width:100%;font-size:17px;padding:10px;border-radius:
   </div>
 </form></dialog>
 <dialog id="dlgHold"><form method="dialog" class="glass">
-  <h3 style="font-size:20px">⏸️ พักคิว <span id="hoNo"></span></h3>
+  <h3 style="font-size:20px"><i class="fa-solid fa-pause" aria-hidden="true"></i> พักคิว <span id="hoNo"></span></h3>
   <input id="hoNote" placeholder="เหตุผล เช่น ส่ง Lab CBC, X-ray">
   <div style="display:flex;gap:10px;justify-content:flex-end">
     <button class="btn-sq ghost" value="cancel">ยกเลิก</button>
@@ -204,7 +204,7 @@ $js = <<<JS
       '<tr class="'+(w.priority>0?'pri':'')+'"><td class="no">'+esc(w.queue_no)+'</td><td>'+esc(w.name)+'<div class="muted" style="font-size:13px">HN '+esc(w.hn)+'</div></td>'+
       '<td>'+w.wait_minutes+"'</td><td>"+(w.priority>0?'<span class="tag">ด่วน / &lt;1 ปี</span> ':'')+(w.room?'<span class="tag room">'+esc(w.room)+'</span>':'')+'</td>'+
       '<td><button class="btn-sq ghost mini" data-row-op="call" data-id="'+w.id+'" '+(c?'disabled':'')+'>เรียก</button></td></tr>').join('')
-      : '<tr><td colspan="5" class="muted" style="text-align:center;padding:30px">ไม่มีคิวรอ 🎉</td></tr>';
+      : '<tr><td colspan="5" class="muted" style="text-align:center;padding:30px">ไม่มีคิวรอ <i class="fa-solid fa-face-smile" aria-hidden="true"></i></td></tr>';
 
     document.getElementById('parkedCount').textContent = d.parked.length;
     document.getElementById('parked').innerHTML = d.parked.length ? d.parked.map(p =>
@@ -214,9 +214,9 @@ $js = <<<JS
       : '<tr><td class="muted" style="padding:12px">–</td></tr>';
 
     const t = document.getElementById('toggle');
-    t.textContent = d.room.is_open ? '🟢 เปิดให้บริการ' : '🔴 ปิดอยู่ (กดเพื่อเปิด)';
-    document.getElementById('avg').textContent = '⏱️ เฉลี่ย ' + d.stats.avgServiceMinutes + ' นาที/ราย';
-    document.getElementById('done').textContent = '✅ วันนี้ ' + d.stats.done + ' ราย';
+    t.innerHTML = d.room.is_open ? '<i style="color:#10b981" class="fa-solid fa-circle" aria-hidden="true"></i> เปิดให้บริการ' : '<i style="color:#ef4444" class="fa-solid fa-circle" aria-hidden="true"></i> ปิดอยู่ (กดเพื่อเปิด)';
+    document.getElementById('avg').innerHTML = '<i class="fa-solid fa-stopwatch" aria-hidden="true"></i> เฉลี่ย ' + d.stats.avgServiceMinutes + ' นาที/ราย';
+    document.getElementById('done').innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> วันนี้ ' + d.stats.done + ' ราย';
   }
 
   const poller = SQ.poll(U.state, render, {$poll}, {$rt});

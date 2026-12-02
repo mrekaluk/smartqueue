@@ -7,6 +7,7 @@ use backend\assets\AppAsset;
 use common\assets\LiquidAsset;
 use common\models\User;
 use common\rbac\Rbac;
+use common\helpers\Icon;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -18,18 +19,18 @@ $me = Yii::$app->user->identity;
 $route = Yii::$app->controller->uniqueId;
 $can = fn(string ...$perms) => array_filter($perms, fn($p) => Yii::$app->user->can($p)) !== [];
 $nav = array_filter([
-    $can(Rbac::QUEUE_OPERATE) ? ['station', '📣', 'เรียกคิว', ['/station/index']] : null,
-    $can(Rbac::SLIP_VIEW) ? ['slip', '🖨️', 'ใบนำทาง (ทดสอบ)', ['/slip/index']] : null,
-    $can(Rbac::REPORT_VIEW) ? ['report', '📊', 'Dashboard / รายงาน', ['/report/index']] : null,
+    $can(Rbac::QUEUE_OPERATE) ? ['station', 'bullhorn', 'เรียกคิว', ['/station/index']] : null,
+    $can(Rbac::SLIP_VIEW) ? ['slip', 'print', 'ใบนำทาง (ทดสอบ)', ['/slip/index']] : null,
+    $can(Rbac::REPORT_VIEW) ? ['report', 'chart-column', 'Dashboard / รายงาน', ['/report/index']] : null,
 ]);
 $admin = array_filter([
-    $can(Rbac::MASTER_MANAGE) ? ['admin/point', '🏥', 'จุดบริการ', ['/admin/point/index']] : null,
-    $can(Rbac::MASTER_MANAGE) ? ['admin/room', '🚪', 'ห้องบริการ', ['/admin/room/index']] : null,
-    $can(Rbac::MASTER_MANAGE) ? ['admin/route', '🧭', 'เส้นทางบริการ', ['/admin/route/index']] : null,
-    $can(Rbac::ANNOUNCEMENT_MANAGE) ? ['admin/announcement', '📢', 'ประกาศบนจอ', ['/admin/announcement/index']] : null,
-    $can(Rbac::MASTER_MANAGE) ? ['admin/display', '📺', 'จอทีวี', ['/admin/display/index']] : null,
-    $can(Rbac::USER_MANAGE) ? ['admin/user', '👥', 'ผู้ใช้และสิทธิ์', ['/admin/user/index']] : null,
-    $can(Rbac::AUDIT_VIEW) ? ['admin/audit', '📜', 'ประวัติการแก้ไข', ['/admin/audit/index']] : null,
+    $can(Rbac::MASTER_MANAGE) ? ['admin/point', 'hospital', 'จุดบริการ', ['/admin/point/index']] : null,
+    $can(Rbac::MASTER_MANAGE) ? ['admin/room', 'door-open', 'ห้องบริการ', ['/admin/room/index']] : null,
+    $can(Rbac::MASTER_MANAGE) ? ['admin/route', 'route', 'เส้นทางบริการ', ['/admin/route/index']] : null,
+    $can(Rbac::ANNOUNCEMENT_MANAGE) ? ['admin/announcement', 'bullhorn', 'ประกาศบนจอ', ['/admin/announcement/index']] : null,
+    $can(Rbac::MASTER_MANAGE) ? ['admin/display', 'tv', 'จอทีวี', ['/admin/display/index']] : null,
+    $can(Rbac::USER_MANAGE) ? ['admin/user', 'users', 'ผู้ใช้และสิทธิ์', ['/admin/user/index']] : null,
+    $can(Rbac::AUDIT_VIEW) ? ['admin/audit', 'clock-rotate-left', 'ประวัติการแก้ไข', ['/admin/audit/index']] : null,
 ]);
 ?>
 <?php $this->beginPage() ?>
@@ -56,17 +57,17 @@ $admin = array_filter([
 </head>
 <body class="sq">
 <?php $this->beginBody() ?>
-<span class="pill conn">⚠️ กำลังเชื่อมต่อใหม่…</span>
+<span class="pill conn"><?= Icon::i('triangle-exclamation') ?> กำลังเชื่อมต่อใหม่…</span>
 <div class="shell">
     <aside class="glass side">
         <div class="brand"><img src="<?= $logo ?>" alt=""><div><b>SmartQueue</b><span>เจ้าหน้าที่</span></div></div>
         <?php foreach ($nav as [$id, $ic, $label, $url]): ?>
-            <a class="nav-i <?= $route === $id ? 'on' : '' ?>" href="<?= Url::to($url) ?>"><span><?= $ic ?></span><?= $label ?></a>
+            <a class="nav-i <?= $route === $id ? 'on' : '' ?>" href="<?= Url::to($url) ?>"><span><?= Icon::i($ic, 'fa-fw') ?></span><?= $label ?></a>
         <?php endforeach ?>
         <?php if ($admin): ?>
             <div class="sec">ตั้งค่า</div>
             <?php foreach ($admin as [$id, $ic, $label, $url]): ?>
-                <a class="nav-i <?= $route === $id ? 'on' : '' ?>" href="<?= Url::to($url) ?>"><span><?= $ic ?></span><?= $label ?></a>
+                <a class="nav-i <?= $route === $id ? 'on' : '' ?>" href="<?= Url::to($url) ?>"><span><?= Icon::i($ic, 'fa-fw') ?></span><?= $label ?></a>
             <?php endforeach ?>
         <?php endif ?>
         <?php if ($me): ?>

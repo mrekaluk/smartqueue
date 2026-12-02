@@ -25,10 +25,10 @@ foreach ($points as $p) {
     $pointNames[$p->id] = $p->name . ($p->is_active ? '' : ' (ปิด)');
 }
 ?>
-<?= $this->render('../_head', ['icon' => '🧭', 'title' => ($isNew ? 'เพิ่มเส้นทาง' : 'แก้ไขเส้นทาง · ' . $route->getOldAttribute('name')), 'action' => Html::a('← กลับ', ['index'], ['class' => 'btn-sq ghost'])]) ?>
+<?= $this->render('../_head', ['icon' => 'route', 'title' => ($isNew ? 'เพิ่มเส้นทาง' : 'แก้ไขเส้นทาง · ' . $route->getOldAttribute('name')), 'action' => Html::a('<i class="fa-solid fa-arrow-left" aria-hidden="true"></i> กลับ', ['index'], ['class' => 'btn-sq ghost'])]) ?>
 
 <?php if ($inUse): ?>
-  <div class="admin-flash err">⚠️ มีผู้ป่วยกำลังใช้เส้นทางนี้ <?= $inUse ?> ราย — แก้ได้เฉพาะชื่อ/สถานะ ส่วนขั้นตอนแก้ได้หลังปิดคลินิก</div>
+  <div class="admin-flash err"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> มีผู้ป่วยกำลังใช้เส้นทางนี้ <?= $inUse ?> ราย — แก้ได้เฉพาะชื่อ/สถานะ ส่วนขั้นตอนแก้ได้หลังปิดคลินิก</div>
 <?php endif ?>
 <?php foreach ($errors as $e): ?><div class="admin-flash err"><?= Html::encode($e) ?></div><?php endforeach ?>
 
@@ -48,7 +48,7 @@ foreach ($points as $p) {
     <thead><tr><th style="width:40px">#</th><th>จุดบริการ</th><th>ประเภทห้อง</th><th>ชื่อขั้นตอน (หน้าผู้ปกครอง)</th><th>ถ้ามี</th><th></th></tr></thead>
     <tbody></tbody>
   </table>
-  <button type="button" class="btn-sq ghost mini" id="addStep">＋ เพิ่มขั้นตอน</button>
+  <button type="button" class="btn-sq ghost mini" id="addStep"><i class="fa-solid fa-plus" aria-hidden="true"></i> เพิ่มขั้นตอน</button>
 
   <div style="display:flex;gap:10px;margin-top:22px">
     <button class="btn-sq c-teal"><?= $isNew ? 'เพิ่มเส้นทาง' : 'บันทึก' ?></button>
@@ -74,8 +74,8 @@ $js = <<<JS
       '<td><select class="form-select" data-k="room_type">' + opts(D.types[s.service_point_id], s.room_type, '— ประเภทห้อง —') + '</select></td>' +
       '<td><input class="form-control" data-k="label" maxlength="100" value="' + esc(s.label) + '" placeholder="เช่น ตรวจโดยแพทย์"></td>' +
       '<td class="text-center"><input type="checkbox" data-k="is_optional" value="1"' + (s.is_optional ? ' checked' : '') + '></td>' +
-      '<td class="text-nowrap"><button type="button" class="btn-sq ghost mini" data-a="up">↑</button> <button type="button" class="btn-sq ghost mini" data-a="down">↓</button> ' +
-      '<button type="button" class="btn-sq ghost mini danger" data-a="del">✕</button></td>';
+      '<td class="text-nowrap"><button type="button" class="btn-sq ghost mini" data-a="up" title="เลื่อนขึ้น"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button> <button type="button" class="btn-sq ghost mini" data-a="down" title="เลื่อนลง"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button> ' +
+      '<button type="button" class="btn-sq ghost mini danger" data-a="del"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></td>';
     tr.querySelector('[data-k=service_point_id]').addEventListener('change', e => {
       const t = tr.querySelector('[data-k=room_type]'); const keep = t.value;
       t.innerHTML = opts(D.types[e.target.value], keep, '— ประเภทห้อง —');
@@ -92,7 +92,7 @@ $js = <<<JS
   renumber();
   document.getElementById('addStep').addEventListener('click', () => { tb.appendChild(row({})); renumber(); });
   tb.addEventListener('click', e => {
-    const a = e.target.dataset.a; if (!a) return;
+    const btn = e.target.closest('[data-a]'); const a = btn && btn.dataset.a; if (!a) return;
     const tr = e.target.closest('tr');
     if (a === 'del') { if (tb.rows.length > 1) tr.remove(); }
     if (a === 'up' && tr.previousElementSibling) tb.insertBefore(tr, tr.previousElementSibling);

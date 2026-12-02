@@ -15,7 +15,7 @@ class DisplayController extends CrudController
     public string $modelClass = DisplayDevice::class;
     public string $title = 'จอทีวี';
     public string $noun = 'จอ';
-    public string $icon = '📺';
+    public string $icon = 'tv';
 
     public function query(): \yii\db\ActiveQuery
     {
@@ -44,10 +44,10 @@ class DisplayController extends CrudController
     {
         $v = Yii::$container->get(\common\services\VoiceClips::class);
         if (!$v->manifest()) {
-            return '🔈 ยังไม่มีไฟล์เสียงเรียกคิว — รัน <code>php yii tts/build</code> (จอจะใช้เสียงพูดของเครื่อง ซึ่ง Android TV หลายรุ่นไม่มีเสียงไทย)';
+            return '<i class="fa-solid fa-volume-xmark" aria-hidden="true"></i> ยังไม่มีไฟล์เสียงเรียกคิว — รัน <code>php yii tts/build</code> (จอจะใช้เสียงพูดของเครื่อง ซึ่ง Android TV หลายรุ่นไม่มีเสียงไทย)';
         }
         $miss = $v->missingRooms();
-        return $miss ? '🔈 ห้องที่ยังไม่มีไฟล์เสียง: ' . Html::encode(implode(', ', $miss)) . ' — รัน <code>php yii tts/build</code> หรือวางไฟล์อัดเองใน <code>frontend/web/audio/th/custom/</code>' : null;
+        return $miss ? '<i class="fa-solid fa-volume-xmark" aria-hidden="true"></i> ห้องที่ยังไม่มีไฟล์เสียง: ' . Html::encode(implode(', ', $miss)) . ' — รัน <code>php yii tts/build</code> หรือวางไฟล์อัดเองใน <code>frontend/web/audio/th/custom/</code>' : null;
     }
 
     public const VOICE = [
@@ -68,7 +68,7 @@ class DisplayController extends CrudController
         [$cls, $label] = self::VOICE[$c['voice']] ?? ['', $c['voice']];
         return '<span class="tag ' . $cls . '" title="' . Html::encode(($c['ua'] ?? '') . ' · ' . ($c['screen'] ?? '') . ' · ' . ($c['reported_at'] ?? '')) . '">'
             . Html::encode($label) . '</span>' . (!empty($c['thai']) ? ' <small class="muted">มีเสียงไทยในเครื่อง</small>' : '')
-            . '<br>' . Html::a('ทดสอบเสียง ↗', self::tvUrl($d) . '&test=1', ['target' => '_blank', 'rel' => 'noopener', 'style' => 'font-size:13px']);
+            . '<br>' . Html::a('ทดสอบเสียง <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>', self::tvUrl($d) . '&test=1', ['target' => '_blank', 'rel' => 'noopener', 'style' => 'font-size:13px']);
     }
 
     public function fields(): array

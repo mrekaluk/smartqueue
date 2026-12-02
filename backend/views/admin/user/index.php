@@ -12,7 +12,7 @@ use yii\helpers\Html;
 $this->title = 'ผู้ใช้และสิทธิ์ · ตั้งค่า';
 $auth = Yii::$app->authManager;
 ?>
-<?= $this->render('../_head', ['icon' => '👥', 'title' => 'ผู้ใช้และสิทธิ์', 'action' => Html::a('＋ เพิ่มผู้ใช้', ['create'], ['class' => 'btn-sq c-teal'])]) ?>
+<?= $this->render('../_head', ['icon' => 'users', 'title' => 'ผู้ใช้และสิทธิ์', 'action' => Html::a('<i class="fa-solid fa-plus" aria-hidden="true"></i> เพิ่มผู้ใช้', ['create'], ['class' => 'btn-sq c-teal'])]) ?>
 
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
   <?= Html::a('ทั้งหมด', ['index'], ['class' => 'btn-sq mini ' . ($filter === '' ? 'c-sky' : 'ghost')]) ?>
