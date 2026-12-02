@@ -97,7 +97,8 @@ class SeedController extends Controller
             }
         }
 
-        foreach ([
+        // บัญชีทดสอบใช้รหัสผ่านที่อยู่ใน repo สาธารณะ → ไม่สร้างบนเครื่องจริง (ใช้ php yii user/create แทน)
+        foreach (YII_ENV_PROD ? [] : [
             ['admin', 'ผู้ดูแลระบบ', User::ROLE_ADMIN],
             ['nurse', 'พยาบาล คัดกรอง', User::ROLE_STAFF],
             ['doctor', 'พญ. สมใจ ใจดี', User::ROLE_DOCTOR],
@@ -118,13 +119,18 @@ class SeedController extends Controller
         }
 
         $tx->commit();
-        $this->stdout("✔ master data: 3 จุด, " . ServiceRoom::find()->count() . " ห้อง, " . Route::find()->count() . " เส้นทาง, ผู้ใช้ทดสอบ 5 บัญชี\n", Console::FG_GREEN);
+        $this->stdout("✔ master data: 3 จุด, " . ServiceRoom::find()->count() . " ห้อง, " . Route::find()->count() . " เส้นทาง"
+            . (YII_ENV_PROD ? "\n  ต่อไป: php yii user/create <username> admin\n" : ", ผู้ใช้ทดสอบ 5 บัญชี\n"), Console::FG_GREEN);
         return ExitCode::OK;
     }
 
     /** @param int $count จำนวน Visit ตัวอย่าง */
     public function actionDemo(int $count = 30): int
     {
+        if (YII_ENV_PROD) {
+            $this->stderr("ปฏิเสธ: ห้ามสร้าง Visit ตัวอย่างบน production\n", Console::FG_RED);
+            return ExitCode::NOPERM;
+        }
         $today = date('Y-m-d');
         $yymmdd = sprintf('%02d', ((int)date('Y') + 543) % 100) . date('md');
         mt_srand((int)date('Ymd'));

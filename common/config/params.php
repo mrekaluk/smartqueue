@@ -45,4 +45,7 @@ return [
     'tts.engine' => 'none',
     'tts.voice' => 'Kanya',
     'tts.rate' => 165,
+
+    // PDPA: เก็บชื่อ/วันเกิดผู้ป่วยไว้กี่วันหลัง Visit ล่าสุด (php yii privacy/purge ทุกคืน)
+    'privacy.retentionDays' => 90,
 ];

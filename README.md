@@ -24,7 +24,7 @@ php yii seed/demo
 
 - ค่าฐานข้อมูลอยู่ใน `common/config/main-local.php` (ค่า dev ใช้ unix socket ของ MariaDB ในนามผู้ใช้ OS โดยไม่เก็บรหัสผ่าน)
 - `qrSecret` อยู่ใน `common/config/params-local.php` ต้องตั้งเป็นค่าสุ่มยาว ๆ ในเครื่องจริง
-- บัญชีทดสอบ: `admin`, `nurse`, `doctor`, `cashier`, `exec` ส่วนรหัสผ่าน dev ดูได้ที่ `SeedController::DEV_PASSWORD` (เปลี่ยนทุกบัญชีก่อนใช้งานจริงที่หน้า "ผู้ใช้และสิทธิ์")
+- บัญชีทดสอบ (เฉพาะ dev/test — production ไม่สร้าง): `admin`, `nurse`, `doctor`, `cashier`, `exec` รหัสผ่านดูได้ที่ `SeedController::DEV_PASSWORD`
 - `seed/demo` สร้าง Visit ของ "วันนี้" ต้องรันใหม่ทุกวันที่ทดสอบ (เมื่อ `his.driver` = `local`)
 - ทดสอบกับ HOSxP จำลอง: ตั้ง `'his.driver' => 'hosxp'` ใน `common/config/params-local.php` แล้วรัน `php yii his/mock-seed` ทุกวันที่ทดสอบ
 
@@ -257,21 +257,14 @@ vendor/bin/codecept run -c backend
 - ทุกการกระทำบันทึก `queue_event` ไว้เป็น audit trail และใช้เป็น version สำหรับ realtime
 - QR token เป็น HMAC-SHA256 ผูก VN และหมดอายุสิ้นวัน จอสาธารณะปิดบังชื่อ (PDPA)
 
-## Production: nginx (ตัวอย่าง)
+## ติดตั้งบนเครื่องจริง
 
-```nginx
-server {
-    listen 443 ssl;
-    server_name queue.hospital.go.th;
-    root /var/www/smartqueue/frontend/web;   # backend ใช้ server แยก หรือจำกัดเฉพาะ VLAN เจ้าหน้าที่
-    index index.php;
-    location / { try_files $uri $uri/ /index.php$is_args$args; }
-    location ~ \.php$ { include fastcgi_params; fastcgi_pass php-fpm:9000;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name; }
-}
-```
+ทำตาม [docs/DEPLOY.md](docs/DEPLOY.md) ตั้งแต่ต้นจนจบ (ค่าตั้งต้น ผู้ดูแลคนแรก HOSxP realtime nginx แยกเครือข่าย worker cron สำรองข้อมูล ทีวี และรายการตรวจ)
 
-เปิดสู่ Guest Wi-Fi/อินเทอร์เน็ตเฉพาะ frontend (`q/*`) และตั้ง `publicBaseUrl` ให้ตรงกับโดเมนนี้
+- `deploy/nginx/smartqueue.conf` — คนนอกเครือข่ายภายในเปิดได้เฉพาะหน้าผู้ปกครองและ LINE webhook, backend เฉพาะ VLAN เจ้าหน้าที่
+- `deploy/supervisor/smartqueue-notify.conf` — worker แจ้งเตือน
+- `php yii user/create <username> <role>` — สร้างผู้ใช้ (production ไม่มีบัญชีทดสอบ)
+- `php yii privacy/purge` — PDPA: ลบชื่อ/วันเกิดของผู้ป่วยที่ไม่ได้มาเกิน `privacy.retentionDays` วัน (HN แทนด้วยรหัสแฝง รายงานย้อนหลังยังนับได้) และลบช่องทางแจ้งเตือนที่หมดอายุ — ตั้ง cron ทุกคืน
 
 ## งานเฟสถัดไป
 

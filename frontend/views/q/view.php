@@ -88,6 +88,7 @@ $rt = RealtimeAsset::client($this, QController::channels(), Url::to(['q/rt-token
     <button class="btn-sq c-teal" id="btnNotify">🔔 แจ้งเตือนบนมือถือเครื่องนี้</button>
     <button class="btn-sq btn-line" id="btnLine" hidden>💬 รับแจ้งเตือนทาง LINE</button>
     <p class="hint" id="notifyHint" hidden></p>
+    <p class="hint" style="font-size:13px;color:var(--muted)">เมื่อเปิดแจ้งเตือน ระบบเก็บรหัสเครื่องหรือบัญชี LINE ไว้ใช้แจ้งเตือนคิวของวันนี้เท่านั้น และลบทิ้งหลังสิ้นวัน</p>
   </div>
 
   <p class="foot">🔐 หน้านี้แสดงเฉพาะเลขคิวและขั้นตอน ไม่มีข้อมูลทางการแพทย์<br>QR ใช้ได้เฉพาะวันนี้ · <?= Html::encode(Yii::$app->params['hospitalName']) ?></p>
