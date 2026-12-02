@@ -236,15 +236,15 @@ td b{color:var(--ink)}
     <div class="glass pad"><h3 style="margin-top:0"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ทำเสร็จและทดสอบแล้ว</h3>
       <div class="mods">
         <div class="mod"><div class="icon bg-green"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div><div><b>ออกคิว / เรียกคิว</b><span>สแกน VN · คิวกลางรายห้อง · ข้าม/พัก/ส่งต่อ · คีย์ลัด F1–F5</span></div></div>
-        <div class="mod"><div class="icon bg-violet"><i class="fa-solid fa-hospital" aria-hidden="true"></i></div><div><b>เชื่อม HOSxP</b><span>อ่านอย่างเดียว · หมดเวลา 3 วินาที · HOSxP ล่มยังใช้ข้อมูลที่ดึงไว้ได้</span></div></div>
+        <div class="mod"><div class="icon bg-violet"><i class="fa-solid fa-hospital" aria-hidden="true"></i></div><div><b>เชื่อม HOSxP</b><span>ตั้งค่าและทดสอบการเชื่อมต่อจากหน้าเว็บ · อ่านอย่างเดียว · HOSxP ล่มยังใช้ข้อมูลที่ดึงไว้ได้</span></div></div>
         <div class="mod"><div class="icon bg-teal"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div><div><b>Realtime</b><span>Redis + Centrifugo · จออัปเดตทันที · หลุดเมื่อไรกลับไปเช็กทุก 3 วินาที</span></div></div>
         <div class="mod"><div class="icon bg-pink"><i class="fa-solid fa-bell" aria-hidden="true"></i></div><div><b>แจ้งเตือนผู้ปกครอง</b><span>Web Push + LINE OA · ใกล้ถึงคิว / ถูกเรียก · ไม่ส่งซ้ำ</span></div></div>
         <div class="mod"><div class="icon bg-sky"><i class="fa-solid fa-gear" aria-hidden="true"></i></div><div><b>ผู้ดูแลระบบ + สิทธิ์</b><span>จุด/ห้อง/เส้นทาง/จอ/ประกาศ/ผู้ใช้ · 5 บทบาท · บันทึกทุกการแก้ไข</span></div></div>
         <div class="mod"><div class="icon bg-amber"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div><div><b>Dashboard + รายงาน</b><span>สดรายวัน · เวลารอ median/P90 · รายชั่วโมง · ส่งออก Excel</span></div></div>
         <div class="mod"><div class="icon bg-green"><i class="fa-solid fa-tv" aria-hidden="true"></i></div><div><b>จอทีวี + เสียงไทย</b><span>ไฟล์เสียงไทยสร้างล่วงหน้า · ฟอนต์ในเครื่อง · ทดสอบเสียงจากหน้าตั้งค่า</span></div></div>
-        <div class="mod"><div class="icon bg-violet"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><div><b>พร้อมใช้งานจริง</b><span>แยกเครือข่ายด้วย nginx · ลบข้อมูลส่วนบุคคลตาม PDPA · คู่มือติดตั้ง</span></div></div>
+        <div class="mod"><div class="icon bg-violet"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><div><b>พร้อมใช้งานจริง</b><span>หน้าทดสอบการเชื่อมต่อทุกอุปกรณ์ · แยกเครือข่าย nginx · PDPA · คู่มือติดตั้ง</span></div></div>
       </div>
-      <p style="margin-top:16px;font-size:20px">ชุดทดสอบอัตโนมัติ <span class="k">85 รายการผ่านทั้งหมด</span> · โค้ดอยู่บน GitHub พร้อมประวัติการแก้ไขทุกขั้น</p>
+      <p style="margin-top:16px;font-size:20px">ชุดทดสอบอัตโนมัติ <span class="k">97 รายการผ่านทั้งหมด</span> · โค้ดอยู่บน GitHub พร้อมประวัติการแก้ไขทุกขั้น</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:22px;position:relative;z-index:2">
       <div class="glass pad"><h3 style="margin-top:0"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> ยังเหลือ</h3><table>
@@ -254,7 +254,7 @@ td b{color:var(--ink)}
       </table></div>
       <div class="glass pad"><h3 style="margin-top:0"><i class="fa-solid fa-vial" aria-hidden="true"></i> ยังไม่ได้ทดสอบกับของจริง</h3>
         <ul><li>ฐาน HOSxP จริง (ทดสอบกับฐานจำลองแล้ว)</li><li>จอ Android TV ที่หน้างาน</li><li>LINE OA ของโรงพยาบาล</li><li>มือถือ Android / iPhone ของผู้ปกครอง</li></ul>
-        <p style="margin-top:8px;font-size:20px">ทดสอบทั้งหมดในช่วง UAT ตามรายการตรวจในคู่มือติดตั้ง</p></div>
+        <p style="margin-top:8px;font-size:20px">ตรวจในช่วง UAT ด้วยหน้า <span class="k">ทดสอบการเชื่อมต่อ</span> และรายการตรวจในคู่มือติดตั้ง</p></div>
     </div>
   </div>
 </div></section>
@@ -752,9 +752,9 @@ stateDiagram-v2
     <div class="glass pad"><div class="icon bg-violet"><i class="fa-solid fa-lock" aria-hidden="true"></i></div><h3>Security</h3><ul><li>HTTPS ทุกช่องทาง · รหัสผ่าน bcrypt</li><li>nginx แยกเครือข่าย: ภายนอกเห็นแค่หน้าคิว · Backend เฉพาะ VLAN เจ้าหน้าที่</li><li>ไม่มีบัญชีทดสอบบนเครื่องจริง · รหัสจอทีวีสุ่ม</li><li>Audit log คิว + การตั้งค่า</li></ul></div>
     <div class="glass pad"><div class="icon bg-pink"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div><h3>PDPA &amp; มาตรฐาน</h3><ul><li>ปิดบังชื่อบนจอสาธารณะ</li><li>ลบชื่อ/วันเกิดอัตโนมัติหลัง 90 วัน (ปรับได้) โดยสถิติยังนับได้ · ลบช่องทางแจ้งเตือนที่หมดอายุ</li><li>สอดคล้อง พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล 2562 และแนวทาง Cybersecurity ของ สป.สธ.</li></ul></div>
     <div class="glass pad"><div class="icon bg-amber"><i class="fa-solid fa-eye" aria-hidden="true"></i></div><h3>Usability</h3><ul><li>เรียนรู้ใช้งาน ≤ 15 นาที</li><li>ฟอนต์ไทยอ่านง่าย ขนาดใหญ่</li><li>คีย์ลัด F1–F5</li><li>WCAG 2.1 AA</li></ul></div>
-    <div class="glass pad"><div class="icon bg-teal"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></div><h3>Maintainability</h3><ul><li>ทดสอบอัตโนมัติ 85 รายการ (Codeception)</li><li>Migration ฐานข้อมูลเวอร์ชันได้</li><li>โค้ดบน Git · อัปเดตด้วยชุดคำสั่งเดียว</li><li>คู่มือติดตั้งพร้อมรายการตรวจ</li></ul></div>
+    <div class="glass pad"><div class="icon bg-teal"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></div><h3>Maintainability</h3><ul><li>ทดสอบอัตโนมัติ 97 รายการ (Codeception)</li><li>Migration ฐานข้อมูลเวอร์ชันได้</li><li>โค้ดบน Git · อัปเดตด้วยชุดคำสั่งเดียว</li><li>คู่มือติดตั้งพร้อมรายการตรวจ</li></ul></div>
     <div class="glass pad"><div class="icon bg-green"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><h3>Scalability</h3><ul><li>เพิ่มจุด/ห้อง/จอด้วยการตั้งค่า ไม่ต้องแก้โค้ด</li><li>Centrifugo แยกเครื่องขยายได้</li><li>Read Replica สำหรับรายงาน</li></ul></div>
-    <div class="glass pad"><div class="icon bg-sky"><i class="fa-solid fa-plug" aria-hidden="true"></i></div><h3>Interoperability</h3><ul><li>HOSxP ผ่าน user อ่านอย่างเดียว (ovst, patient)</li><li>ออกแบบเป็น Adapter เปลี่ยน HIS อื่นได้</li><li>รองรับ Kiosk/Smart Card ในอนาคต</li></ul></div>
+    <div class="glass pad"><div class="icon bg-sky"><i class="fa-solid fa-plug" aria-hidden="true"></i></div><h3>Interoperability</h3><ul><li>HOSxP ผ่าน user อ่านอย่างเดียว (ovst, patient) · ตั้งค่า/ทดสอบจากหน้าเว็บ</li><li>ออกแบบเป็น Adapter เปลี่ยน HIS อื่นได้</li><li>รองรับ Kiosk/Smart Card ในอนาคต</li></ul></div>
   </div>
 </div></section>
 
@@ -788,9 +788,9 @@ stateDiagram-v2
   <div class="title" style="font-size:48px"><small>IMPLEMENTATION ROADMAP</small>พัฒนาเสร็จแล้ว · ขั้นต่อไปคือติดตั้ง ทดสอบ และนำร่อง</div>
   <div class="timeline" style="margin-top:34px">
     <div class="glass phase ok"><div class="icon bg-sky"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div><div class="wk">ระยะที่ 1</div><h3>วิเคราะห์ &amp; ออกแบบ</h3><span class="tag done st"><i class="fa-solid fa-check" aria-hidden="true"></i> เสร็จ</span><ul><li>Requirement 3 จุด</li><li>ER / Workflow</li><li>UI Liquid Glass</li></ul></div>
-    <div class="glass phase ok"><div class="icon bg-green"><i class="fa-solid fa-gear" aria-hidden="true"></i></div><div class="wk">ระยะที่ 2</div><h3>พัฒนา Core</h3><span class="tag done st"><i class="fa-solid fa-check" aria-hidden="true"></i> เสร็จ</span><ul><li>ออกคิว/เรียกคิว</li><li>เชื่อม HOSxP</li><li>Realtime · จอ TV + เสียงไทย</li><li>Admin + RBAC</li></ul></div>
+    <div class="glass phase ok"><div class="icon bg-green"><i class="fa-solid fa-gear" aria-hidden="true"></i></div><div class="wk">ระยะที่ 2</div><h3>พัฒนา Core</h3><span class="tag done st"><i class="fa-solid fa-check" aria-hidden="true"></i> เสร็จ</span><ul><li>ออกคิว/เรียกคิว</li><li>เชื่อม HOSxP + หน้าตั้งค่า/ทดสอบ</li><li>Realtime · จอ TV + เสียงไทย</li><li>Admin + RBAC</li></ul></div>
     <div class="glass phase ok"><div class="icon bg-pink"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div><div class="wk">ระยะที่ 3</div><h3>Patient &amp; Report</h3><span class="tag done st"><i class="fa-solid fa-check" aria-hidden="true"></i> เสร็จ</span><ul><li>PWA + Web Push</li><li>LINE OA</li><li>Dashboard / Excel</li><li>PDPA · คู่มือติดตั้ง</li></ul></div>
-    <div class="glass phase"><div class="icon bg-amber"><i class="fa-solid fa-vial" aria-hidden="true"></i></div><div class="wk">ถัดไป · 2–3 สัปดาห์</div><h3>ติดตั้ง &amp; UAT</h3><span class="tag todo st">รออนุมัติ</span><ul><li>ติดตั้ง Server + เครือข่าย</li><li>ทดสอบกับ HOSxP / ทีวี / LINE จริง</li><li>เพิ่ม QR ในใบนำทาง</li><li>อบรมเจ้าหน้าที่</li></ul></div>
+    <div class="glass phase"><div class="icon bg-amber"><i class="fa-solid fa-vial" aria-hidden="true"></i></div><div class="wk">ถัดไป · 2–3 สัปดาห์</div><h3>ติดตั้ง &amp; UAT</h3><span class="tag todo st">รออนุมัติ</span><ul><li>ติดตั้ง Server + เครือข่าย</li><li>ทดสอบกับ HOSxP / ทีวี / LINE จริง ผ่านหน้าทดสอบการเชื่อมต่อ</li><li>เพิ่ม QR ในใบนำทาง</li><li>อบรมเจ้าหน้าที่</li></ul></div>
     <div class="glass phase"><div class="icon bg-violet"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div><div class="wk">ถัดไป · 4 สัปดาห์</div><h3>นำร่อง &amp; ประเมินผล</h3><span class="tag todo st">รออนุมัติ</span><ul><li>ใช้คู่ระบบเดิม 1–2 วัน</li><li>Go-live 3 จุด</li><li>เก็บ KPI ก่อน-หลัง</li><li>สรุปผลเสนอขยาย</li></ul></div>
   </div>
   <div class="glass pad mt" style="position:relative;z-index:2"><h3 style="margin-top:0"><i class="fa-solid fa-seedling" aria-hidden="true"></i> ระยะถัดไป</h3><p>เลือกเส้นทางอัตโนมัติตามแผนก HOSxP · คิวนัดหมาย · แบบประเมินความพึงพอใจ · ขยายสู่ OPD ทั้งหมด ห้องยา Lab X-ray · Kiosk ออกคิวด้วยบัตรประชาชน</p></div>
@@ -820,7 +820,7 @@ stateDiagram-v2
       <tr><td><b>iOS ไม่รับ Push</b></td><td>แนะนำ Add to Home Screen หรือใช้ LINE OA</td></tr>
       <tr><td><b>เจ้าหน้าที่ไม่คุ้นเคย</b></td><td>UI ปุ่มใหญ่ · คีย์ลัด · อบรม + คู่มือ · Key User</td></tr>
       <tr><td><b>Server ล่ม</b></td><td>Backup รายคืน · Snapshot VM · เรียกตามใบนำทางกระดาษ</td></tr>
-      <tr><td><b>ทีวีไม่มีเสียงไทย</b></td><td>ใช้ไฟล์เสียงที่สร้างไว้ · ทดสอบเสียงทุกจอก่อนเปิดใช้</td></tr>
+      <tr><td><b>ทีวีไม่มีเสียงไทย</b></td><td>ใช้ไฟล์เสียงที่สร้างไว้ · หน้าทดสอบการเชื่อมต่อแสดงโหมดเสียงของทุกจอ</td></tr>
     </table></div>
   </div>
 </div></section>
